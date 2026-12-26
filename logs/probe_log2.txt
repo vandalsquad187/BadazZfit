@@ -1,0 +1,890 @@
+--------- beginning of main
+12-26 09:57:11.460 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceSleep: TX Awake, Sending SLEEP_IND
+12-26 09:57:11.460 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK OFF
+--------- beginning of kernel
+12-26 09:57:11.485 I/[bq27z561] fg_read_battID(    0): BQ_ID :
+12-26 09:57:11.485 I/[bq27z561] fg_read_battID(    0): [0] : [0x46]
+12-26 09:57:11.485 I/[bq27z561] fg_read_battID(    0): [1] : [0x46]
+12-26 09:57:11.485 I/[bq27z561] fg_read_battID(    0): [2] : [0x4e]
+12-26 09:57:11.485 I/[bq27z561] fg_read_battID(    0): [3] : [0x32]
+12-26 09:57:11.486 I/[bq27z561] fg_get_raw_soc(    0): fg_get_raw_soc tmp_soc:9408, rm:3389, fcc:3602, raw_soc:9669
+12-26 09:57:11.487 I/[bq27z561] fg_read_system_soc(    0): rsoc 94 raw_soc:9669,batt_volt:4346,Cur:-11
+12-26 09:57:11.487 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): bq_battery_soc_smooth_tracking:bq->optimiz_soc:0 last_batt_soc:96 raw_soc:9400 bq->ffc_smooth:0 batt_soc:96
+12-26 09:57:11.487 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): batt_ma_avg:-36, batt_ma:-11, cold_smooth:0, optimiz_soc:97
+12-26 09:57:11.487 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): delta_time:0, change_delta:92159, unit_time:0 soc_changed:0, bq->update_now:1, bq->ffc_smooth 0
+12-26 09:57:11.487 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): raw_soc:9400 batt_soc:96,last_batt_soc:96,system_soc:96 bq->fast_mode:0
+12-26 09:57:11.489 I/[bq27z561] fg_get_raw_soc(    0): fg_get_raw_soc tmp_soc:9408, rm:3389, fcc:3602, raw_soc:9669
+--------- beginning of system
+12-26 09:57:11.506 V/PowerManagerService( 1769): FrozenStateChangeCallback was already unregistered
+12-26 09:57:11.534 I/[bq27z561] fg_get_gague_mode(    0): gague status FD 0, FC = 0, TD 0 TC 0
+12-26 09:57:11.534 I/[bq27z561] fg_update_status(    0): SOC:96,Volt:4320,Cur:-11,Temp:263,RM:3389,FC:3602,FAST:0 Chg_Status:2 FC0,FD0
+12-26 09:57:11.534 I/[bq27z561] fg_update_charge_full(    0): raw:9669,done:0,full:0,health:1
+12-26 09:57:11.567 W/ActivityTaskManager( 1769): callingPackage for (uid=0, pid=3846) has no WPC
+12-26 09:57:11.570 V/GrammaticalInflectionUtils( 1769): AttributionSource: android.content.AttributionSource@7589396f does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-26 09:57:11.577 D/KeyguardService( 2532): setOccluded(false)
+12-26 09:57:11.577 I/ActivityTaskManager( 1769): START u0 {flg=0x10000000 xflg=0x4 cmp=com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity} with LAUNCH_SINGLE_TASK from uid 0 (com.android.shell) (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-26 09:57:11.577 D/KeyguardViewMediator( 2532): setOccluded(false)
+12-26 09:57:11.577 D/KeyguardViewMediator( 2532): handleSetOccluded(false)
+12-26 09:57:11.577 D/KeyguardViewMediator( 2532): KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-26 09:57:11.579 D/WindowManagerShell( 2532): onActivityRestartAttempt: topActivity=ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity}, wasVisible=true, displayId=0, pipDisplayLayoutState#displayId=0
+12-26 09:57:11.581 D/FirebaseSessions(29717): App backgrounded on com.badazz.fit
+12-26 09:57:11.582 I/FIAM.Display(29717): Unbinding from activity: com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity
+12-26 09:57:11.582 I/FIAM.Headless(29717): Removing display event component
+12-26 09:57:11.583 D/FirebaseSessions(29717): App foregrounded on com.badazz.fit
+12-26 09:57:11.583 D/FirebaseSessions(29717): Session e643b9729bdf4e3cb82fa0ea5ecc6b2d has not backgrounded yet
+12-26 09:57:11.584 I/FIAM.Display(29717): Binding to activity: com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity
+12-26 09:57:11.584 I/FIAM.Headless(29717): Setting display event component
+12-26 09:57:11.596 W/ProcessStats( 1769): Tracking association SourceState{b22284b system/1000 ImpBg #11835} whose proc state 6 is better than process ProcessState{d44e1d4 com.brentpanther.bitcoinwidget/10368 pkg=com.brentpanther.bitcoinwidget} proc state 14 (1 skipped)
+12-26 09:57:11.598 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:57:11.598 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:57:11.598 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:57:11.598 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:57:11.599 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:57:11.601 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:57:11.605 D/BoundBrokerSvc( 2875): onBind: Intent { act=com.google.android.gms.measurement.START xflg=0x4 pkg=com.google.android.gms }
+12-26 09:57:11.605 D/BoundBrokerSvc( 2875): Loading bound service for intent: Intent { act=com.google.android.gms.measurement.START xflg=0x4 pkg=com.google.android.gms }
+12-26 09:57:11.610 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Release wakelock is released 
+12-26 09:57:11.674 E/android.hardware.sensors@1.0-service( 1185): ERROR: Fix ultrasound sensor so it does not return error from poll()
+12-26 09:57:14.401 I/gv1     (25483): 15: downloaded value 749.69
+12-26 09:57:14.422 I/WM-WorkerWrapper(25483): Worker result SUCCESS for Work [ id=b2786c61-fc38-49fe-a665-4ab48c668330, tags={ com.brentpanther.bitcoinwidget.WidgetUpdateWorker,widgetRefresh } ]
+12-26 09:57:14.426 D/WM-Processor(25483): wv1 b2786c61-fc38-49fe-a665-4ab48c668330 executed; reschedule = false
+12-26 09:57:14.426 D/WM-GreedyScheduler(25483): Stopping tracking for WorkGenerationalId(workSpecId=b2786c61-fc38-49fe-a665-4ab48c668330, generation=0)
+12-26 09:57:14.426 D/WM-SystemJobService(25483): b2786c61-fc38-49fe-a665-4ab48c668330 executed on JobScheduler
+12-26 09:57:14.432 D/WM-GreedyScheduler(25483): Cancelling work ID b2786c61-fc38-49fe-a665-4ab48c668330
+12-26 09:57:14.445 D/WM-SystemJobScheduler(25483): Scheduling work ID b2786c61-fc38-49fe-a665-4ab48c668330Job ID 403
+12-26 09:57:14.448 D/WM-WorkConstraintsTrack(25483): NetworkRequestConstraintController unregister shared callback
+12-26 09:57:14.472 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:14.477 D/TelephonyManager( 2769): requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=31553702 mSleepTimeMs=372155 mIdleTimeMs=127921 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[492941, 1127863, 851892, 114228, 62020],mRxTimeMs=28390758}]}
+12-26 09:57:14.478 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:14.479 V/PowerManagerService( 1769): FrozenStateChangeCallback was already unregistered
+12-26 09:57:14.483 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:14.489 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:14.494 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:14.496 I/Build333(    0): irq usbin-collapse
+12-26 09:57:14.499 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:14.505 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:14.510 I/Build333(    0): irq usbin-collapse
+12-26 09:57:14.510 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:14.510 I/Build333(    0): irq aicl-done
+12-26 09:57:14.793 I/Build333(    0): irq wdog-snarl
+12-26 09:57:14.795 I/        (    0): fv calibrate = 0, fv = 4450000
+12-26 09:57:14.795 I/pm6150_charger(    0): smblib_set_charge_param: float voltage = 4450000 (0x55)
+12-26 09:57:14.795 I/        (    0): smblib_set_recharge_volt recharge volt = 4300000, temp = 22092
+12-26 09:57:14.795 E/QCOM-STEPCHG(    0): handle_jeita: BATT_TEMP = 4329000 FCC = 12200000uA FV = 4480000uV
+12-26 09:57:14.796 I/QCOM-STEPCHG(    0): handle_jeita: handle_jeita pd_auth:0, charge_done:0, fast_mode_dis:1
+12-26 09:57:14.796 E/QCOM-STEPCHG(    0): handle_jeita: handle_jeita last_fv:4480000, curr_fv:4480000
+12-26 09:57:14.797 E/QCOM-STEPCHG(    0): handle_step_chg_config: VBATT = 4329000 Step-FCC = 7300000uA taper-fcc: 0 index: 2
+12-26 09:57:14.797 I/QG-K    (    0): qg_status_change_work: charge_status=1 charge_done=0
+12-26 09:57:14.800 E/QG-K    (    0): qg_charge_full_update: Failed to get recharge-soc
+12-26 09:57:14.800 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: rm_soc = 3389
+12-26 09:57:14.800 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: fcc_soc = 3602
+12-26 09:57:14.800 I/QG-K    (    0): qg_charge_full_update: soc=94 health=1 charge_full=0 charge_done=0 charge_status=1 batt_temp=263
+12-26 09:57:14.826 D/QtiCarrierConfigHelper( 2746): WARNING, no carrier configs on phone Id: 1
+12-26 09:57:14.832 D/QtiCarrierConfigHelper( 2746): WARNING, no carrier configs on phone Id: 1
+12-26 09:57:15.460 E/Slog    (29717): 	
+12-26 09:57:15.460 E/Slog    (29717): 	Thread: main, Method: run (File:w Line:181)
+12-26 09:57:15.460 E/Slog    (29717): 	超时 无数据返回 下一条 BA  20  00  0D  00  22  00  40  0A  00  A0  00  08  08  1A  0C  16  09  38  0A  01  
+12-26 09:57:15.460 E/Slog    (29717): 	
+12-26 09:57:15.464 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:15.464 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:15.464 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK ON
+12-26 09:57:15.464 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:15.465 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Acquire wakelock is acquired 
+12-26 09:57:15.465 D/Slog    (29717): 	
+12-26 09:57:15.465 D/Slog    (29717): 	Thread: main, Method: run (File:w Line:207)
+12-26 09:57:15.465 D/Slog    (29717): 	命令发送 nextCommand 发送数据 BA  20  00  0D  00  72  00  41  0A  00  A0  00  08  05  1A  0C  16  09  38  0A  01  
+12-26 09:57:15.465 D/Slog    (29717): 	
+12-26 09:57:15.465 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Writing IBS_WAKE_IND
+12-26 09:57:15.466 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_ACK: 0xFC
+12-26 09:57:15.466 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Signal wack_cond_
+12-26 09:57:15.466 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Unblocked from waiting for FC
+12-26 09:57:15.469 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:15.469 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:15.510 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:15.562 I/pm6150_charger(    0): smblib_icl_change_work: icl_settled=600000
+12-26 09:57:15.562 I/        (    0): fv calibrate = 0, fv = 4450000
+12-26 09:57:15.562 I/pm6150_charger(    0): smblib_set_charge_param: float voltage = 4450000 (0x55)
+12-26 09:57:15.562 I/        (    0): smblib_set_recharge_volt recharge volt = 4300000, temp = 22092
+12-26 09:57:16.073 E/        (    0): ibat_ua =-87280
+12-26 09:57:16.075 I/QG-K    (    0): qg_battery_soc_smooth_tracking: soc:97, last_soc:97, raw_soc:97, soc_changed:1, update_now:0, charge_status:1, charge_done:0, batt_ma:-87
+12-26 09:57:16.075 E/QG-K    (    0): soc_monitor_work: soc:97, raw_soc:97, c:-87, s:1
+12-26 09:57:16.466 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceSleep: TX Awake, Sending SLEEP_IND
+12-26 09:57:16.467 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK OFF
+12-26 09:57:16.617 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Release wakelock is released 
+12-26 09:57:19.100 W/libbinder.BackendUnifiedServiceManager( 4622): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: input
+12-26 09:57:19.444 D/InetDiagMessage( 1769): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-26 09:57:19.446 D/InetDiagMessage( 1769): Destroyed 2 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-26 09:57:19.446 D/InetDiagMessage( 1769): Destroyed live tcp sockets for uids={10368} in 3ms
+12-26 09:57:19.447 D/InetDiagMessage( 1769): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-26 09:57:19.448 D/InetDiagMessage( 1769): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-26 09:57:19.448 D/InetDiagMessage( 1769): Destroyed live tcp sockets for uids={20368} in 1ms
+12-26 09:57:19.683 E/android.hardware.sensors@1.0-service( 1185): ERROR: Fix ultrasound sensor so it does not return error from poll()
+12-26 09:57:20.470 E/Slog    (29717): 	
+12-26 09:57:20.470 E/Slog    (29717): 	Thread: main, Method: run (File:w Line:181)
+12-26 09:57:20.470 E/Slog    (29717): 	超时 无数据返回 下一条 BA  20  00  0D  00  72  00  41  0A  00  A0  00  08  05  1A  0C  16  09  38  0A  01  
+12-26 09:57:20.470 E/Slog    (29717): 	
+12-26 09:57:20.474 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:20.474 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:20.475 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK ON
+12-26 09:57:20.476 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:20.476 D/Slog    (29717): 	
+12-26 09:57:20.476 D/Slog    (29717): 	Thread: main, Method: run (File:w Line:207)
+12-26 09:57:20.476 D/Slog    (29717): 	命令发送 nextCommand 发送数据 BA  20  00  0D  00  38  00  42  0A  00  A0  00  08  03  1A  0C  17  09  38  0A  01  
+12-26 09:57:20.476 D/Slog    (29717): 	
+12-26 09:57:20.476 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Acquire wakelock is acquired 
+12-26 09:57:20.476 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Writing IBS_WAKE_IND
+12-26 09:57:20.476 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_ACK: 0xFC
+12-26 09:57:20.476 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Signal wack_cond_
+12-26 09:57:20.477 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Unblocked from waiting for FC
+12-26 09:57:20.510 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:20.510 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:20.551 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:20.554 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:20.554 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:20.559 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:20.561 W/Oplayer (29717): 	
+12-26 09:57:20.561 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:20.561 W/Oplayer (29717): 	 Receive BA  30  00  05  00  ED  00  42  0A  00  A3  00  00  
+12-26 09:57:20.561 W/Oplayer (29717): 	
+12-26 09:57:20.561 D/Slog    (29717): 	
+12-26 09:57:20.561 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:780)
+12-26 09:57:20.561 D/Slog    (29717): 	主命令：0A 副命令：A3 此条数据的长度：13
+12-26 09:57:20.561 D/Slog    (29717): 	
+12-26 09:57:20.561 D/Slog    (29717): 	
+12-26 09:57:20.561 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:796)
+12-26 09:57:20.561 D/Slog    (29717): 	数据测试 数据实际长度：13, 数据长度：13
+12-26 09:57:20.561 D/Slog    (29717): 	
+12-26 09:57:20.565 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:20.565 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:20.565 D/Slog    (29717): 	
+12-26 09:57:20.565 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:938)
+12-26 09:57:20.565 D/Slog    (29717): 	命令发送 nextCommand 发送数据 BA  20  00  0D  00  42  00  43  0A  00  A0  00  08  01  1A  0C  17  09  38  0A  01  
+12-26 09:57:20.565 D/Slog    (29717): 	
+12-26 09:57:20.565 E/OplayerErrorLog(29717): next = 0
+12-26 09:57:20.566 E/SlogLib_Tag(29717): Error Message 
+12-26 09:57:20.566 E/SlogLib_Tag(29717): :   计步历史数据错误
+12-26 09:57:20.566 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:20.595 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:20.599 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:20.599 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:20.640 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:20.644 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:20.644 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:20.647 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:20.648 W/Oplayer (29717): 	
+12-26 09:57:20.648 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:20.648 W/Oplayer (29717): 	 Receive BA  30  00  05  00  EE  00  43  0A  00  A2  00  00  
+12-26 09:57:20.648 W/Oplayer (29717): 	
+12-26 09:57:20.649 D/Slog    (29717): 	
+12-26 09:57:20.649 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:780)
+12-26 09:57:20.649 D/Slog    (29717): 	主命令：0A 副命令：A2 此条数据的长度：13
+12-26 09:57:20.649 D/Slog    (29717): 	
+12-26 09:57:20.650 D/Slog    (29717): 	
+12-26 09:57:20.650 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:796)
+12-26 09:57:20.650 D/Slog    (29717): 	数据测试 数据实际长度：13, 数据长度：13
+12-26 09:57:20.650 D/Slog    (29717): 	
+12-26 09:57:20.652 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:20.652 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:20.653 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:20.654 D/Slog    (29717): 	
+12-26 09:57:20.654 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:938)
+12-26 09:57:20.654 D/Slog    (29717): 	命令发送 nextCommand 发送数据 BA  20  00  0D  00  05  00  44  0A  00  A0  00  08  02  1A  0C  17  09  38  0A  01  
+12-26 09:57:20.654 D/Slog    (29717): 	
+12-26 09:57:20.654 E/OplayerErrorLog(29717): next = 0
+12-26 09:57:20.654 D/SlogLib_Tag(29717): 	   历史睡眠返回   0A  00  A2  00  00  
+12-26 09:57:20.684 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:20.690 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:20.690 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:20.730 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:20.734 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:20.734 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:20.738 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:20.739 W/Oplayer (29717): 	
+12-26 09:57:20.739 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:20.739 W/Oplayer (29717): 	 Receive BA  30  00  05  00  E4  00  44  0A  00  A4  00  00  
+12-26 09:57:20.739 W/Oplayer (29717): 	
+12-26 09:57:20.739 D/Slog    (29717): 	
+12-26 09:57:20.739 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:780)
+12-26 09:57:20.739 D/Slog    (29717): 	主命令：0A 副命令：A4 此条数据的长度：13
+12-26 09:57:20.739 D/Slog    (29717): 	
+12-26 09:57:20.740 D/Slog    (29717): 	
+12-26 09:57:20.740 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:796)
+12-26 09:57:20.740 D/Slog    (29717): 	数据测试 数据实际长度：13, 数据长度：13
+12-26 09:57:20.740 D/Slog    (29717): 	
+12-26 09:57:20.743 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:20.743 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:20.744 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:20.745 D/Slog    (29717): 	
+12-26 09:57:20.745 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:938)
+12-26 09:57:20.745 D/Slog    (29717): 	命令发送 nextCommand 发送数据 BA  20  00  0D  00  CC  00  45  0A  00  A0  00  08  07  1A  0C  17  09  38  0A  01  
+12-26 09:57:20.745 D/Slog    (29717): 	
+12-26 09:57:20.745 E/OplayerErrorLog(29717): next = 0
+12-26 09:57:20.745 D/SlogLib_Tag(29717): 	   COMMAND_DATA_RESULT_dataInterception newArr:
+12-26 09:57:20.775 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:20.779 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:20.779 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:20.820 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:20.824 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:20.824 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:20.827 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:20.827 W/Oplayer (29717): 	
+12-26 09:57:20.827 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:20.827 W/Oplayer (29717): 	 Receive BA  30  00  0C  00  01  00  45  0A  00  AE  00  07  1A  0C  17  01  01  00  00  
+12-26 09:57:20.827 W/Oplayer (29717): 	
+12-26 09:57:20.828 D/Slog    (29717): 	
+12-26 09:57:20.828 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:780)
+12-26 09:57:20.828 D/Slog    (29717): 	主命令：0A 副命令：AE 此条数据的长度：20
+12-26 09:57:20.828 D/Slog    (29717): 	
+12-26 09:57:20.828 D/Slog    (29717): 	
+12-26 09:57:20.828 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:796)
+12-26 09:57:20.828 D/Slog    (29717): 	数据测试 数据实际长度：20, 数据长度：20
+12-26 09:57:20.828 D/Slog    (29717): 	
+12-26 09:57:20.831 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:20.831 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:20.832 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:20.833 D/Slog    (29717): 	
+12-26 09:57:20.833 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:938)
+12-26 09:57:20.833 D/Slog    (29717): 	命令发送 nextCommand 发送数据 BA  20  00  0D  00  B6  00  46  0A  00  A0  00  08  05  1A  0C  17  09  38  0A  01  
+12-26 09:57:20.833 D/Slog    (29717): 	
+12-26 09:57:20.833 E/OplayerErrorLog(29717): next = 0
+12-26 09:57:20.865 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:20.870 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:20.870 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:20.911 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:21.333 I/NearbyMediums( 2875): No BLE Fast/GATT advertisements found in the latest cycle.
+12-26 09:57:21.333 I/NearbyMediums( 2875): Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing, NearbyConnections.TxAdvertisement}
+12-26 09:57:21.652 D/BoundBrokerSvc( 2875): onUnbind: Intent { act=com.google.android.gms.measurement.START xflg=0x4 pkg=com.google.android.gms }
+12-26 09:57:21.728 I/[bq27z561] fg_read_battID(    0): BQ_ID :
+12-26 09:57:21.728 I/[bq27z561] fg_read_battID(    0): [0] : [0x46]
+12-26 09:57:21.728 I/[bq27z561] fg_read_battID(    0): [1] : [0x46]
+12-26 09:57:21.728 I/[bq27z561] fg_read_battID(    0): [2] : [0x4e]
+12-26 09:57:21.728 I/[bq27z561] fg_read_battID(    0): [3] : [0x32]
+12-26 09:57:21.730 I/[bq27z561] fg_get_raw_soc(    0): fg_get_raw_soc tmp_soc:9408, rm:3389, fcc:3602, raw_soc:9669
+12-26 09:57:21.730 I/[bq27z561] fg_read_system_soc(    0): rsoc 94 raw_soc:9669,batt_volt:4331,Cur:-83
+12-26 09:57:21.730 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): bq_battery_soc_smooth_tracking:bq->optimiz_soc:0 last_batt_soc:96 raw_soc:9400 bq->ffc_smooth:0 batt_soc:96
+12-26 09:57:21.731 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): batt_ma_avg:-49, batt_ma:-83, cold_smooth:0, optimiz_soc:97
+12-26 09:57:21.731 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): delta_time:0, change_delta:102402, unit_time:0 soc_changed:0, bq->update_now:1, bq->ffc_smooth 0
+12-26 09:57:21.731 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): raw_soc:9400 batt_soc:96,last_batt_soc:96,system_soc:96 bq->fast_mode:0
+12-26 09:57:21.732 I/[bq27z561] fg_get_raw_soc(    0): fg_get_raw_soc tmp_soc:9408, rm:3389, fcc:3602, raw_soc:9669
+12-26 09:57:21.774 I/[bq27z561] fg_get_gague_mode(    0): gague status FD 0, FC = 0, TD 0 TC 0
+12-26 09:57:21.774 I/[bq27z561] fg_update_status(    0): SOC:96,Volt:4349,Cur:-83,Temp:263,RM:3389,FC:3602,FAST:0 Chg_Status:2 FC0,FD0
+12-26 09:57:21.774 I/[bq27z561] fg_update_charge_full(    0): raw:9669,done:0,full:0,health:1
+12-26 09:57:21.832 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceSleep: TX Awake, Sending SLEEP_IND
+12-26 09:57:21.832 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK OFF
+12-26 09:57:21.983 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Release wakelock is released 
+12-26 09:57:22.317 E/NfcService(29554): run: Watchdog triggered, release lock before aborting
+12-26 09:57:22.319 V/PowerManagerService( 1769): FrozenStateChangeCallback was already unregistered
+12-26 09:57:22.321 E/NfcService(29554): run: Watchdog triggered, aborting
+12-26 09:57:22.323 D/libnfc_nci(29554): Dump :enable_cplt_flags=0x0, enable_cplt_mask=0x7c
+12-26 09:57:22.325 F/libnfc_nci(29554): jni_internal.cc:824] JNI FatalError called: enableInternal
+--------- beginning of crash
+12-26 09:57:22.326 F/libc    (29554): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 29590 (enableInternal), pid 29554 (com.android.nfc)
+12-26 09:57:22.417 I/crash_dump64( 4908): obtaining output fd from tombstoned, type: kDebuggerdTombstoneProto
+12-26 09:57:22.417 I/tombstoned(  704): received crash request for pid 29590
+12-26 09:57:22.419 I/crash_dump64( 4908): performing dump of process 29554 (target tid = 29590)
+12-26 09:57:22.586 D/QtiCarrierConfigHelper( 2746): WARNING, no carrier configs on phone Id: 1
+12-26 09:57:22.641 I/logd    (    0): logdr: UID=1027 GID=1027 PID=4908 n tail=500 logMask=8 pid=29554 start=0ns deadline=0ns
+12-26 09:57:22.642 I/logd    (    0): logdr: UID=1027 GID=1027 PID=4908 n tail=500 logMask=1 pid=29554 start=0ns deadline=0ns
+12-26 09:57:22.655 F/DEBUG   ( 4908): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-26 09:57:22.655 F/DEBUG   ( 4908): crDroid Version: '12.13'
+12-26 09:57:22.655 F/DEBUG   ( 4908): Build fingerprint: 'Redmi/sweet_global2/sweet:13/TKQ1.221114.001/V816.0.13.0.THGMIXM:user/release-keys'
+12-26 09:57:22.655 F/DEBUG   ( 4908): Kernel Release: '4.14.369-g48410709'
+12-26 09:57:22.655 F/DEBUG   ( 4908): Revision: '0'
+12-26 09:57:22.655 F/DEBUG   ( 4908): ABI: 'arm64'
+12-26 09:57:22.655 F/DEBUG   ( 4908): Timestamp: 2026-12-26 09:57:22.428764004+0100
+12-26 09:57:22.655 F/DEBUG   ( 4908): Process uptime: 91s
+12-26 09:57:22.655 F/DEBUG   ( 4908): Executable: /system/bin/app_process64
+12-26 09:57:22.656 F/DEBUG   ( 4908): Cmdline: com.android.nfc
+12-26 09:57:22.656 F/DEBUG   ( 4908): pid: 29554, tid: 29590, name: enableInternal  >>> com.android.nfc <<<
+12-26 09:57:22.656 F/DEBUG   ( 4908): uid: 1027
+12-26 09:57:22.656 F/DEBUG   ( 4908): esr: 0000000092000006 (Data Abort Exception 0x24)
+12-26 09:57:22.656 F/DEBUG   ( 4908): signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-26 09:57:22.656 F/DEBUG   ( 4908): Abort message: 'JNI FatalError called: enableInternal'
+12-26 09:57:22.656 F/DEBUG   ( 4908):     x0  0000000000000000  x1  0000000000007396  x2  0000000000000006  x3  000000706355cd00
+12-26 09:57:22.656 F/DEBUG   ( 4908):     x4  0000000000000005  x5  0000000000000005  x6  0000000000000005  x7  0000000003aefef4
+12-26 09:57:22.656 F/DEBUG   ( 4908):     x8  00000000000000f0  x9  1c0d61f7ea85635c  x10 0000000000000001  x11 00000073bdd5fca0
+12-26 09:57:22.656 F/DEBUG   ( 4908):     x12 0000000000000000  x13 0000000000000000  x14 0000000000000010  x15 0000000000000000
+12-26 09:57:22.656 F/DEBUG   ( 4908):     x16 00000073bddd0270  x17 00000073bddb7280  x18 00000070629e8008  x19 0000000000007372
+12-26 09:57:22.656 F/DEBUG   ( 4908):     x20 0000000000007396  x21 00000000ffffffff  x22 b4000072e05f9710  x23 0000000000000028
+12-26 09:57:22.656 F/DEBUG   ( 4908):     x24 000000706355d640  x25 000000005b808698  x26 000000005b7f6458  x27 000000000000000e
+12-26 09:57:22.656 F/DEBUG   ( 4908):     x28 000000706355d000  x29 000000706355cd80
+12-26 09:57:22.656 F/DEBUG   ( 4908):     lr  00000073bdd42d88  sp  000000706355cd00  pc  00000073bdd42dac  pst 0000000000000000
+12-26 09:57:22.656 F/DEBUG   ( 4908):     esr 0000000092000006
+12-26 09:57:22.656 F/DEBUG   ( 4908): 15 total frames
+12-26 09:57:22.656 F/DEBUG   ( 4908): backtrace:
+12-26 09:57:22.656 F/DEBUG   ( 4908):       #00 pc 0000000000078dac  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 9d60368e17c637c93ad2935972297f81)
+12-26 09:57:22.656 F/DEBUG   ( 4908):       #01 pc 000000000001343c  /apex/com.android.nfcservices/lib64/libbase.so (android::base::DefaultAborter(char const*)+12) (BuildId: 2f0229902e5e629da93be746570ac877)
+12-26 09:57:22.656 F/DEBUG   ( 4908):       #02 pc 0000000000015600  /apex/com.android.nfcservices/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_0::__invoke(char const*)+80) (BuildId: 2f0229902e5e629da93be746570ac877)
+12-26 09:57:22.656 F/DEBUG   ( 4908):       #03 pc 0000000000014a24  /apex/com.android.art/lib64/libbase.so (android::base::LogMessage::~LogMessage()+532) (BuildId: 2f0229902e5e629da93be746570ac877)
+12-26 09:57:22.656 F/DEBUG   ( 4908):       #04 pc 00000000008503c8  /apex/com.android.art/lib64/libart.so (art::JNI<false>::FatalError(_JNIEnv*, char const*)+216) (BuildId: 8065bfd6c7c824bdb127158456edae19)
+12-26 09:57:22.656 F/DEBUG   ( 4908):       #05 pc 000000000012f874  /apex/com.android.nfcservices/lib64/libnfc_nci_jni.so (android::nfcManager_doAbort(_JNIEnv*, _jobject*, _jstring*)+52) (BuildId: 65bf90506181eabe92016801459a8844)
+12-26 09:57:22.656 F/DEBUG   ( 4908):       #06 pc 00000000002e65cc  /system/framework/arm64/boot.oat (art_jni_trampoline+124) (BuildId: 6e38388e455cf85e1f9392531b57a863340bd246)
+12-26 09:57:22.656 F/DEBUG   ( 4908):       #07 pc 00000000006914f0  /apex/com.android.art/lib64/libart.so (nterp_helper+7712) (BuildId: 8065bfd6c7c824bdb127158456edae19)
+12-26 09:57:22.656 F/DEBUG   ( 4908):       #08 pc 00000000001068e6  /apex/com.android.nfcservices/priv-app/NfcNciApex@BP4A.251205.006/NfcNciApex.apk (com.android.nfc.NfcService$WatchDogThread.run+210)
+12-26 09:57:22.656 F/DEBUG   ( 4908):       #09 pc 0000000000311994  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+612) (BuildId: 8065bfd6c7c824bdb127158456edae19)
+12-26 09:57:22.656 F/DEBUG   ( 4908):       #10 pc 00000000002137ac  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+220) (BuildId: 8065bfd6c7c824bdb127158456edae19)
+12-26 09:57:22.657 F/DEBUG   ( 4908):       #11 pc 00000000004b2978  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1144) (BuildId: 8065bfd6c7c824bdb127158456edae19)
+12-26 09:57:22.657 F/DEBUG   ( 4908):       #12 pc 00000000004b24e8  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc(void*)+8) (BuildId: 8065bfd6c7c824bdb127158456edae19)
+12-26 09:57:22.657 F/DEBUG   ( 4908):       #13 pc 000000000008cc7c  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+236) (BuildId: 9d60368e17c637c93ad2935972297f81)
+12-26 09:57:22.657 F/DEBUG   ( 4908):       #14 pc 000000000007c4c0  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 9d60368e17c637c93ad2935972297f81)
+12-26 09:57:22.679 E/crash_dump64( 4908): AM data write failed: Broken pipe
+12-26 09:57:22.689 E/tombstoned(  704): Tombstone written to: tombstone_33
+12-26 09:57:22.691 E/NativeTombstoneManager( 1769): Tombstone's UID (1027) not an app, ignoring
+12-26 09:57:22.694 I/init    (    0): Untracked process (pid: 4908 name: (crash_dump64) ppid: 1 pgrp: 4906 state: Z) exited with status 0
+12-26 09:57:22.694 I/init    (    0): Untracked process (pid: 4908 name: (crash_dump64) ppid: 1 pgrp: 4906 state: Z) did not have an associated service entry and will not be reaped
+12-26 09:57:22.702 I/init    (    0): Untracked process (pid: 4914 name: (enableInternal) ppid: 1 pgrp: 4914 state: Z) exited with status 0
+12-26 09:57:22.702 I/init    (    0): Untracked process (pid: 4914 name: (enableInternal) ppid: 1 pgrp: 4914 state: Z) did not have an associated service entry and will not be reaped
+12-26 09:57:22.710 I/ActivityManager( 1769): Process com.android.nfc (pid 29554) has died: pers PER 
+12-26 09:57:22.710 I/android.hardware.nfc-service.nxp(  670): OnDeath Nfc service has died
+12-26 09:57:22.710 I/android.hardware.nfc-service.nxp(  670): Nfc::close
+12-26 09:57:22.710 I/Zygote  ( 1076): Process 29554 exited due to signal 6 (Aborted)
+12-26 09:57:22.711 I/libprocessgroup( 1769): Removed cgroup /sys/fs/cgroup/system/uid_1027/pid_29554
+12-26 09:57:22.711 W/ActivityManager( 1769): Re-adding persistent process ProcessRecord{ca250dc 29554:com.android.nfc/1027}
+12-26 09:57:22.712 E/nq-nci 0-0028(    0): nfc_write: failed to write -107 (retry_cnt = 0)
+12-26 09:57:22.712 V/GrammaticalInflectionUtils( 1769): AttributionSource: android.content.AttributionSource@241e52d4 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-26 09:57:22.726 I/NxpNciX (  670): len =   8 > 20020501A0070102
+12-26 09:57:22.732 I/NxpNciR (  670): len =   5 > 4002020000
+12-26 09:57:22.733 I/NxpNciR (  670): len =   4 > 41030100
+12-26 09:57:22.734 I/NxpNciX (  670): len =  10 > 21030703800181018201
+12-26 09:57:22.736 I/NxpNciX (  670): len =   4 > 20000100
+12-26 09:57:22.737 I/NxpNciR (  670): len =   6 > 400003001000
+12-26 09:57:22.738 E/android.hardware.nfc-service.nxp(  670): Failed to send event!
+12-26 09:57:22.739 D/Zygote  ( 1076): Forked child process 4961
+12-26 09:57:22.740 I/ActivityManager( 1769): Start proc 4961:com.android.nfc/1027 for restart com.android.nfc
+12-26 09:57:22.743 W/zygote64( 4961): Activation of cgroup controller +memory failed in path /sys/fs/cgroup/system/uid_1027: Invalid argument
+12-26 09:57:22.743 W/nq-nci 0-0028(    0): gpio_set_value disable: nfc_ioctl_power_states: info: 000000006bbf7e84
+12-26 09:57:22.743 W/nq-nci 0-0028(    0): set firm_gpio to low
+12-26 09:57:22.749 I/Zygote  ( 4961): Process 4961 created for com.android.nfc
+12-26 09:57:22.749 I/com.android.nfc( 4961): Using CollectorTypeCMC GC.
+12-26 09:57:22.753 W/nq-nci 0-0028(    0): ese_gpio invalid, set en_gpio to low
+12-26 09:57:22.759 D/nativeloader( 4961): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-26 09:57:22.767 I/android.hardware.nfc-service.nxp(  670): OnDeath death NTF completed
+12-26 09:57:22.788 D/nativeloader( 4961): Configuring clns-shared-9 for other apk /apex/com.android.nfcservices/priv-app/NfcNciApex@BP4A.251205.006/NfcNciApex.apk. target_sdk_version=36, uses_libraries=, library_path=/apex/com.android.nfcservices/priv-app/NfcNciApex@BP4A.251205.006/lib/arm64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.android.nfc:/apex/com.android.nfcservices/priv-app/NfcNciApex@BP4A.251205.006:/system/lib64:/system_ext/lib64
+12-26 09:57:22.791 D/nativeloader( 4961): InitApexLibraries:
+12-26 09:57:22.791 D/nativeloader( 4961):   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-26 09:57:22.791 D/nativeloader( 4961):   com_android_appsearch: libappsearchservice.so:libicing_anywhere.so
+12-26 09:57:22.791 D/nativeloader( 4961):   com_android_art: libartservice.so
+12-26 09:57:22.791 D/nativeloader( 4961):   com_android_bt: libbluetooth_jni.so
+12-26 09:57:22.791 D/nativeloader( 4961):   com_android_conscrypt: libjavacrypto.so
+12-26 09:57:22.791 D/nativeloader( 4961):   com_android_extservices: libtflite_support_classifiers_native.so
+12-26 09:57:22.791 D/nativeloader( 4961):   com_android_mediaprovider: libpdfclient.so
+12-26 09:57:22.791 D/nativeloader( 4961):   com_android_nfcservices: libnfc_nci_jni.so
+12-26 09:57:22.791 D/nativeloader( 4961):   com_android_ondevicepersonalization: libfcp_cpp_dep_jni.so:libfcp_hpke_jni.so
+12-26 09:57:22.791 D/nativeloader( 4961):   com_android_os_statsd: libstats_jni.so
+12-26 09:57:22.791 D/nativeloader( 4961):   com_android_tethering: libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.141.0.7340.3.so:stable_cronet_libcrypto.so:stable_cronet_libssl.so:libandroid_net_connectivity_com_android_net_module_util_jni.so:libandroid_net_connectivity_com_android_net_module_util_jni_CommonConnectivityJni.so:libservice-connectivity.so:libservice-thread-jni.so
+12-26 09:57:22.791 D/nativeloader( 4961):   com_android_uwb: libuwb_uci_jni_rust.so
+12-26 09:57:22.791 D/nativeloader( 4961):   com_android_virt: libvirtualiza
+12-26 09:57:22.799 W/GameProps( 4961): No gameprops config in Settings.Secure
+12-26 09:57:22.803 V/GraphicsEnvironment( 4961): Currently set values for:
+12-26 09:57:22.803 V/GraphicsEnvironment( 4961):   angle_gl_driver_selection_pkgs=[]
+12-26 09:57:22.803 V/GraphicsEnvironment( 4961):   angle_gl_driver_selection_values=[]
+12-26 09:57:22.803 V/GraphicsEnvironment( 4961): com.android.nfc is not listed in per-application setting
+12-26 09:57:22.803 V/GraphicsEnvironment( 4961): ANGLE allowlist from config: 
+12-26 09:57:22.803 V/GraphicsEnvironment( 4961): No special selections for ANGLE, returning default driver choice
+12-26 09:57:22.803 V/GraphicsEnvironment( 4961): Neither updatable production driver nor prerelease driver is supported.
+12-26 09:57:22.826 E/ashmem  ( 4961): Pinning is deprecated since Android Q. Please use trim or other methods.
+12-26 09:57:22.834 D/DesktopExperienceFlags( 4961): Toggle override initialized to: false
+12-26 09:57:22.835 I/RegisteredComponentCache( 4961): generateComponentsList: New Components => 
+12-26 09:57:22.836 I/RegisteredComponentCache( 4961): ComponentInfo: ResolveInfo{76fc020 com.android.apps.tag/.TagViewer m=0x108000 userHandle=UserHandle{0}}, techs: android.nfc.tech.Ndef, 
+12-26 09:57:22.836 I/RegisteredComponentCache( 4961): generateComponentsList: Removed Components => 
+12-26 09:57:22.846 I/NfcService( 4961): Starting NFC service
+12-26 09:57:22.856 D/nativeloader( 4961): Load libnfc_nci_jni.so using class loader ns clns-shared-9 (caller=/apex/com.android.nfcservices/priv-app/NfcNciApex@BP4A.251205.006/NfcNciApex.apk): ok
+12-26 09:57:22.856 I/com.android.nfc( 4961): JNI_OnLoad: NFC Service: loading nci JNI
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - Parsing file '/vendor/etc/libnfc-nci.conf'
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [APPL_TRACE_LEVEL] = 0xFF
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [PROTOCOL_TRACE_LEVEL] = 0xFFFFFFFF
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [NFC_DEBUG_ENABLED] = 0x01
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [NFA_STORAGE] = "/data/nfc"
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [UICC_LISTEN_TECH_MASK] = 0x07
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [NFA_HCI_DEFAULT_DEST_GATE] = 0xF0
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [HOST_LISTEN_TECH_MASK] = 0x07
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [NXP_FWD_FUNCTIONALITY_ENABLE] = 0x01
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [AID_FOR_EMPTY_SELECT] = {08:A0:00:00:01:51:00:00:00}
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [SCREEN_OFF_POWER_STATE] = 1
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [POLLING_TECH_MASK] = 0xCF
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [P2P_LISTEN_TECH_MASK] = 0xC5
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [PRESERVE_STORAGE] = 0x01
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [NFA_DM_DISC_NTF_TIMEOUT] = 0
+12-26 09:57:22.856 I/com.android.nfc( 4961): ConfigFile - [AID_MATCHING_MODE] = 0x01
+12-26 09:57:22.856 I/com.android.nfc( 4961): NfcAdaptation::InitializeHalDeviceContext: INfc::getService()
+12-26 09:57:22.857 I/hwservicemanager(  630): getTransport: Cannot find entry android.hardware.nfc@1.2::INfc/default in either framework or device VINTF manifest.
+12-26 09:57:22.858 I/hwservicemanager(  630): getTransport: Cannot find entry android.hardware.nfc@1.1::INfc/default in either framework or device VINTF manifest.
+12-26 09:57:22.858 I/hwservicemanager(  630): getTransport: Cannot find entry android.hardware.nfc@1.0::INfc/default in either framework or device VINTF manifest.
+12-26 09:57:22.860 D/com.android.nfc( 4961): Ready for NFC AIDL service (future).
+12-26 09:57:22.860 I/com.android.nfc( 4961): NfcAdaptation::InitializeHalDeviceContext: INfcAidl::fromBinder returned ver(1)
+12-26 09:57:22.860 E/com.android.nfc( 4961): NfcExtn_LibSetup: Failed to find  !!
+12-26 09:57:22.861 I/android.hardware.nfc-service.nxp(  670): Nfc::getConfig
+12-26 09:57:22.861 D/android.hardware.nfc-service.nxp(  670): readConfig; filename is /vendor/etc/libnfc-nxp.conf
+12-26 09:57:22.861 D/android.hardware.nfc-service.nxp(  670): readNxpRFConfig-Enter..Reading /system/vendor/libnfc-nxp_RF.conf
+12-26 09:57:22.862 E/android.hardware.nfc-service.nxp(  670): readConfig Cannot open config file /system/vendor/libnfc-nxp_RF.conf
+12-26 09:57:22.862 D/android.hardware.nfc-service.nxp(  670): readNxpTransitConfig-Enter..Reading /data/vendor/nfc/libnfc-nxpTransit.conf
+12-26 09:57:22.862 E/android.hardware.nfc-service.nxp(  670): readConfig Cannot open config file /data/vendor/nfc/libnfc-nxpTransit.conf
+12-26 09:57:22.862 D/com.android.nfc( 4961): initializeRecoveryOption: recovery option=0
+12-26 09:57:22.862 D/com.android.nfc( 4961): initializeNfceePowerAndLinkConf: Always on set NFCEE_POWER_AND_LINK_CONF=0
+12-26 09:57:22.862 D/com.android.nfc( 4961): initializeDisableAlwaysOnNfceePowerAndLinkConf: Always on set NFCEE_POWER_AND_LINK_CONF=0
+12-26 09:57:22.862 D/com.android.nfc( 4961): nfcManager_initNativeStruc: enter
+12-26 09:57:22.863 D/com.android.nfc( 4961): nfcManager_initNativeStruc: exit
+12-26 09:57:22.887 D/NfcRoutingOptionManager( 4961): mDefaultRoute=0x0
+12-26 09:57:22.887 D/NfcRoutingOptionManager( 4961): mDefaultIsoDepRoute=0x0
+12-26 09:57:22.887 D/NfcRoutingOptionManager( 4961): mDefaultOffHostRoute=0x2
+12-26 09:57:22.887 D/NfcRoutingOptionManager( 4961): mDefaultFelicaRoute=0x0
+12-26 09:57:22.887 D/NfcRoutingOptionManager( 4961): mDefaultScRoute=0x2
+12-26 09:57:22.887 D/NfcRoutingOptionManager( 4961): mOffHostRouteUicc=[2]
+12-26 09:57:22.887 D/NfcRoutingOptionManager( 4961): mOffHostRouteEse=null
+12-26 09:57:22.887 D/NfcRoutingOptionManager( 4961): mAidMatchingSupport=0x1
+12-26 09:57:22.887 D/NfcRoutingOptionManager( 4961): mNdefNfceeRoute=0x10
+12-26 09:57:22.887 D/NfcRoutingOptionManager( 4961): createLookUpTable: route=default, nfceeId=fffffffe
+12-26 09:57:22.887 D/NfcRoutingOptionManager( 4961): createLookUpTable: route=DH, nfceeId=0
+12-26 09:57:22.888 D/NfcRoutingOptionManager( 4961): createLookUpTable: route=UNKNOWN, nfceeId=ffffffff
+12-26 09:57:22.888 D/NfcRoutingOptionManager( 4961): createLookUpTable: route=NDEF-NFCEE, nfceeId=10
+12-26 09:57:22.888 D/NfcRoutingOptionManager( 4961): createLookUpTable: route=SIM1, nfceeId=2
+12-26 09:57:22.888 D/NfcRoutingOptionManager( 4961): createLookUpTable: nfceeId=0, route=DH
+12-26 09:57:22.888 D/NfcRoutingOptionManager( 4961): createLookUpTable: nfceeId=ffffffff, route=UNKNOWN
+12-26 09:57:22.888 D/NfcRoutingOptionManager( 4961): createLookUpTable: nfceeId=10, route=NDEF-NFCEE
+12-26 09:57:22.888 D/NfcRoutingOptionManager( 4961): createLookUpTable: nfceeId=fffffffe, route=default
+12-26 09:57:22.888 D/NfcRoutingOptionManager( 4961): createLookUpTable: nfceeId=2, route=SIM1
+12-26 09:57:22.888 D/NfcRoutingOptionManager( 4961): readRoutingOptionsFromPrefs
+12-26 09:57:22.888 D/NfcRoutingOptionManager( 4961): readRoutingOptionsFromPrefs: create mPrefs in readRoutingOptions
+12-26 09:57:22.893 D/NfcRoutingOptionManager( 4961): readRoutingOptionsFromPrefs: Routing table not overwritten or overlaid
+12-26 09:57:22.894 D/NfcAidRoutingManager( 4961): mDefaultRoute=0x0
+12-26 09:57:22.894 E/NfcRoutingOptionManager( 4961): getAlternativeRouteIfSimIsInvalid: sim is invalid
+12-26 09:57:22.894 D/NfcAidRoutingManager( 4961): mDefaultOffHostRoute=0x0
+12-26 09:57:22.894 D/NfcAidRoutingManager( 4961): mDefaultFelicaRoute=0x0
+12-26 09:57:22.894 D/NfcAidRoutingManager( 4961): mDefaultSysCodeRoute=0x2
+12-26 09:57:22.894 D/NfcAidRoutingManager( 4961): mOffHostRouteUicc=[2]
+12-26 09:57:22.894 D/NfcAidRoutingManager( 4961): mOffHostRouteEse=null
+12-26 09:57:22.894 D/NfcAidRoutingManager( 4961): mAidMatchingSupport=0x1
+12-26 09:57:22.894 D/NfcAidRoutingManager( 4961): mDefaultIsoDepRoute=0x0
+12-26 09:57:22.894 D/NfcRegisteredAidCache( 4961): RegisteredAidCache: Controller supports AID prefix routing
+12-26 09:57:22.894 D/NfcRegisteredT3tIdentifiersCache( 4961): RegisteredT3tIdentifiersCache
+12-26 09:57:22.903 I/NfcCardEmulationManager( 4961): onPreferredPaymentServiceChanged
+12-26 09:57:22.903 D/NfcRegisteredAidCache( 4961): onPreferredPaymentServiceChanged: user:0
+12-26 09:57:22.903 D/NfcRegisteredAidCache( 4961): generateAidCacheLocked: Nb of AIDs to process=0
+12-26 09:57:22.903 D/NfcRegisteredAidCache( 4961): updateRoutingLocked: Not updating routing table because NFC is off
+12-26 09:57:22.903 D/NfcHostEmulationManager( 4961): onPreferredPaymentServiceChanged: service=null for user id: 0
+12-26 09:57:22.905 E/NfcCardEmulationManager( 4961): updateForShouldDefaultToObserveMode: adapter is null, returning
+12-26 09:57:22.905 D/EnabledNfcFCardEmulationServices( 4961): EnabledNfcFServices
+12-26 09:57:22.907 D/NFCPreferredSubscriptionService( 4961): getPreferredSubscriptionId: -1
+12-26 09:57:22.908 D/NFCPreferredSubscriptionService( 4961): onDefaultSubscriptionChanged: 
+12-26 09:57:22.908 D/NFCPreferredSubscriptionService( 4961): Get active subscriptions because list is empty
+12-26 09:57:22.914 D/NFCPreferredSubscriptionService( 4961): Check uicc subscription activated status with SWP supported physical slot
+12-26 09:57:22.920 D/NfcCardEmulationManager( 4961): getActiveSubscriptionInfoById: 1048576
+12-26 09:57:22.920 D/NfcCardEmulationManager( 4961): Get activated uicc subscription with SWP supported physical slot
+12-26 09:57:22.924 I/NfcCardEmulationManager( 4961): onPreferredSubscriptionChanged: subscription_1048576is active(true), type(1)
+12-26 09:57:22.924 D/NfcCardEmulationManager( 4961): updateRouteToPreferredSim: ignore
+12-26 09:57:22.924 D/NfcCardEmulationManager( 4961): updateRouteToPreferredSim: ignore
+12-26 09:57:22.924 D/NfcRoutingOptionManager( 4961): overwriteRoutingTable()
+12-26 09:57:22.925 D/NfcRoutingOptionManager( 4961): overwriteRoutingTable: mDefaultOffHostRoute : 2
+12-26 09:57:22.926 D/NfcRoutingOptionManager( 4961): overwriteRoutingTable: mDefaultFelicaRoute : 0
+12-26 09:57:22.926 D/NfcRegisteredAidCache( 4961): onPreferredSimChanged
+12-26 09:57:22.927 D/NfcRegisteredAidCache( 4961): generateAidCacheLocked: Nb of AIDs to process=0
+12-26 09:57:22.927 D/NfcRegisteredAidCache( 4961): updateRoutingLocked: Not updating routing table because NFC is off
+12-26 09:57:22.927 D/NFCPreferredSubscriptionService( 4961): Registering telephony subscription callback
+12-26 09:57:22.929 D/NfcRegisteredServicesCache( 4961): readDynamicSettingsFromFile
+12-26 09:57:22.930 D/TelephonyUtils( 4961): onSubscriptionsChanged
+12-26 09:57:22.930 D/TelephonyUtils( 4961): onSubscriptionsChanged: Skip when receive the event with registering
+12-26 09:57:22.931 D/NfcRegisteredServicesCache( 4961): readDynamicSettingsFromFile: ## user id - 0
+12-26 09:57:22.932 D/NfcRegisteredServicesCache( 4961): readOthersLocked
+12-26 09:57:22.932 D/NfcRegisteredServicesCache( 4961): readOtherFromFile
+12-26 09:57:22.933 D/NfcRegisteredServicesCache( 4961): invalidateCache
+12-26 09:57:22.950 D/NfcRegisteredServicesCache( 4961): getServicesForCategory: found 4 services for category other
+12-26 09:57:22.950 D/NfcRegisteredServicesCache( 4961): invalidateOther : userId=0
+12-26 09:57:22.951 I/NfcRegisteredServicesCache( 4961): invalidateOther: current user: 0, is managed profile : false
+12-26 09:57:22.951 D/NfcRegisteredAidCache( 4961): onServicesUpdated
+12-26 09:57:22.951 D/NfcRegisteredAidCache( 4961): generateServiceMapLocked: nb services=5
+12-26 09:57:22.952 D/NfcRegisteredAidCache( 4961): generateServiceMapLocked: component=ComponentInfo{com.google.android.gms/com.google.android.gms.tapandpay.hce.service.TpHceService}, category=payment, route=DH
+12-26 09:57:22.952 D/NfcRegisteredAidCache( 4961): generateServiceMapLocked: component=ComponentInfo{com.google.android.gms/com.google.android.gms.nearby.mediums.nearfieldcommunication.NfcAdvertisingService}, category=other, route=DH
+12-26 09:57:22.953 D/NfcRegisteredAidCache( 4961): generateServiceMapLocked: component=ComponentInfo{com.google.android.gms/com.google.android.gms.pay.hce.service.PayHceService}, category=other, route=DH
+12-26 09:57:22.953 D/NfcRegisteredAidCache( 4961): generateServiceMapLocked: component=ComponentInfo{com.google.android.gms/com.google.android.gms.dck.service.DckNfcApduService}, category=other, route=DH
+12-26 09:57:22.953 D/NfcRegisteredAidCache( 4961): generateServiceMapLocked: component=ComponentInfo{com.google.android.gms/com.google.android.gms.fido.hybrid.NfcEmulationService}, category=other, route=DH
+12-26 09:57:22.953 D/NfcRegisteredAidCache( 4961): generateAidCacheLocked: Nb of AIDs to process=6
+12-26 09:57:22.953 D/NfcRegisteredAidCache( 4961): updateRoutingLocked: Not updating routing table because NFC is off
+12-26 09:57:22.954 I/NfcCardEmulationManager( 4961): onPreferredPaymentServiceChanged
+12-26 09:57:22.954 D/NfcRegisteredAidCache( 4961): onPreferredPaymentServiceChanged: user:0
+12-26 09:57:22.954 D/NfcRegisteredAidCache( 4961): generateAidCacheLocked: Nb of AIDs to process=6
+12-26 09:57:22.955 D/NfcRegisteredAidCache( 4961): updateRoutingLocked: Not updating routing table because NFC is off
+12-26 09:57:22.955 D/NfcHostEmulationManager( 4961): onPreferredPaymentServiceChanged: service=null for user id: 0
+12-26 09:57:22.955 D/NfcHostEmulationManager( 4961): updatePollingLoopFilters: service=ApduService: ComponentInfo{com.google.android.gms/com.google.android.gms.tapandpay.hce.service.TpHceService}, UID: 10263, description: Google Pay, Static AID Groups: Category: payment, AIDs:325041592E5359532E4444463031, , Dynamic AID Groups: 
+12-26 09:57:22.955 D/NfcHostEmulationManager( 4961): updatePollingLoopFilters: service=ApduService: ComponentInfo{com.google.android.gms/com.google.android.gms.nearby.mediums.nearfieldcommunication.NfcAdvertisingService}, UID: 10263, description: Nearby, Static AID Groups: Category: other, AIDs:F00000FE2C, , Dynamic AID Groups: 
+12-26 09:57:22.955 D/NfcHostEmulationManager( 4961): updatePollingLoopFilters: service=ApduService: ComponentInfo{com.google.android.gms/com.google.android.gms.pay.hce.service.PayHceService}, UID: 10263, description: Google Wallet, Static AID Groups: , Dynamic AID Groups: Category: other, AIDs:4F53452E5641532E3031, A000000476D0000111, 
+12-26 09:57:22.955 D/NfcHostEmulationManager( 4961): updatePollingLoopFilters: service=ApduService: ComponentInfo{com.google.android.gms/com.google.android.gms.dck.service.DckNfcApduService}, UID: 10263, description: Android Digital Car Key (System Service), Static AID Groups: Category: other, AIDs:A000000809434343444B467631, , Dynamic AID Groups: 
+12-26 09:57:22.955 D/NfcHostEmulationManager( 4961): updatePollingLoopFilters: service=ApduService: ComponentInfo{com.google.android.gms/com.google.android.gms.fido.hybrid.NfcEmulationService}, UID: 10263, description: Fido NFC Emulation Service, Static AID Groups: Category: other, AIDs:A0000006472F0002, , Dynamic AID Groups: 
+12-26 09:57:22.956 I/NfcRegisteredServicesCache( 4961): invalidateCache: New Services => 
+12-26 09:57:22.956 D/NfcRegisteredServicesCache( 4961): invalidateCache: ApduService: ComponentInfo{com.google.android.gms/com.google.android.gms.tapandpay.hce.service.TpHceService}, UID: 10263, description: Google Pay, Static AID Groups: Category: payment, AIDs:325041592E5359532E4444463031, , Dynamic AID Groups: 
+12-26 09:57:22.956 D/NfcRegisteredServicesCache( 4961): invalidateCache: ApduService: ComponentInfo{com.google.android.gms/com.google.android.gms.nearby.mediums.nearfieldcommunication.NfcAdvertisingService}, UID: 10263, description: Nearby, Static AID Groups: Category: other, AIDs:F00000FE2C, , Dynamic AID Groups: 
+12-26 09:57:22.956 D/NfcRegisteredServicesCache( 4961): invalidateCache: ApduService: ComponentInfo{com.google.android.gms/com.google.android.gms.pay.hce.service.PayHceService}, UID: 10263, description: Google Wallet, Static AID Groups: , Dynamic AID Groups: Category: other, AIDs:4F53452E5641532E3031, A000000476D0000111, 
+12-26 09:57:22.956 D/NfcRegisteredServicesCache( 4961): invalidateCache: ApduService: ComponentInfo{com.google.android.gms/com.google.android.gms.dck.service.DckNfcApduService}, UID: 10263, description: Android Digital Car Key (System Service), Static AID Groups: Category: other, AIDs:A000000809434343444B467631, , Dynamic AID Groups: 
+12-26 09:57:22.956 D/NfcRegisteredServicesCache( 4961): invalidateCache: ApduService: ComponentInfo{com.google.android.gms/com.google.android.gms.fido.hybrid.NfcEmulationService}, UID: 10263, description: Fido NFC Emulation Service, Static AID Groups: Category: other, AIDs:A0000006472F0002, , Dynamic AID Groups: 
+12-26 09:57:22.956 D/RegisteredNfcFServicesCache( 4961): readDynamicSystemCodeNfcid2Locked
+12-26 09:57:22.956 D/RegisteredNfcFServicesCache( 4961): readDynamicSystemCodeNfcid2Locked: Dynamic System Code, NFCID2 file does not exist
+12-26 09:57:22.956 D/RegisteredNfcFServicesCache( 4961): invalidateCache
+12-26 09:57:22.956 D/RegisteredNfcFServicesCache( 4961): getInstalledServices
+12-26 09:57:22.957 D/RegisteredNfcFServicesCache( 4961): invalidateCache: Service unchanged, not updating
+12-26 09:57:22.958 I/NfcCardEmulationManager( 4961): onPreferredPaymentServiceChanged
+12-26 09:57:22.958 D/NfcRegisteredAidCache( 4961): onPreferredPaymentServiceChanged: user:0
+12-26 09:57:22.958 D/NfcRegisteredAidCache( 4961): generateAidCacheLocked: Nb of AIDs to process=6
+12-26 09:57:22.957 I/Build333(    0): irq wdog-snarl
+12-26 09:57:22.958 D/NfcRegisteredAidCache( 4961): updateRoutingLocked: Not updating routing table because NFC is off
+12-26 09:57:22.958 D/NfcHostEmulationManager( 4961): onPreferredPaymentServiceChanged: service=null for user id: 0
+12-26 09:57:22.958 D/NfcRegisteredAidCache( 4961): onWalletRoleHolderChanged: Wallet name=null, User=0
+12-26 09:57:22.958 D/NfcRegisteredAidCache( 4961): generateAidCacheLocked: Nb of AIDs to process=6
+12-26 09:57:22.959 D/NfcRegisteredAidCache( 4961): updateRoutingLocked: Not updating routing table because NFC is off
+12-26 09:57:22.959 I/com.android.nfc( 4961): setNfcSecure: enable= 0
+12-26 09:57:22.959 D/com.android.nfc( 4961): NFA_SetNfcSecure:  status=0
+12-26 09:57:22.959 I/        (    0): fv calibrate = 0, fv = 4450000
+12-26 09:57:22.959 I/pm6150_charger(    0): smblib_set_charge_param: float voltage = 4450000 (0x55)
+12-26 09:57:22.959 I/        (    0): smblib_set_recharge_volt recharge volt = 4300000, temp = 22092
+12-26 09:57:22.960 E/QCOM-STEPCHG(    0): handle_jeita: BATT_TEMP = 4345000 FCC = 12200000uA FV = 4480000uV
+12-26 09:57:22.960 I/QCOM-STEPCHG(    0): handle_jeita: handle_jeita pd_auth:0, charge_done:0, fast_mode_dis:1
+12-26 09:57:22.960 E/QCOM-STEPCHG(    0): handle_jeita: handle_jeita last_fv:4480000, curr_fv:4480000
+12-26 09:57:22.961 I/QG-K    (    0): qg_status_change_work: charge_status=1 charge_done=0
+12-26 09:57:22.962 E/QCOM-STEPCHG(    0): handle_step_chg_config: VBATT = 4345000 Step-FCC = 7300000uA taper-fcc: 0 index: 2
+12-26 09:57:22.965 D/NfcService( 4961): checking on firmware download
+12-26 09:57:22.967 D/NfcService( 4961): NFC is on. Doing normal stuff
+12-26 09:57:22.967 D/NfcService( 4961): EnableDisableTask.enableInternal: begin
+12-26 09:57:22.967 I/NfcService( 4961): Enabling NFC
+12-26 09:57:22.966 E/QG-K    (    0): qg_charge_full_update: Failed to get recharge-soc
+12-26 09:57:22.966 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: rm_soc = 3390
+12-26 09:57:22.966 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: fcc_soc = 3602
+12-26 09:57:22.966 I/QG-K    (    0): qg_charge_full_update: soc=94 health=1 charge_full=0 charge_done=0 charge_status=1 batt_temp=263
+12-26 09:57:22.967 E/statsd  ( 1619): Found dropped events: 1 error -19 last atom tag 240 from uid 1027
+12-26 09:57:22.967 W/statsd  ( 1619): SocketLossEvent detected: 9917674839 (firstLossTsNanos), 9917674839 (lastLossTsNanos)
+12-26 09:57:22.967 W/statsd  ( 1619): For uid 1027 atom 240 was lost 1 times with error -19
+12-26 09:57:22.969 D/NfcHostEmulationManager( 4961): onPreferredPaymentServiceChanged: resetting active service
+12-26 09:57:22.969 D/NfcService( 4961): handleMessage: MSG_UPDATE_TECHNOLOGY_ABF_ROUTE
+12-26 09:57:22.969 D/NfcHostEmulationManager( 4961): onPreferredPaymentServiceChanged: resetting active service
+12-26 09:57:22.969 D/NfcCardEmulationManager( 4961): updateForDefaultSwpToEuicc: Euicc CardEmulation is not support
+12-26 09:57:22.969 D/NfcHostEmulationManager( 4961): onPreferredPaymentServiceChanged: resetting active service
+12-26 09:57:22.969 D/NfcService( 4961): handleMessage: MSG_PREFERRED_PAYMENT_CHANGED
+12-26 09:57:22.970 D/SecureElementService( 2753): getReaders() for com.android.nfc
+12-26 09:57:22.972 E/NFC     ( 2532): NFC service dead - attempting to recover
+12-26 09:57:22.972 E/NFC     ( 2532): android.os.DeadObjectException
+12-26 09:57:22.972 E/NFC     ( 2532): 	at android.os.BinderProxy.transactNative(Native Method)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at android.os.BinderProxy.transact(BinderProxy.java:599)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at android.nfc.INfcAdapter$Stub$Proxy.getState(INfcAdapter.java:1339)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at android.nfc.NfcAdapter.lambda$isEnabledStatic$1(NfcAdapter.java:1082)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at android.nfc.NfcAdapter$$ExternalSyntheticLambda36.call(D8$$SyntheticClass:0)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at android.nfc.NfcAdapter.callServiceReturn(NfcAdapter.java:2679)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at android.nfc.NfcAdapter.isEnabledStatic(NfcAdapter.java:1082)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at android.nfc.NfcAdapter.isEnabled(NfcAdapter.java:1100)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at com.android.systemui.statusbar.phone.PhoneStatusBarPolicy$7.onReceive(go/retraceme 4a8ef5533580d5b1bb2b43adda2d2167333e1f1ef6597cc89ca4db47d81faee4:147)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at com.android.systemui.broadcast.ActionReceiver$onReceive$1$1$1.run(go/retraceme 4a8ef5533580d5b1bb2b43adda2d2167333e1f1ef6597cc89ca4db47d81faee4:22)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at android.os.Handler.handleCallback(Handler.java:1070)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at android.os.Looper.dispatchMessage(Looper.java:333)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at android.os.Looper.loopOnce(Looper.java:263)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at android.os.Looper.loop(Looper.java:367)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at android.app.ActivityThread.main(ActivityThread.java:9328)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:569)
+12-26 09:57:22.972 E/NFC     ( 2532): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:929)
+12-26 09:57:22.973 D/libnfc_nci( 4961): GKI_create_task: func=0x0x7069a73010  id=4  name=NFCA_TASK  stack=0x0x0  stackSize=0
+12-26 09:57:22.973 W/ActivityManager( 1769): pid 2532 com.android.systemui sent binder code 6 with flags 2 and got error -32
+12-26 09:57:22.973 D/libnfc_nci( 4961): GKI_create_task: func=0x0x7069a731c0  id=0  name=NFCA_THREAD  stack=0x0x0  stackSize=0
+12-26 09:57:22.973 D/libnfc_nci( 4961): gki_task_entry: task_id=4, thread_id=70629d32c0/70629d32c0, pCond/pMutex=0x0/0x0
+12-26 09:57:22.973 D/libnfc_nci( 4961): GKI_run:  enter
+12-26 09:57:22.973 D/libnfc_nci( 4961): GKI_run:  Start/Stop GKI_timer_update_registered!
+12-26 09:57:22.973 D/libnfc_nci( 4961): GKI_run:  run_cond(0x7069b16e70)=1 
+12-26 09:57:22.973 D/libnfc_nci( 4961): gki_task_entry: task_id=0, thread_id=70618d52c0/70618d52c0, pCond/pMutex=0x0/0x0
+12-26 09:57:22.973 D/libnfc_nci( 4961): GKI_create_task: func=0x0x7069a32310  id=3  name=NFC_TASK  stack=0x0x0  stackSize=0
+12-26 09:57:22.973 D/libnfc_nci( 4961): gki_task_entry: task_id=3, thread_id=70607d72c0/70607d72c0, pCond/pMutex=0x70618d5170/0x70618d5148
+12-26 09:57:22.973 D/libnfc_nci( 4961): GKI_wait:  task=3, pCond/pMutex = 0x70618d5170/0x70618d5148
+12-26 09:57:22.974 W/libnfc_nci( 4961): gki_task_entry: task_id=0 terminating
+12-26 09:57:22.974 D/libnfc_nci( 4961): nfcManager_doInitialize: register VS callbacks
+12-26 09:57:22.976 I/android.hardware.nfc-service.nxp(  670): Nfc::open
+12-26 09:57:22.976 W/android.hardware.nfc-service.nxp(  670): AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+12-26 09:57:22.976 E/android.hardware.nfc-service.nxp(  670): MW-HAL Version: NFC_AR_00_7E800_15.0c.00
+12-26 09:57:22.976 E/NxpHal  (  670): phNxpNciHal_open NFC HAL OPEN
+12-26 09:57:22.977 W/nq-nci 0-0028(    0): gpio_set_value enable: nfc_ioctl_power_states: info: 000000006bbf7e84
+12-26 09:57:22.977 W/nq-nci 0-0028(    0): set firm_gpio to low
+12-26 09:57:22.988 D/QtiCarrierConfigHelper( 2746): WARNING, no carrier configs on phone Id: 1
+12-26 09:57:22.987 W/nq-nci 0-0028(    0): set en_gpio to high gpio
+12-26 09:57:23.097 E/NxpHal  (  670): phNxpNciHal_isULPDetSupported: NxpNci isULPDetSupported false
+12-26 09:57:23.100 I/NxpNciX (  670): len =   4 > 20000100
+12-26 09:57:23.101 I/NxpNciR (  670): len =   6 > 400003001000
+12-26 09:57:23.103 I/NxpNciR (  670): len =  28 > 40011900030E0200080001020380828384025C03FF02000441110122
+12-26 09:57:23.103 D/NxpHal  (  670): processChipType Wrong msg_len. Setting Default ChipType pn80T
+12-26 09:57:23.103 D/NxpHal  (  670): processChipType Product : PN81T
+12-26 09:57:23.103 I/NxpNciX (  670): len =   3 > 200100
+12-26 09:57:23.103 D/android.hardware.nfc-service.nxp(  670): Fw_Lib_Path=/vendor/lib64/libpn557_fw.so
+12-26 09:57:23.104 I/NxpNciR (  670): len =   9 > 4003060001A0050100
+12-26 09:57:23.105 I/NxpNciX (  670): len =   6 > 20030301A005
+12-26 09:57:23.105 E/NxpFwDnld(  670): phDnldNfc_SetDlRspTimeout timeout value =9c4
+12-26 09:57:23.105 W/NxpFwDnld(  670): firmware type not found. Taking default value: 1
+12-26 09:57:23.105 E/NxpFwDnld(  670): free library SUCCESS !!
+12-26 09:57:23.107 I/NxpNciR (  670): len =  40 > 4003250001A00F200404220102000100010001000000000000000000000000000000000000000000
+12-26 09:57:23.108 I/NxpNciX (  670): len =   6 > 20030301A00F
+12-26 09:57:23.108 E/NxpHal  (  670): phNxpNciHal_conf_nfc_forum_mode: command is not provided
+12-26 09:57:23.109 I/android.hardware.nfc-service.nxp(  670): Nfc::open Exit
+12-26 09:57:23.110 E/libbinder.IPCThreadState(  670): binder thread pool (1 threads) starved for 134 ms
+12-26 09:57:23.110 I/android.hardware.nfc-service.nxp(  670): setVerboseLogging
+12-26 09:57:23.112 I/servicemanager(    0): Caller(pid=4961,uid=1027,sid=u:r:nfc:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+12-26 09:57:23.115 I/android.hardware.nfc-service.nxp(  670): write
+12-26 09:57:23.117 I/NxpNciX (  670): len =   4 > 20000101
+12-26 09:57:23.125 I/NxpNciR (  670): len =   6 > 400003001001
+12-26 09:57:23.127 I/android.hardware.nfc-service.nxp(  670): write
+12-26 09:57:23.129 I/NxpNciR (  670): len =  28 > 40011900030E0200080001020380828384025C03FF02000441110122
+12-26 09:57:23.129 I/NxpNciX (  670): len =   3 > 200100
+12-26 09:57:23.130 I/android.hardware.nfc-service.nxp(  670): Nfc::coreInitialized
+12-26 09:57:23.131 I/NxpNciR (  670): len =   8 > 4F02050000014922
+12-26 09:57:23.131 I/NxpNciX (  670): len =   3 > 2F0200
+12-26 09:57:23.133 I/NxpNciX (  670): len =  14 > 20030B05A039A01AA01BA01CA027
+12-26 09:57:23.135 I/NxpNciR (  670): len = 153 > 4003960005A0390101A01A0400000000A01B4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000A01C2C0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000A027140000000000000000000000000000000000000000
+12-26 09:57:23.136 I/NxpNciR (  670): len =   9 > 4003060001A0070102
+12-26 09:57:23.137 I/NxpNciX (  670): len =   6 > 20030301A007
+12-26 09:57:23.138 I/NxpNciX (  670): len =   8 > 20020501A0070103
+12-26 09:57:23.141 I/NxpNciR (  670): len =   5 > 4002020000
+12-26 09:57:23.141 E/NxpHal  (  670): phNxpNciHal_propConfULPDetMode flag 0
+12-26 09:57:23.141 E/NxpHal  (  670): phNxpNciHal_isULPDetSupported: NxpNci isULPDetSupported false
+12-26 09:57:23.143 I/NxpNciR (  670): len =  40 > 4003250001A00F200404220102000100010001000000000000000000000000000000000000000000
+12-26 09:57:23.143 I/NxpNciX (  670): len =   6 > 20030301A00F
+12-26 09:57:23.145 I/NxpNciR (  670): len =  40 > 4003250001A00F200404220102000100010001000000000000000000000000000000000000000000
+12-26 09:57:23.145 I/NxpNciX (  670): len =   6 > 20030301A00F
+12-26 09:57:23.146 D/android.hardware.nfc-service.nxp(  670): isModified enter; conf file type 0
+12-26 09:57:23.147 E/android.hardware.nfc-service.nxp(  670): isModified Unable to open file assume modified
+12-26 09:57:23.149 I/NxpNciX (  670): len =  18 > 20020F01A00E0B310101310000002100100C
+12-26 09:57:23.149 I/NxpNciR (  670): len =   5 > 4002020000
+12-26 09:57:23.150 I/NxpNciR (  670): len =   9 > 4003060001A0950100
+12-26 09:57:23.151 I/NxpNciX (  670): len =   6 > 20030301A095
+12-26 09:57:23.151 D/android.hardware.nfc-service.nxp(  670): request_EEPROM: values are same no update required
+12-26 09:57:23.154 I/NxpNciX (  670): len = 110 > 20026B12A0EC0101A0ED0100A05E0101A0120102A0400101A0410104A04602BA27A04702BA27A042010FA0430103A0DD012DA0D10106A0D40101A0370135A0380404040400A0860177A03A08FA00FA00FA00FA00A029171C07001D0002001D00020040F3F30040F3F33870000002
+12-26 09:57:23.156 I/NxpNciR (  670): len =   5 > 4002020000
+12-26 09:57:23.160 I/NxpNciX (  670): len =  51 > 2002301028010021010030010831010332012038010133005401065001025B010080010181010182010E180101680101850101
+12-26 09:57:23.176 I/NxpNciR (  670): len =   6 > 400203090185
+12-26 09:57:23.176 W/NxpHal  (  670): Invalid Data from config file.
+12-26 09:57:23.677 E/NxpHal  (  670): Core Set Config failed
+12-26 09:57:23.677 W/nq-nci 0-0028(    0): gpio_set_value enable: nfc_ioctl_power_states: info: 000000006bbf7e84
+12-26 09:57:23.677 W/nq-nci 0-0028(    0): set firm_gpio to low
+12-26 09:57:23.687 W/nq-nci 0-0028(    0): set en_gpio to high gpio
+12-26 09:57:23.798 W/nq-nci 0-0028(    0): gpio_set_value disable: nfc_ioctl_power_states: info: 000000006bbf7e84
+12-26 09:57:23.798 W/nq-nci 0-0028(    0): set firm_gpio to low
+12-26 09:57:23.808 W/nq-nci 0-0028(    0): ese_gpio invalid, set en_gpio to low
+12-26 09:57:23.919 W/nq-nci 0-0028(    0): gpio_set_value enable: nfc_ioctl_power_states: info: 000000006bbf7e84
+12-26 09:57:23.919 W/nq-nci 0-0028(    0): set firm_gpio to low
+12-26 09:57:23.930 W/nq-nci 0-0028(    0): set en_gpio to high gpio
+12-26 09:57:23.943 I/NxpNciX (  670): len =   4 > 20000100
+12-26 09:57:23.945 I/NxpNciR (  670): len =   6 > 400003001000
+12-26 09:57:23.946 I/NxpNciR (  670): len =  28 > 40011900030E0200080001020380828384025C03FF02000441110122
+12-26 09:57:23.947 I/NxpNciX (  670): len =   3 > 200100
+12-26 09:57:23.948 I/NxpNciR (  670): len =   8 > 4F02050000014922
+12-26 09:57:23.948 I/NxpNciX (  670): len =   3 > 2F0200
+12-26 09:57:23.950 I/NxpNciX (  670): len =  14 > 20030B05A039A01AA01BA01CA027
+12-26 09:57:23.952 I/NxpNciR (  670): len = 153 > 4003960005A0390101A01A0400000000A01B4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000A01C2C0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000A027140000000000000000000000000000000000000000
+12-26 09:57:23.953 I/NxpNciR (  670): len =   9 > 4003060001A0070103
+12-26 09:57:23.954 I/NxpNciX (  670): len =   6 > 20030301A007
+12-26 09:57:23.955 D/android.hardware.nfc-service.nxp(  670): request_EEPROM: values are same no update required
+12-26 09:57:23.955 E/NxpHal  (  670): phNxpNciHal_propConfULPDetMode flag 0
+12-26 09:57:23.955 E/NxpHal  (  670): phNxpNciHal_isULPDetSupported: NxpNci isULPDetSupported false
+12-26 09:57:23.957 I/NxpNciR (  670): len =  40 > 4003250001A00F200404220102000100010001000000000000000000000000000000000000000000
+12-26 09:57:23.957 I/NxpNciX (  670): len =   6 > 20030301A00F
+12-26 09:57:23.959 I/NxpNciX (  670): len =   6 > 20030301A00F
+12-26 09:57:23.958 I/NxpNciR (  670): len =  40 > 4003250001A00F200404220102000100010001000000000000000000000000000000000000000000
+12-26 09:57:23.959 D/android.hardware.nfc-service.nxp(  670): isModified enter; conf file type 0
+12-26 09:57:23.959 E/android.hardware.nfc-service.nxp(  670): isModified Unable to open file assume modified
+12-26 09:57:23.960 I/NxpNciR (  670): len =   5 > 4002020000
+12-26 09:57:23.961 I/NxpNciX (  670): len =  18 > 20020F01A00E0B310101310000002100100C
+12-26 09:57:23.963 I/NxpNciR (  670): len =   9 > 4003060001A0950100
+12-26 09:57:23.963 I/NxpNciX (  670): len =   6 > 20030301A095
+12-26 09:57:23.963 D/android.hardware.nfc-service.nxp(  670): request_EEPROM: values are same no update required
+12-26 09:57:23.966 I/NxpNciX (  670): len = 110 > 20026B12A0EC0101A0ED0100A05E0101A0120102A0400101A0410104A04602BA27A04702BA27A042010FA0430103A0DD012DA0D10106A0D40101A0370135A0380404040400A0860177A03A08FA00FA00FA00FA00A029171C07001D0002001D00020040F3F30040F3F33870000002
+12-26 09:57:23.969 I/NxpNciR (  670): len =   5 > 4002020000
+12-26 09:57:23.971 I/NxpNciX (  670): len =  51 > 2002301028010021010030010831010332012038010133005401065001025B010080010181010182010E180101680101850101
+12-26 09:57:23.973 I/NxpNciR (  670): len =   6 > 400203090185
+12-26 09:57:23.973 W/NxpHal  (  670): Invalid Data from config file.
+12-26 09:57:24.267 I/smblib_fcc_taper_work(    0): rm_soc = 3390
+12-26 09:57:24.267 I/smblib_fcc_taper_work(    0): fcc_soc = 3602
+12-26 09:57:24.267 I/        (    0): smblib_fcc_taper_work batt_temp=263
+12-26 09:57:24.268 E/        (    0): smblib_fcc_taper_work curr_volt 4309000, too low, or charge full
+12-26 09:57:24.441 D/ActivityManager( 1769): freezing 25483 com.brentpanther.bitcoinwidget
+12-26 09:57:24.445 D/InetDiagMessage( 1769): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-26 09:57:24.446 D/InetDiagMessage( 1769): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-26 09:57:24.446 D/InetDiagMessage( 1769): Destroyed live tcp sockets for uids={10368} in 3ms
+12-26 09:57:24.474 E/NxpHal  (  670): Core Set Config failed
+12-26 09:57:24.474 W/nq-nci 0-0028(    0): gpio_set_value enable: nfc_ioctl_power_states: info: 000000006bbf7e84
+12-26 09:57:24.474 W/nq-nci 0-0028(    0): set firm_gpio to low
+12-26 09:57:24.484 W/nq-nci 0-0028(    0): set en_gpio to high gpio
+12-26 09:57:24.595 W/nq-nci 0-0028(    0): gpio_set_value disable: nfc_ioctl_power_states: info: 000000006bbf7e84
+12-26 09:57:24.595 W/nq-nci 0-0028(    0): set firm_gpio to low
+12-26 09:57:24.605 W/nq-nci 0-0028(    0): ese_gpio invalid, set en_gpio to low
+12-26 09:57:24.716 W/nq-nci 0-0028(    0): gpio_set_value enable: nfc_ioctl_power_states: info: 000000006bbf7e84
+12-26 09:57:24.716 W/nq-nci 0-0028(    0): set firm_gpio to low
+12-26 09:57:24.726 W/nq-nci 0-0028(    0): set en_gpio to high gpio
+12-26 09:57:24.739 I/NxpNciX (  670): len =   4 > 20000100
+12-26 09:57:24.740 I/NxpNciR (  670): len =   6 > 400003001000
+12-26 09:57:24.742 I/NxpNciR (  670): len =  28 > 40011900030E0200080001020380828384025C03FF02000441110122
+12-26 09:57:24.742 I/NxpNciX (  670): len =   3 > 200100
+12-26 09:57:24.743 I/NxpNciR (  670): len =   8 > 4F02050000014922
+12-26 09:57:24.744 I/NxpNciX (  670): len =   3 > 2F0200
+12-26 09:57:24.745 I/NxpNciX (  670): len =  14 > 20030B05A039A01AA01BA01CA027
+12-26 09:57:24.747 I/NxpNciR (  670): len = 153 > 4003960005A0390101A01A0400000000A01B4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000A01C2C0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000A027140000000000000000000000000000000000000000
+12-26 09:57:24.748 I/NxpNciR (  670): len =   9 > 4003060001A0070103
+12-26 09:57:24.749 I/NxpNciX (  670): len =   6 > 20030301A007
+12-26 09:57:24.749 D/android.hardware.nfc-service.nxp(  670): request_EEPROM: values are same no update required
+12-26 09:57:24.749 E/NxpHal  (  670): phNxpNciHal_propConfULPDetMode flag 0
+12-26 09:57:24.749 E/NxpHal  (  670): phNxpNciHal_isULPDetSupported: NxpNci isULPDetSupported false
+12-26 09:57:24.751 I/NxpNciR (  670): len =  40 > 4003250001A00F200404220102000100010001000000000000000000000000000000000000000000
+12-26 09:57:24.751 I/NxpNciX (  670): len =   6 > 20030301A00F
+12-26 09:57:24.752 I/NxpNciR (  670): len =  40 > 4003250001A00F200404220102000100010001000000000000000000000000000000000000000000
+12-26 09:57:24.753 I/NxpNciX (  670): len =   6 > 20030301A00F
+12-26 09:57:24.753 D/android.hardware.nfc-service.nxp(  670): isModified enter; conf file type 0
+12-26 09:57:24.753 E/android.hardware.nfc-service.nxp(  670): isModified Unable to open file assume modified
+12-26 09:57:24.754 I/NxpNciR (  670): len =   5 > 4002020000
+12-26 09:57:24.755 I/NxpNciX (  670): len =  18 > 20020F01A00E0B310101310000002100100C
+12-26 09:57:24.756 I/NxpNciR (  670): len =   9 > 4003060001A0950100
+12-26 09:57:24.756 I/NxpNciX (  670): len =   6 > 20030301A095
+12-26 09:57:24.757 D/android.hardware.nfc-service.nxp(  670): request_EEPROM: values are same no update required
+12-26 09:57:24.760 I/NxpNciX (  670): len = 110 > 20026B12A0EC0101A0ED0100A05E0101A0120102A0400101A0410104A04602BA27A04702BA27A042010FA0430103A0DD012DA0D10106A0D40101A0370135A0380404040400A0860177A03A08FA00FA00FA00FA00A029171C07001D0002001D00020040F3F30040F3F33870000002
+12-26 09:57:24.762 I/NxpNciR (  670): len =   5 > 4002020000
+12-26 09:57:24.765 I/NxpNciX (  670): len =  51 > 2002301028010021010030010831010332012038010133005401065001025B010080010181010182010E180101680101850101
+12-26 09:57:24.766 I/NxpNciR (  670): len =   6 > 400203090185
+12-26 09:57:24.766 W/NxpHal  (  670): Invalid Data from config file.
+12-26 09:57:25.266 E/NxpHal  (  670): Core Set Config failed
+12-26 09:57:25.266 W/nq-nci 0-0028(    0): gpio_set_value enable: nfc_ioctl_power_states: info: 000000006bbf7e84
+12-26 09:57:25.266 W/nq-nci 0-0028(    0): set firm_gpio to low
+12-26 09:57:25.277 W/nq-nci 0-0028(    0): set en_gpio to high gpio
+12-26 09:57:25.321 E/WifiHAL ( 1191): wifihal_event_mgmt_tx_status: secure nan NULL
+12-26 09:57:25.387 W/nq-nci 0-0028(    0): gpio_set_value disable: nfc_ioctl_power_states: info: 000000006bbf7e84
+12-26 09:57:25.387 W/nq-nci 0-0028(    0): set firm_gpio to low
+12-26 09:57:25.397 W/nq-nci 0-0028(    0): ese_gpio invalid, set en_gpio to low
+12-26 09:57:25.508 W/nq-nci 0-0028(    0): gpio_set_value enable: nfc_ioctl_power_states: info: 000000006bbf7e84
+12-26 09:57:25.508 W/nq-nci 0-0028(    0): set firm_gpio to low
+12-26 09:57:25.518 W/nq-nci 0-0028(    0): set en_gpio to high gpio
+12-26 09:57:25.531 I/NxpNciX (  670): len =   4 > 20000100
+12-26 09:57:25.532 I/NxpNciR (  670): len =   6 > 400003001000
+12-26 09:57:25.533 I/NxpNciR (  670): len =  28 > 40011900030E0200080001020380828384025C03FF02000441110122
+12-26 09:57:25.534 I/NxpNciX (  670): len =   3 > 200100
+12-26 09:57:25.535 I/NxpNciR (  670): len =   8 > 4F02050000014922
+12-26 09:57:25.536 I/NxpNciX (  670): len =   3 > 2F0200
+12-26 09:57:25.538 I/NxpNciX (  670): len =  14 > 20030B05A039A01AA01BA01CA027
+12-26 09:57:25.539 I/NxpNciR (  670): len = 153 > 4003960005A0390101A01A0400000000A01B4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000A01C2C0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000A027140000000000000000000000000000000000000000
+12-26 09:57:25.541 I/NxpNciR (  670): len =   9 > 4003060001A0070103
+12-26 09:57:25.542 I/NxpNciX (  670): len =   6 > 20030301A007
+12-26 09:57:25.542 D/android.hardware.nfc-service.nxp(  670): request_EEPROM: values are same no update required
+12-26 09:57:25.542 E/NxpHal  (  670): phNxpNciHal_propConfULPDetMode flag 0
+12-26 09:57:25.542 E/NxpHal  (  670): phNxpNciHal_isULPDetSupported: NxpNci isULPDetSupported false
+12-26 09:57:25.543 I/NxpNciR (  670): len =  40 > 4003250001A00F200404220102000100010001000000000000000000000000000000000000000000
+12-26 09:57:25.544 I/NxpNciX (  670): len =   6 > 20030301A00F
+12-26 09:57:25.545 I/NxpNciR (  670): len =  40 > 4003250001A00F200404220102000100010001000000000000000000000000000000000000000000
+12-26 09:57:25.545 I/NxpNciX (  670): len =   6 > 20030301A00F
+12-26 09:57:25.546 D/android.hardware.nfc-service.nxp(  670): isModified enter; conf file type 0
+12-26 09:57:25.546 E/android.hardware.nfc-service.nxp(  670): isModified Unable to open file assume modified
+12-26 09:57:25.547 I/NxpNciR (  670): len =   5 > 4002020000
+12-26 09:57:25.547 I/NxpNciX (  670): len =  18 > 20020F01A00E0B310101310000002100100C
+12-26 09:57:25.549 I/NxpNciR (  670): len =   9 > 4003060001A0950100
+12-26 09:57:25.549 I/NxpNciX (  670): len =   6 > 20030301A095
+12-26 09:57:25.550 D/android.hardware.nfc-service.nxp(  670): request_EEPROM: values are same no update required
+12-26 09:57:25.553 I/NxpNciX (  670): len = 110 > 20026B12A0EC0101A0ED0100A05E0101A0120102A0400101A0410104A04602BA27A04702BA27A042010FA0430103A0DD012DA0D10106A0D40101A0370135A0380404040400A0860177A03A08FA00FA00FA00FA00A029171C07001D0002001D00020040F3F30040F3F33870000002
+12-26 09:57:25.556 I/NxpNciR (  670): len =   5 > 4002020000
+12-26 09:57:25.558 I/NxpNciX (  670): len =  51 > 2002301028010021010030010831010332012038010133005401065001025B010080010181010182010E180101680101850101
+12-26 09:57:25.560 I/NxpNciR (  670): len =   6 > 400203090185
+12-26 09:57:25.560 W/NxpHal  (  670): Invalid Data from config file.
+12-26 09:57:25.839 E/Slog    (29717): 	
+12-26 09:57:25.839 E/Slog    (29717): 	Thread: main, Method: run (File:w Line:181)
+12-26 09:57:25.839 E/Slog    (29717): 	超时 无数据返回 下一条 BA  20  00  0D  00  B6  00  46  0A  00  A0  00  08  05  1A  0C  17  09  38  0A  01  
+12-26 09:57:25.839 E/Slog    (29717): 	
+12-26 09:57:25.842 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:25.842 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:25.843 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK ON
+12-26 09:57:25.844 D/Slog    (29717): 	
+12-26 09:57:25.844 D/Slog    (29717): 	Thread: main, Method: run (File:w Line:207)
+12-26 09:57:25.844 D/Slog    (29717): 	命令发送 nextCommand 发送数据 BA  20  00  0D  00  E6  00  47  0A  00  A0  00  08  08  1A  0C  17  09  38  0A  01  
+12-26 09:57:25.844 D/Slog    (29717): 	
+12-26 09:57:25.844 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Acquire wakelock is acquired 
+12-26 09:57:25.844 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Writing IBS_WAKE_IND
+12-26 09:57:25.844 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:25.844 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_ACK: 0xFC
+12-26 09:57:25.844 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Signal wack_cond_
+12-26 09:57:25.845 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Unblocked from waiting for FC
+12-26 09:57:25.864 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:25.864 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:25.905 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:26.060 E/NxpHal  (  670): Core Set Config failed
+12-26 09:57:26.060 W/libbinder.Binder(  670): Binder transaction to android.hardware.nfc.INfc code 3 took 2930ms. Data bytes: 68 Reply bytes: 20 Flags: 16
+12-26 09:57:26.061 E/libbinder.IPCThreadState(  670): binder thread pool (1 threads) starved for 2931 ms
+12-26 09:57:26.313 E/        (    0): ibat_ua =-70495
+12-26 09:57:26.316 I/QG-K    (    0): qg_battery_soc_smooth_tracking: soc:97, last_soc:97, raw_soc:97, soc_changed:1, update_now:0, charge_status:1, charge_done:0, batt_ma:-70
+12-26 09:57:26.316 E/QG-K    (    0): soc_monitor_work: soc:97, raw_soc:97, c:-70, s:1
+12-26 09:57:26.845 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceSleep: TX Awake, Sending SLEEP_IND
+12-26 09:57:26.846 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK OFF
+12-26 09:57:26.996 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Release wakelock is released 
+12-26 09:57:27.535 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:27.540 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:27.546 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:27.551 I/Build333(    0): irq usbin-collapse
+12-26 09:57:27.551 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:27.557 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:27.562 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:27.566 I/Build333(    0): irq switcher-power-ok
+12-26 09:57:27.566 I/Build333(    0): irq usbin-uv
+12-26 09:57:27.566 I/pm6150_charger(    0): usbin_uv_irq_handler: IRQ: usbin-uv
+12-26 09:57:27.567 I/[bq2597x-STANDALONE](    0): bq2597x_charger_set_property:POWER_SUPPLY_PROP_CHARGING_ENABLED: disable
+12-26 09:57:27.569 I/[bq2597x-STANDALONE-2](    0): bq2597x_charger_set_property:POWER_SUPPLY_PROP_CHARGING_ENABLED: disable
+12-26 09:57:27.570 I/Build333(    0): irq chg-state-change
+12-26 09:57:27.572 I/Build333(    0): irq usbin-collapse
+12-26 09:57:27.572 I/        (    0): fv calibrate = 0, fv = 4450000
+12-26 09:57:27.572 I/Build333(    0): irq aicl-done
+12-26 09:57:27.572 I/pm6150_charger(    0): smblib_set_charge_param: float voltage = 4450000 (0x55)
+12-26 09:57:27.572 I/        (    0): smblib_set_recharge_volt recharge volt = 4300000, temp = 22092
+12-26 09:57:27.574 E/QG-K    (    0): qg_status_change_work: qg_status_change_work last_status:1, curr_status:3
+12-26 09:57:27.575 E/        (    0): [GTP-ERR][goodix_power_supply_work:2163] unsupport charger state 3
+12-26 09:57:27.586 I/Build333(    0): irq chg-state-change
+12-26 09:57:27.586 I/Build333(    0): irq usbin-uv
+12-26 09:57:27.587 I/pm6150_charger(    0): usbin_uv_irq_handler: IRQ: usbin-uv
+12-26 09:57:27.587 I/Build333(    0): irq switcher-power-ok
+12-26 09:57:27.587 I/[bq2597x-STANDALONE](    0): bq2597x_charger_set_property:POWER_SUPPLY_PROP_CHARGING_ENABLED: disable
+12-26 09:57:27.588 I/[bq2597x-STANDALONE-2](    0): bq2597x_charger_set_property:POWER_SUPPLY_PROP_CHARGING_ENABLED: disable
+12-26 09:57:27.588 I/Build333(    0): irq sdam-sts
+12-26 09:57:27.588 I/        (    0): fv calibrate = 0, fv = 4450000
+12-26 09:57:27.588 I/pm6150_charger(    0): smblib_set_charge_param: float voltage = 4450000 (0x55)
+12-26 09:57:27.588 I/        (    0): smblib_set_recharge_volt recharge volt = 4300000, temp = 22092
+12-26 09:57:27.589 I/        (    0): fv calibrate = 0, fv = 4450000
+12-26 09:57:27.589 I/pm6150_charger(    0): smblib_set_charge_param: float voltage = 4450000 (0x55)
+12-26 09:57:27.589 I/        (    0): smblib_set_recharge_volt recharge volt = 4300000, temp = 22092
+12-26 09:57:27.603 D/QtiCarrierConfigHelper( 2746): WARNING, no carrier configs on phone Id: 1
+12-26 09:57:27.619 D/QtiCarrierConfigHelper( 2746): WARNING, no carrier configs on phone Id: 1
+12-26 09:57:27.691 E/android.hardware.sensors@1.0-service( 1185): ERROR: Fix ultrasound sensor so it does not return error from poll()
+12-26 09:57:27.777 I/QG-K    (    0): qg_status_change_work: charge_status=3 charge_done=0
+12-26 09:57:27.777 I/usbpd0  (    0): typec mode:6 type:6
+12-26 09:57:27.777 E/[USBPD-PM](    0): usb_psy_change_work: usb_psy_change_work
+12-26 09:57:27.778 E/[USBPD-PM](    0): usb_psy_change_work: usb_psy_change_work pd_active:0, pd_auth:0, pps:0, hardreset:0
+12-26 09:57:27.781 E/android.hardware.usb@1.3-service.dual_role_usb( 1190): uevent received SUBSYSTEM=dual_role_usb
+12-26 09:57:27.780 E/QG-K    (    0): qg_charge_full_update: Failed to get recharge-soc
+12-26 09:57:27.781 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: rm_soc = 3390
+12-26 09:57:27.781 I/android.hardware.usb@1.3-service.dual_role_usb( 1190): otg_default
+12-26 09:57:27.782 I/android.hardware.usb@1.3-service.dual_role_usb( 1190): canChangeMode: 1 canChagedata: 1 canChangePower:1
+12-26 09:57:27.782 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: fcc_soc = 3602
+12-26 09:57:27.782 I/QG-K    (    0): qg_charge_full_update: soc=94 health=1 charge_full=0 charge_done=0 charge_status=3 batt_temp=263
+12-26 09:57:27.783 I/UsbPortManager( 1769): ClientCallback V1_2: otg_default
+12-26 09:57:27.784 E/QG-K    (    0): qg_status_change_work: qg_status_change_work last_status:3, curr_status:1
+12-26 09:57:27.786 I/smblib_get_adapter_power_max apdo_max(    0): 0
+12-26 09:57:27.985 I/QG-K    (    0): qg_status_change_work: charge_status=1 charge_done=0
+12-26 09:57:27.985 I/usbpd0  (    0): typec mode:6 type:6
+12-26 09:57:27.985 E/[USBPD-PM](    0): usb_psy_change_work: usb_psy_change_work
+12-26 09:57:27.985 E/[USBPD-PM](    0): usb_psy_change_work: usb_psy_change_work pd_active:0, pd_auth:0, pps:0, hardreset:0
+12-26 09:57:27.987 E/QCOM-STEPCHG(    0): handle_jeita: BATT_TEMP = 4349000 FCC = 12200000uA FV = 4480000uV
+12-26 09:57:27.987 I/QCOM-STEPCHG(    0): handle_jeita: handle_jeita pd_auth:0, charge_done:0, fast_mode_dis:1
+12-26 09:57:27.987 E/QCOM-STEPCHG(    0): handle_jeita: handle_jeita last_fv:4480000, curr_fv:4480000
+12-26 09:57:27.988 E/QCOM-STEPCHG(    0): handle_step_chg_config: VBATT = 4349000 Step-FCC = 7300000uA taper-fcc: 0 index: 2
+12-26 09:57:27.989 E/android.hardware.usb@1.3-service.dual_role_usb( 1190): uevent received SUBSYSTEM=dual_role_usb
+12-26 09:57:27.989 I/android.hardware.usb@1.3-service.dual_role_usb( 1190): otg_default
+12-26 09:57:27.990 I/android.hardware.usb@1.3-service.dual_role_usb( 1190): canChangeMode: 1 canChagedata: 1 canChangePower:1
+12-26 09:57:27.990 I/UsbPortManager( 1769): ClientCallback V1_2: otg_default
+12-26 09:57:27.990 E/QG-K    (    0): qg_charge_full_update: Failed to get recharge-soc
+12-26 09:57:27.992 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: rm_soc = 3390
+12-26 09:57:27.992 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: fcc_soc = 3602
+12-26 09:57:27.992 I/QG-K    (    0): qg_charge_full_update: soc=94 health=1 charge_full=0 charge_done=0 charge_status=1 batt_temp=263
+12-26 09:57:27.993 I/QG-K    (    0): qg_status_change_work: charge_status=1 charge_done=0
+12-26 09:57:27.996 E/QG-K    (    0): qg_charge_full_update: Failed to get recharge-soc
+12-26 09:57:27.996 I/smblib_get_adapter_power_max apdo_max(    0): 0
+12-26 09:57:27.997 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: rm_soc = 3390
+12-26 09:57:27.998 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: fcc_soc = 3602
+12-26 09:57:27.998 I/QG-K    (    0): qg_charge_full_update: soc=94 health=1 charge_full=0 charge_done=0 charge_status=1 batt_temp=263
+12-26 09:57:28.018 W/NotificationManager( 2532): Shedding cancel (dupe) of NotificationKey[user=UserHandle{-1}, pkg=com.android.systemui, tag=auto_saver, id=49], rate limit (5.0) exceeded: input 8.875128, output would be 6.2210064
+12-26 09:57:28.022 D/QtiCarrierConfigHelper( 2746): WARNING, no carrier configs on phone Id: 1
+12-26 09:57:28.618 I/pm6150_charger(    0): smblib_icl_change_work: icl_settled=600000
+12-26 09:57:28.619 I/        (    0): fv calibrate = 0, fv = 4450000
+12-26 09:57:28.619 I/pm6150_charger(    0): smblib_set_charge_param: float voltage = 4450000 (0x55)
+12-26 09:57:28.619 I/        (    0): smblib_set_recharge_volt recharge volt = 4300000, temp = 22092
+12-26 09:57:29.388 I/        (    0): cp_charge_enabled(0), charge_status(1), charge_type(3), batt_health(1)
+12-26 09:57:29.388 I/        (    0): calculate esr condition not satisfy.
+12-26 09:57:29.630 I/logd    (    0): logdr: UID=0 GID=0 PID=5571 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

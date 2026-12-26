@@ -1,0 +1,33 @@
+--- a/smali_classes4/com/oplayer/orunningplus/function/main/icTodaySpecific/icCustomSetting/DeviceDisplayActivity.smali
++++ b/smali_classes4/com/oplayer/orunningplus/function/main/icTodaySpecific/icCustomSetting/DeviceDisplayActivity.smali
+@@ -650,6 +650,30 @@
+     goto :goto_0
+ 
+     :cond_3
++    # BADAZZFIX: this watch never answers the 02/F0 display-config read, so
++    # DeviceDisplayConfig (e3) stays null and W() silently returns without
++    # ever transmitting 02/EE.  Build a config that matches what the screen
++    # currently shows (luminance 25, raise-to-wake on, schedule off) and take
++    # the duration index from the adapter so both stay consistent.
++    new-instance v0, Lcom/oplayer/orunningplus/manager/e3;
++
++    invoke-direct {v0}, Lcom/oplayer/orunningplus/manager/e3;-><init>()V
++
++    const/4 v1, 0x1
++
++    iput v1, v0, Lcom/oplayer/orunningplus/manager/e3;->b:I
++
++    iget-object v1, p0, Lcom/oplayer/orunningplus/function/main/icTodaySpecific/icCustomSetting/DeviceDisplayActivity;->c:Lcom/oplayer/orunningplus/function/main/icTodaySpecific/icCustomSetting/DurationAdapter;
++
++    if-eqz v1, :badazzfix_sync_done
++
++    iget v1, v1, Lcom/oplayer/orunningplus/function/main/icTodaySpecific/icCustomSetting/DurationAdapter;->b:I
++
++    iput v1, v0, Lcom/oplayer/orunningplus/manager/e3;->d:I
++
++    :badazzfix_sync_done
++    iput-object v0, p0, Lcom/oplayer/orunningplus/function/main/icTodaySpecific/icCustomSetting/DeviceDisplayActivity;->d:Lcom/oplayer/orunningplus/manager/e3;
++
+     return-void
+ .end method
+ 

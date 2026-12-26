@@ -1,0 +1,12 @@
+--- a/smali_classes4/com/oplayer/orunningplus/init/LogInitializer.smali
++++ b/smali_classes4/com/oplayer/orunningplus/init/LogInitializer.smali
+@@ -60,7 +60,8 @@
+ 
+     invoke-static {p1}, Lcom/oplayer/orunningplus/utils/r0;->k0(Landroid/content/Context;)Z
+ 
+-    move-result p1
++    # BADAZZPROBE: force log output on
++    const/4 p1, 0x1
+ 
+     sput-boolean p1, Loi/c;->a:Z
+ 

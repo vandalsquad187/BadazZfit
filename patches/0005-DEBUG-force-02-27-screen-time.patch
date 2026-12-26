@@ -1,0 +1,12 @@
+--- a/smali_classes4/com/oplayer/orunningplus/manager/p5.smali
++++ b/smali_classes4/com/oplayer/orunningplus/manager/p5.smali
+@@ -13410,6 +13410,9 @@
+ 
+     move-result v6
+ 
++    # BADAZZFIX: force screen-on time to 10 seconds (02/27 byte2 = 亮屏时间)
++    const/16 v6, 0xa
++
+     int-to-byte v2, v2
+ 
+     int-to-byte v10, v2

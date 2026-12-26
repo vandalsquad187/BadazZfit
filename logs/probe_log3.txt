@@ -1,0 +1,1896 @@
+--------- beginning of main
+12-26 09:57:43.592 W/gle.android.gms( 2875): Missing inline cache for void ebqg.d(ebag, ebsj)
+12-26 09:57:43.702 E/android.hardware.sensors@1.0-service( 1185): ERROR: Fix ultrasound sensor so it does not return error from poll()
+--------- beginning of system
+12-26 09:57:43.718 W/ActivityTaskManager( 1769): callingPackage for (uid=0, pid=6294) has no WPC
+12-26 09:57:43.719 V/GrammaticalInflectionUtils( 1769): AttributionSource: android.content.AttributionSource@7589396f does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-26 09:57:43.722 D/RecentsView( 3027): onTaskDisplayChanged: 627, new displayId = 0
+--------- beginning of kernel
+12-26 09:57:43.721 W/cpufreq (    0): libperfmgr: Invalid min_freq 9999999, clamping to max_freq 1804800
+12-26 09:57:43.721 W/cpufreq (    0): libperfmgr: Invalid min_freq 9999999, clamping to max_freq 2304000
+12-26 09:57:43.721 W/cpufreq (    0): libperfmgr: min_freq 2304000 > max_freq 1708800, clamping to max_freq
+12-26 09:57:43.729 D/ShellDesktopMode( 2532): DesktopRepository: Removes freeform task: taskId=626
+12-26 09:57:43.729 I/ActivityTaskManager( 1769): START u0 {flg=0x10000000 xflg=0x4 cmp=com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity} with LAUNCH_SINGLE_TASK from uid 0 (com.android.shell) (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-26 09:57:43.729 W/ShellDesktopMode( 2532): DesktopRepository: No display id found for task: taskId=626
+12-26 09:57:43.730 D/b/417220811( 3027): invalidateLoadedTasks - previous requestLoadId: -1
+12-26 09:57:43.730 D/ShellSplitScreen( 2532): logExit: no-op, mLoggerSessionId is null
+12-26 09:57:43.730 D/b/417220811( 3027): invalidateLoadedTasks - previous requestLoadId: -1
+12-26 09:57:43.730 V/ShellDesktopMode( 2532): DesktopTasksController: handleRequest request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=627 effectiveUid=10376 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity } baseActivity=ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity} topActivity=ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity} origActivity=null realActivity=ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity} numActivities=1 lastActiveTime=31582953 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@8ffc6a7} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 93) topActivityInfo=ActivityInfo{f98a754 com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatMode=undefinedundefined} topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false isTopAppLocked=false}, pipChange = null, remoteTransitionInfo = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, flags = 0, debugId = 108 }
+12-26 09:57:43.730 V/ShellDesktopMode( 2532): DesktopTasksController: skipping handleRequest reason=triggerTask's display doesn't support desktop mode
+12-26 09:57:43.732 E/perf_hint( 2532): createSessionUsingConfig: PerformanceHint cannot create session. PowerHintSessions are not supported!
+12-26 09:57:43.744 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:57:43.745 I/WindowManager( 1769): Display id=0 rotation changed to 0 from 2, lastOrientation=1 userRotationMode=0 userRotation=0 lastSensorRotation=2
+12-26 09:57:43.745 W/TransitionChain( 1769): Combining updateRot into #108(OPEN|R|0x0) from startAct
+12-26 09:57:43.745 D/BrightnessThermalClamper( 1769): Thermal status observer already started
+12-26 09:57:43.746 I/ActivityTaskManager( 1769): Config changes=20000000 {1.0 262mcc3mnc [de_DE] ldltr sw491dp w491dp h1091dp 352dpi lrg long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.1340 fontWeightAdjustment=300}
+12-26 09:57:43.746 D/audio_hw_primary( 1170): adev_set_parameters: enter: screen_state=on
+12-26 09:57:43.746 D/audio_hw_hfp( 1170): hfp_set_parameters: enter
+12-26 09:57:43.746 D/audio_hw_extn( 1170): audio_extn_fm_set_parameters: Enter
+12-26 09:57:43.749 I/WindowManager( 1769): Override config changes=20000000 {1.0 262mcc3mnc [de_DE] ldltr sw491dp w491dp h1091dp 352dpi lrg long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.1340 fontWeightAdjustment=300} for displayId=0
+12-26 09:57:43.749 W/TransitionChain( 1769): Combining dispOverCfg into #108(OPEN|R|0x0) from startAct
+12-26 09:57:43.752 E/wt_audio_cust( 1170): wt_audio_mmi_setparameter audiock mmi test -2
+12-26 09:57:43.762 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:57:43.768 W/ImageReader_JNI( 1769): Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-26 09:57:43.777 I/CameraService( 1506): CameraService::onTransact: code=0x14 (20)
+12-26 09:57:43.779 E/cameraserver( 1506): CameraServiceExtFactory: dlopen failed: dlopen failed: library "system_ext/lib64/libcsextimpl.so" not found
+12-26 09:57:43.779 E/cameraserver( 1506): CameraServiceExtFactory::onTransact: extension not loaded
+12-26 09:57:43.789 D/ShadeStateTraceLogger( 2532): New configuration change from Shade window. smallestScreenWidthDp: 491, densityDpi: 352
+12-26 09:57:43.790 V/ShellDesktopMode( 2532): DesktopDisplayEventHandler: displayAreaChanged in displayId=0, keyguardLocked=false
+12-26 09:57:43.790 V/ShellDesktopMode( 2532): DesktopDisplayEventHandler: handlePotentialReconnect: No preserved display found for uniqueDisplayId=local:4630946711218184577; aborting.
+12-26 09:57:43.790 V/ShellDesktopMode( 2532): DesktopDisplayEventHandler: createDefaultDesksIfNeeded displays=[0] userId=null
+12-26 09:57:43.792 W/ConstraintSet( 2532): id unknown seamless_vertical_guideline
+12-26 09:57:43.792 W/ConstraintSet( 2532): id unknown action_button_guideline
+12-26 09:57:43.792 W/ConstraintSet( 2532): id unknown icon
+12-26 09:57:43.792 W/ConstraintSet( 2532): id unknown device_suggestion_container
+12-26 09:57:43.792 W/ConstraintSet( 2532): id unknown media_session_vertical_barrier
+12-26 09:57:43.792 W/ConstraintSet( 2532): id unknown media_seamless
+12-26 09:57:43.792 W/ConstraintSet( 2532): id unknown media_action_barrier_start
+12-26 09:57:43.792 W/ConstraintSet( 2532): id unknown media_action_barrier_end
+12-26 09:57:43.792 W/ConstraintSet( 2532): id unknown media_action_barrier_top
+12-26 09:57:43.792 W/ConstraintSet( 2532): id unknown remove_text
+12-26 09:57:43.792 W/ConstraintSet( 2532): id unknown settings
+12-26 09:57:43.792 W/ConstraintSet( 2532): id unknown dismiss
+12-26 09:57:43.792 W/ConstraintSet( 2532): id unknown cancel
+12-26 09:57:43.794 D/ShellSplitScreen( 2532): onTaskInfoChanged: taskId=4 taskAct=null stageId=MAIN displayId=0
+12-26 09:57:43.794 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:57:43.794 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:57:43.794 V/ShellSplitScreen( 2532): Updating status bar for split, no change in state
+12-26 09:57:43.794 V/ShellSplitScreen( 2532): Updating status bar for split, no change in state
+12-26 09:57:43.795 V/ShellDesktopMode( 2532): DesktopDisplayEventHandler: shouldCreateOrWarmUpDesk skipping displayId=0 reason: desktop ineligible
+12-26 09:57:43.795 I/InputManager-JNI( 1769): Viewport [0] to add: local:4630946711218184577, isActive: true
+12-26 09:57:43.799 E/ConfigurationRepository#onConfigChanged( 2532): Failed to send updated state - downstream canceled or failed.
+12-26 09:57:43.799 E/ConfigurationRepository#onConfigChanged( 2532): kotlinx.coroutines.flow.internal.ChildCancelledException: Child of the scoped flow was cancelled
+12-26 09:57:43.799 E/ConfigurationRepository#onConfigChanged( 2532): Failed to send updated state - downstream canceled or failed.
+12-26 09:57:43.799 E/ConfigurationRepository#onConfigChanged( 2532): kotlinx.coroutines.flow.internal.ChildCancelledException: Child of the scoped flow was cancelled
+12-26 09:57:43.799 E/ConfigurationRepository#onConfigChanged( 2532): Failed to send updated state - downstream canceled or failed.
+12-26 09:57:43.799 E/ConfigurationRepository#onConfigChanged( 2532): kotlinx.coroutines.flow.internal.ChildCancelledException: Child of the scoped flow was cancelled
+12-26 09:57:43.809 I/InputReader( 1769): Reconfiguring input devices, changes=DISPLAY_INFO
+12-26 09:57:43.810 D/TaskbarManager( 3027): onConfigurationChanged: {1.0 262mcc3mnc [de_DE] ldltr sw491dp w491dp h1091dp 352dpi lrg long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.1340 fontWeightAdjustment=300} displayId=0 isDefaultDisplay=true
+12-26 09:57:43.810 D/TaskbarManager( 3027): onConfigurationChanged: | configDiff={} displayId=0 isDefaultDisplay=true
+12-26 09:57:43.810 D/TaskbarManager( 3027): onConfigurationChanged: isTaskbarEnabled(dp)=True displayId=0 isDefaultDisplay=true
+12-26 09:57:43.810 D/TaskbarManager( 3027): onConfigurationChanged: call recreateTaskbars displayId=0 isDefaultDisplay=true
+12-26 09:57:43.810 D/TaskbarManager( 3027): recreateTaskbarForDisplay:  displayId=0 isDefaultDisplay=true
+12-26 09:57:43.810 D/TaskbarManager( 3027): recreateTaskbarForDisplay: getting device profile displayId=0 isDefaultDisplay=true
+12-26 09:57:43.810 D/TaskbarManager( 3027): recreateTaskbarForDisplay: destroying taskbar displayId=0 isDefaultDisplay=true
+12-26 09:57:43.810 D/TaskbarManager( 3027): destroyTaskbarForDisplay displayId=0 isDefaultDisplay=true
+12-26 09:57:43.811 V/HandoffSuggestionMetadataLoader( 3027): cancelPendingLoads
+12-26 09:57:43.811 V/HandoffSuggestionList( 3027): Clearing Handoff suggestions.
+12-26 09:57:43.811 D/TaskbarManager( 3027): recreateTaskbarForDisplay: isTaskbarEnabled=true [dp != null (i.e. mUserUnlocked)]=true dp.isTaskbarPresent=false isTaskbarEnabled=true displayExists=true displayId=0 isDefaultDisplay=true
+12-26 09:57:43.811 D/TaskbarManager( 3027): recreateTaskbarForDisplay: creating taskbar displayId=0 isDefaultDisplay=true
+12-26 09:57:43.814 D/AndroidAutoSize(29717): com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity used the global configuration.
+12-26 09:57:43.815 D/AndroidAutoSize(29717): The com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity has been adapted! 
+12-26 09:57:43.815 D/AndroidAutoSize(29717): DeviceDisplayActivity Info: isBaseOnWidth = true, designWidthInDp = 360.000000, designWidthInSubunits = 360.000000, targetDensity = 3.000000, targetScaledDensity = 3.000000, targetDensityDpi = 480, targetXdpi = 3.000000
+12-26 09:57:43.822 V/WindowManager( 1769): Sent Transition (#108) createdAt=12-26 09:57:43.720 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=627 effectiveUid=10376 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity } baseActivity=ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity} topActivity=ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity} origActivity=null realActivity=ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity} numActivities=1 lastActiveTime=31582953 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{e6fc827 Task{5e38836 #627 type=standard A=10376:com.badazz.fit}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 93) topActivityInfo=ActivityInfo{9be4ad4 com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatMode=undefinedundefined} topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false isTopAppLocked=false}, pipChange = null, remoteTransitionInfo = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, flags = 0, debugId = 108 }
+12-26 09:57:43.823 V/WindowManager( 1769):     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-26 09:57:43.823 V/WindowManager( 1769):     info={id=108 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-26 09:57:43.823 V/WindowManager( 1769):         {WCT{RemoteToken{e6fc827 Task{5e38836 #627 type=standard A=10376:com.badazz.fit}}} m=OPEN f=NONE p=WCT{RemoteToken{8fc5d69 DefaultTaskDisplayArea@158893330}} leash=Surface(name=Task=627#1307)/@0xce4f541 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 r=2->0:-1 taskParent=-1 winMode=1 userId=0},
+12-26 09:57:43.823 V/WindowManager( 1769):         {WCT{RemoteToken{c6e433 Task{ebc67df #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER p=WCT{RemoteToken{8fc5d69 DefaultTaskDisplayArea@158893330}} leash=Surface(name=Task=1#44)/@0x4f9a29b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 r=2->0:-1 taskParent=-1 winMode=1 userId=0},
+12-26 09:57:43.823 V/WindowManager( 1769):         {WCT{RemoteToken{8fc5d69 DefaultTaskDisplayArea@158893330}} m=CHANGE f=SHOW_WALLPAPER|FLAG_IS_TASK_DISPLAY_AREA p=WCT{RemoteToken{c032a9f AppZoomOut:2:14@157404358}} leash=Surface(name=DefaultTaskDisplayArea#10)/@0x73c16aa sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 r=2->0:-1},
+12-26 09:57:43.823 V/WindowManager( 1769):         {WCT{RemoteToken{c032a9f AppZoomOut:2:14@157404358}} m=CHANGE f=SHOW_WALLPAPER p=WCT{RemoteToken{a4fc7ec WindowedMagnification:0:31@36484231}} leash=Surface(name=AppZoomOut:2:14#9)/@0x1c344f9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 r=2->0:-1},
+12-26 09:57:43.823 V/WindowManager( 1769):         {m=TO_BACK f=IS_WALLPAPER p=WCT{RemoteToken{f6a37b5 Display{#0 state=ON size=1080x2400 ROTATION_0}}} leash=Surface(name=WallpaperWindowToken{aac1ea8}#76)/@0xe170334 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 r=2->0:-1},
+12-26 09:57:43.823 V/WindowManager( 1769):         {WCT{RemoteToken{a4fc7ec WindowedMagnification:0:31@36484231}} m=CHANGE f=SHOW_WALLPAPER p=WCT{RemoteToken{f6a37b5 Display{#0 state=ON size=1080x2400 ROTATION_0}}} leash=Surface(name=WindowedMagnification:0:31#3)/@0xa329366 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 r=2->0:-1},
+12-26 09:57:43.823 V/WindowManager( 1769):         {WCT{RemoteToken{f6a37b5 Display{#0 state=ON size=1080x2400 ROTATION_0}}} m=CHANGE f=SHOW_WALLPAPER|IS_DISPLAY|DISPLAY_HAS_ALERT_WINDOWS leash=Surface(name=WindowedMagnification:0:31#3)/@0xa329366 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 r=2->0:-1}
+12-26 09:57:43.823 V/WindowManager( 1769):     ]}
+12-26 09:57:43.829 V/WindowManagerShell( 2532): PipTransitionState: Set mIsDisplayChangeScheduled=false
+12-26 09:57:43.829 I/WindowManager( 1769): finishDrawing of orientation change: Window{fe9dd7e u0 de.island.overlay} 49ms
+12-26 09:57:43.831 D/ShellSplitScreen( 2532): startAnimation: transition=108 isSplitActive=false
+12-26 09:57:43.831 V/ShellDesktopMode( 2532): DesktopMixedTransitionHandler: No pending desktop transition
+12-26 09:57:43.834 E/perf_hint( 3027): createSessionUsingConfig: PerformanceHint cannot create session. PowerHintSessions are not supported!
+12-26 09:57:43.836 I/WindowManager( 1769): finishDrawing of orientation change: Window{eeaec1b u0 ScreenDecorOverlayBottom} 55ms
+12-26 09:57:43.837 V/ShellTaskOrganizer( 2532): Task appeared taskId=627 listener=FullscreenTaskListener
+12-26 09:57:43.837 V/ShellTaskOrganizer( 2532): Fullscreen Task Appeared: #627
+12-26 09:57:43.840 I/WindowManager( 1769): finishDrawing of orientation change: Window{4996fb3 u0 ScreenDecorOverlay} 60ms
+12-26 09:57:43.864 E/DateSmartspaceView( 2532): No tap action can be set up
+12-26 09:57:43.866 I/ContextualSearchInvoker( 3027): Contextual Search invocation failed: setting disabled
+12-26 09:57:43.866 D/StatsLog( 3027): LAUNCHER_LAUNCH_OMNI_FAILED_SETTING_DISABLED
+12-26 09:57:43.866 D/ConnectivityService( 1769): requestNetwork for uid/pid:10293/2532 asUid: 10376 activeRequest: null callbackRequest: 462 [NetworkRequest [ REQUEST id=463, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10376 RequestorUid: 10293 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|BLK
+12-26 09:57:43.870 W/BcSmartspaceView( 2532): Current card is not present in the Adapter; cannot log.
+12-26 09:57:43.871 D/ConnectivityService( 1769): NetReassign [463 : null → 100] [c 0] [a 2] [i 3]
+12-26 09:57:43.872 D/WifiNetworkFactory( 1769): got request NetworkRequest [ REQUEST id=463, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10376 RequestorUid: 10293 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+12-26 09:57:43.872 D/UntrustedWifiNetworkFactory( 1769): got request NetworkRequest [ REQUEST id=463, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10376 RequestorUid: 10293 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+12-26 09:57:43.872 D/OemPaidWifiNetworkFactory( 1769): got request NetworkRequest [ REQUEST id=463, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10376 RequestorUid: 10293 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+12-26 09:57:43.872 D/MultiInternetWifiNetworkFactory( 1769): got request NetworkRequest [ REQUEST id=463, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10376 RequestorUid: 10293 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+12-26 09:57:43.876 E/DateSmartspaceView( 2532): No tap action can be set up
+12-26 09:57:43.885 W/BcSmartspaceView( 2532): Current card is not present in the Adapter; cannot log.
+12-26 09:57:43.885 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Einstellungen sectionName: E
+12-26 09:57:43.886 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Kontakte sectionName: K
+12-26 09:57:43.886 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Musik sectionName: M
+12-26 09:57:43.887 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Drive sectionName: D
+12-26 09:57:43.887 W/BcSmartspaceView( 2532): Current card is not present in the Adapter; cannot log.
+12-26 09:57:43.887 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Simple Crypto Widget sectionName: S
+12-26 09:57:43.887 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: GitHub sectionName: G
+12-26 09:57:43.888 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Uhr sectionName: U
+12-26 09:57:43.888 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Brave sectionName: B
+12-26 09:57:43.888 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Nachrichten sectionName: N
+12-26 09:57:43.889 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: WhatsApp sectionName: W
+12-26 09:57:43.889 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Google Play Store sectionName: G
+12-26 09:57:43.889 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: OmniJaws sectionName: O
+12-26 09:57:43.890 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Kalender sectionName: K
+12-26 09:57:43.890 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: ChatGPT sectionName: C
+12-26 09:57:43.891 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: MatLog sectionName: M
+12-26 09:57:43.891 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Smart Launcher sectionName: S
+12-26 09:57:43.892 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Genspark sectionName: G
+12-26 09:57:43.892 W/BcSmartspaceView( 2532): Current card is not present in the Adapter; cannot log.
+12-26 09:57:43.892 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Telegram sectionName: T
+12-26 09:57:43.893 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Claude sectionName: C
+12-26 09:57:43.893 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Grok sectionName: G
+12-26 09:57:43.893 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Digital Wellbeing sectionName: D
+12-26 09:57:43.894 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Unterhaltungen sectionName: U
+12-26 09:57:43.894 D/TaskbarManager( 3027): createTaskbarUIControllerForRecentsViewContainer displayId=0 isDefaultDisplay=true
+12-26 09:57:43.895 D/TaskbarManager( 3027): recreateTaskbarForDisplay: adding rootView displayId=0 isDefaultDisplay=true
+12-26 09:57:43.895 W/BcSmartspaceView( 2532): Current card is not present in the Adapter; cannot log.
+12-26 09:57:43.895 D/TaskbarManager( 3027): addTaskbarRootViewToWindow: displayId=0 isDefaultDisplay=true
+12-26 09:57:43.895 D/TaskbarManager( 3027): addTaskbarRootViewToWindow: rootLayout already added! displayId=0 isDefaultDisplay=true
+12-26 09:57:43.895 D/TaskbarManager( 3027): getTaskbarRootLayoutForDisplay: displayId=0 isDefaultDisplay=true
+12-26 09:57:43.895 D/TaskbarManager( 3027): recreateTaskbarForDisplay: adding root layout displayId=0 isDefaultDisplay=true
+12-26 09:57:43.899 D/b/254119092( 3027): DisplayController#onConfigurationChanged: {1.0 262mcc3mnc [de_DE] ldltr sw491dp w491dp h1091dp 352dpi lrg long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.1340 fontWeightAdjustment=300}
+12-26 09:57:43.904 D/TaskbarManager( 3027): onDisplayInfoChanged: Rotation changed displayId=0 isDefaultDisplay=true
+12-26 09:57:43.904 D/TaskbarManager( 3027): recreateTaskbarForDisplay:  displayId=0 isDefaultDisplay=true
+12-26 09:57:43.904 D/TaskbarManager( 3027): recreateTaskbarForDisplay: getting device profile displayId=0 isDefaultDisplay=true
+12-26 09:57:43.905 D/TaskbarManager( 3027): recreateTaskbarForDisplay: destroying taskbar displayId=0 isDefaultDisplay=true
+12-26 09:57:43.905 D/TaskbarManager( 3027): destroyTaskbarForDisplay displayId=0 isDefaultDisplay=true
+12-26 09:57:43.905 V/HandoffSuggestionMetadataLoader( 3027): cancelPendingLoads
+12-26 09:57:43.905 V/HandoffSuggestionList( 3027): Clearing Handoff suggestions.
+12-26 09:57:43.905 D/TaskbarManager( 3027): recreateTaskbarForDisplay: isTaskbarEnabled=true [dp != null (i.e. mUserUnlocked)]=true dp.isTaskbarPresent=false isTaskbarEnabled=true displayExists=true displayId=0 isDefaultDisplay=true
+12-26 09:57:43.906 D/TaskbarManager( 3027): recreateTaskbarForDisplay: creating taskbar displayId=0 isDefaultDisplay=true
+12-26 09:57:43.912 E/perf_hint( 3027): createSessionUsingConfig: PerformanceHint cannot create session. PowerHintSessions are not supported!
+12-26 09:57:43.931 I/ContextualSearchInvoker( 3027): Contextual Search invocation failed: setting disabled
+12-26 09:57:43.931 D/StatsLog( 3027): LAUNCHER_LAUNCH_OMNI_FAILED_SETTING_DISABLED
+12-26 09:57:43.944 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Einstellungen sectionName: E
+12-26 09:57:43.945 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Kontakte sectionName: K
+12-26 09:57:43.945 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Musik sectionName: M
+12-26 09:57:43.946 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Drive sectionName: D
+12-26 09:57:43.946 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Simple Crypto Widget sectionName: S
+12-26 09:57:43.946 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: GitHub sectionName: G
+12-26 09:57:43.947 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Uhr sectionName: U
+12-26 09:57:43.947 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Brave sectionName: B
+12-26 09:57:43.947 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Nachrichten sectionName: N
+12-26 09:57:43.948 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: WhatsApp sectionName: W
+12-26 09:57:43.948 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Google Play Store sectionName: G
+12-26 09:57:43.948 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: OmniJaws sectionName: O
+12-26 09:57:43.949 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Kalender sectionName: K
+12-26 09:57:43.949 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: ChatGPT sectionName: C
+12-26 09:57:43.949 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: MatLog sectionName: M
+12-26 09:57:43.950 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Smart Launcher sectionName: S
+12-26 09:57:43.950 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Genspark sectionName: G
+12-26 09:57:43.951 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Telegram sectionName: T
+12-26 09:57:43.951 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Claude sectionName: C
+12-26 09:57:43.951 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Grok sectionName: G
+12-26 09:57:43.952 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Digital Wellbeing sectionName: D
+12-26 09:57:43.952 D/AlphabeticIndexCompat( 3027): computeSectionName: cs: Unterhaltungen sectionName: U
+12-26 09:57:43.953 D/TaskbarManager( 3027): createTaskbarUIControllerForRecentsViewContainer displayId=0 isDefaultDisplay=true
+12-26 09:57:43.953 D/TaskbarManager( 3027): recreateTaskbarForDisplay: adding rootView displayId=0 isDefaultDisplay=true
+12-26 09:57:43.953 D/TaskbarManager( 3027): addTaskbarRootViewToWindow: displayId=0 isDefaultDisplay=true
+12-26 09:57:43.953 D/TaskbarManager( 3027): addTaskbarRootViewToWindow: rootLayout already added! displayId=0 isDefaultDisplay=true
+12-26 09:57:43.953 D/TaskbarManager( 3027): getTaskbarRootLayoutForDisplay: displayId=0 isDefaultDisplay=true
+12-26 09:57:43.953 D/TaskbarManager( 3027): recreateTaskbarForDisplay: adding root layout displayId=0 isDefaultDisplay=true
+12-26 09:57:43.957 D/BubbleBarView( 3027): BubbleBar RTL properties changed, new layoutDirection=0 previous layoutDirection=-1
+12-26 09:57:43.964 D/b/417220811( 3027): invalidateLoadedTasks - previous requestLoadId: -1
+12-26 09:57:43.964 I/WindowManager( 1769): finishDrawing of orientation change: Window{56d93e1 u0 Taskbar} 184ms
+12-26 09:57:43.965 D/b/417220811( 3027): invalidateLoadedTasks - previous requestLoadId: -1
+12-26 09:57:43.997 E/perf_hint(29717): createSessionUsingConfig: PerformanceHint cannot create session. PowerHintSessions are not supported!
+12-26 09:57:44.006 I/AsyncRotation( 1769): Async rotation timeout: unfinished windows {WindowToken{af897b type=2000 android.os.BinderProxy@fe5b975}=Operation{a=2 pending=true}}
+12-26 09:57:44.010 D/AndroidAutoSize(29717): com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity used the global configuration.
+12-26 09:57:44.010 D/AndroidAutoSize(29717): The com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity has been adapted! 
+12-26 09:57:44.010 D/AndroidAutoSize(29717): DeviceDisplayActivity Info: isBaseOnWidth = true, designWidthInDp = 360.000000, designWidthInSubunits = 360.000000, targetDensity = 3.000000, targetScaledDensity = 3.000000, targetDensityDpi = 480, targetXdpi = 3.000000
+12-26 09:57:44.011 D/Slog    (29717): 	
+12-26 09:57:44.011 D/Slog    (29717): 	Thread: main, Method: dispatchActivityStarted (File:Application Line:416)
+12-26 09:57:44.011 D/Slog    (29717): 	App处于前台！！！
+12-26 09:57:44.011 D/Slog    (29717): 	
+12-26 09:57:44.012 D/FirebaseSessions(29717): App foregrounded on com.badazz.fit
+12-26 09:57:44.013 I/FIAM.Headless(29717): went foreground
+12-26 09:57:44.013 I/FIAM.Display(29717): Binding to activity: com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity
+12-26 09:57:44.013 I/FIAM.Headless(29717): Setting display event component
+12-26 09:57:44.013 I/[AGC_LOG]EventTriggerManager(29717): triggerEvent: #AppOnForeground
+12-26 09:57:44.013 I/[AGC_LOG]AGC_FetchMessageServer(29717): fetch message from local cache for trigger {#AppOnForeground}
+12-26 09:57:44.014 I/FIAM.Headless(29717): Forcing fetch from service rather than cache. Test Device: false | App Fresh Install: true
+12-26 09:57:44.014 I/[AGC_LOG]AGC_FetchMessageServer(29717): message cache is empty, start fetch msg from server
+12-26 09:57:44.014 I/[AGC_LOG]AGC_FetchMessageServer(29717): appFirstLaunch value is 0
+12-26 09:57:44.014 I/[AGC_LOG]AGC_FetchMessageServer(29717): fetch message from server
+12-26 09:57:44.014 I/FIAM.Headless(29717): Recoverable exception while reading cache: /data/user/0/com.badazz.fit/files/fiam_impressions_store_file: open failed: ENOENT (No such file or directory)
+12-26 09:57:44.015 W/FIAM.Headless(29717): Service fetch error: Firebase Installations Service is unavailable. Please try again later.
+12-26 09:57:44.017 E/perf_hint(29717): createSessionUsingConfig: PerformanceHint cannot create session. PowerHintSessions are not supported!
+12-26 09:57:44.024 D/WindowOnBackDispatcher(29717): setTopOnBackInvokedCallback (unwrapped): android.app.Dialog$$ExternalSyntheticLambda2@97b6e6
+12-26 09:57:44.025 D/CoreBackPreview( 1769): Window{7e07b85 u0 com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6af2d00, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-26 09:57:44.037 D/WindowOnBackDispatcher(29717): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@f413d04
+12-26 09:57:44.039 D/VRI[DeviceDisplayActivity](29717): WindowInsets changed: 1080x2400 statusBars:[0,100,0,0] navigationBars:[0,0,0,53] mandatorySystemGestures:[0,119,0,70] 
+12-26 09:57:44.043 D/CoreBackPreview( 1769): Window{7dfbe32 u0 com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7104ff5, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-26 09:57:44.045 I/ActivityTaskManager( 1769): Displayed com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity for user 0: +324ms
+12-26 09:57:44.089 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.089 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.089 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK ON
+12-26 09:57:44.090 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Acquire wakelock is acquired 
+12-26 09:57:44.090 D/Slog    (29717): 	
+12-26 09:57:44.090 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-12, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.090 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  A8  00  65  02  00  62  00  00  
+12-26 09:57:44.090 D/Slog    (29717): 	
+12-26 09:57:44.090 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Writing IBS_WAKE_IND
+12-26 09:57:44.090 D/Slog    (29717): 	
+12-26 09:57:44.090 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-15, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.090 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  FD  00  64  02  00  51  00  00  
+12-26 09:57:44.090 D/Slog    (29717): 	
+12-26 09:57:44.090 D/Slog    (29717): 	
+12-26 09:57:44.090 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-14, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.090 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  70  00  5F  02  00  2A  00  00  
+12-26 09:57:44.090 D/Slog    (29717): 	
+12-26 09:57:44.090 D/Slog    (29717): 	
+12-26 09:57:44.090 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-13, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.090 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  A2  00  66  02  00  64  00  00  
+12-26 09:57:44.090 D/Slog    (29717): 	
+12-26 09:57:44.090 D/Slog    (29717): 	
+12-26 09:57:44.090 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-3, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.090 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  9B  00  6A  02  00  73  00  00  
+12-26 09:57:44.090 D/Slog    (29717): 	
+12-26 09:57:44.090 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.090 D/Slog    (29717): 	
+12-26 09:57:44.090 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-1, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.090 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  9D  00  68  02  00  71  00  00  
+12-26 09:57:44.090 D/Slog    (29717): 	
+12-26 09:57:44.091 D/Slog    (29717): 	
+12-26 09:57:44.091 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-8, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.091 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  3E  00  61  02  00  10  00  00  
+12-26 09:57:44.091 D/Slog    (29717): 	
+12-26 09:57:44.091 D/Slog    (29717): 	
+12-26 09:57:44.091 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-5, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.091 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  69  00  6B  02  00  F2  00  00  
+12-26 09:57:44.091 D/Slog    (29717): 	
+12-26 09:57:44.091 D/Slog    (29717): 	
+12-26 09:57:44.091 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-6, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.091 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  98  00  69  02  00  72  00  00  
+12-26 09:57:44.091 D/Slog    (29717): 	
+12-26 09:57:44.093 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_ACK: 0xFC
+12-26 09:57:44.093 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.093 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Signal wack_cond_
+12-26 09:57:44.093 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Unblocked from waiting for FC
+12-26 09:57:44.093 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.094 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.094 D/Slog    (29717): 	
+12-26 09:57:44.094 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-9, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.094 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  C7  00  63  02  00  47  00  00  
+12-26 09:57:44.094 D/Slog    (29717): 	
+12-26 09:57:44.096 D/Slog    (29717): 	
+12-26 09:57:44.096 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-10, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.096 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  4C  00  5E  02  00  3E  00  00  
+12-26 09:57:44.096 D/Slog    (29717): 	
+12-26 09:57:44.097 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.097 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.097 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.098 D/Slog    (29717): 	
+12-26 09:57:44.098 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-8, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.098 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  9E  00  67  02  00  70  00  00  
+12-26 09:57:44.098 D/Slog    (29717): 	
+12-26 09:57:44.098 D/Slog    (29717): 	
+12-26 09:57:44.098 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-7, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.098 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  C2  00  62  02  00  44  00  00  
+12-26 09:57:44.098 D/Slog    (29717): 	
+12-26 09:57:44.098 D/Slog    (29717): 	
+12-26 09:57:44.098 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-2, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.098 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  C8  00  60  02  00  42  00  00  
+12-26 09:57:44.098 D/Slog    (29717): 	
+12-26 09:57:44.098 D/Slog    (29717): 	
+12-26 09:57:44.098 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-19, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.098 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  7A  00  6D  02  00  2C  00  00  
+12-26 09:57:44.098 D/Slog    (29717): 	
+12-26 09:57:44.099 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.099 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.099 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.100 D/Slog    (29717): 	
+12-26 09:57:44.100 D/Slog    (29717): 	Thread: DefaultDispatcher-worker-11, Method: resumeWith (File:a Line:8)
+12-26 09:57:44.100 D/Slog    (29717): 	sendInstruction 发送数据 BA  20  00  05  00  63  00  6C  02  00  F4  00  00  
+12-26 09:57:44.100 D/Slog    (29717): 	
+12-26 09:57:44.101 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.101 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.102 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.104 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.104 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.107 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.109 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.109 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.109 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.111 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.113 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.114 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.116 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.116 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.116 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.118 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.118 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.118 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.120 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.120 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.120 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.122 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.123 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.123 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.125 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.125 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.128 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.130 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.130 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.132 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.133 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.133 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.133 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.135 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:44.135 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:44.135 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:44.135 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:44.135 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:44.150 V/WindowManager( 1769): Finish Transition (#108): created at 12-26 09:57:43.720 collect-started=0.054ms request-sent=8.508ms started=18.101ms ready=59.455ms sent=97.556ms commit=24.412ms finished=429.976ms
+12-26 09:57:44.151 D/WallpaperService( 2532): onVisibilityChanged(false): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@f560330
+12-26 09:57:44.151 D/VRI[HomeScreen]( 4189): visibilityChanged oldVisibility=true newVisibility=false
+12-26 09:57:44.177 D/WindowOnBackDispatcher( 4189): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@e006f3e
+12-26 09:57:44.180 D/CoreBackPreview( 1769): Window{78fbc10 u0 ginlemon.flowerfree/ginlemon.flower.HomeScreen}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@be2f671, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-26 09:57:44.183 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:57:44.183 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:44.184 W/Oplayer (29717): 	
+12-26 09:57:44.184 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:44.184 W/Oplayer (29717): 	 Receive BA  30  00  05  00  4C  00  5E  02  00  3E  00  00  
+12-26 09:57:44.184 W/Oplayer (29717): 	
+12-26 09:57:44.184 D/Slog    (29717): 	
+12-26 09:57:44.184 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:780)
+12-26 09:57:44.184 D/Slog    (29717): 	主命令：02 副命令：3E 此条数据的长度：13
+12-26 09:57:44.184 D/Slog    (29717): 	
+12-26 09:57:44.185 D/Slog    (29717): 	
+12-26 09:57:44.185 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:796)
+12-26 09:57:44.185 D/Slog    (29717): 	数据测试 数据实际长度：13, 数据长度：13
+12-26 09:57:44.185 D/Slog    (29717): 	
+12-26 09:57:44.185 E/OplayerErrorLog(29717): next = 0
+12-26 09:57:44.185 D/Slog    (29717): 	
+12-26 09:57:44.185 D/Slog    (29717): 	Thread: main, Method: u (File:p5 Line:2722)
+12-26 09:57:44.185 D/Slog    (29717): 	输出type62
+12-26 09:57:44.185 D/Slog    (29717): 	
+12-26 09:57:44.185 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:44.185 W/Oplayer (29717): 	
+12-26 09:57:44.185 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:44.185 W/Oplayer (29717): 	 Receive BA  30  00  05  00  69  00  6B  02  00  F2  00  00  
+12-26 09:57:44.185 W/Oplayer (29717): 	
+12-26 09:57:44.186 D/Slog    (29717): 	
+12-26 09:57:44.186 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:780)
+12-26 09:57:44.186 D/Slog    (29717): 	主命令：02 副命令：F2 此条数据的长度：13
+12-26 09:57:44.186 D/Slog    (29717): 	
+12-26 09:57:44.186 D/Slog    (29717): 	
+12-26 09:57:44.186 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:796)
+12-26 09:57:44.186 D/Slog    (29717): 	数据测试 数据实际长度：13, 数据长度：13
+12-26 09:57:44.186 D/Slog    (29717): 	
+12-26 09:57:44.186 E/OplayerErrorLog(29717): next = 0
+12-26 09:57:44.186 D/Slog    (29717): 	
+12-26 09:57:44.186 D/Slog    (29717): 	Thread: main, Method: u (File:p5 Line:2722)
+12-26 09:57:44.186 D/Slog    (29717): 	输出type-14
+12-26 09:57:44.186 D/Slog    (29717): 	
+12-26 09:57:44.186 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:44.186 W/Oplayer (29717): 	
+12-26 09:57:44.186 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:44.186 W/Oplayer (29717): 	 Receive BA  30  00  05  00  FD  00  64  02  00  51  00  00  
+12-26 09:57:44.186 W/Oplayer (29717): 	
+12-26 09:57:44.187 D/Slog    (29717): 	
+12-26 09:57:44.187 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:780)
+12-26 09:57:44.187 D/Slog    (29717): 	主命令：02 副命令：51 此条数据的长度：13
+12-26 09:57:44.187 D/Slog    (29717): 	
+12-26 09:57:44.187 D/Slog    (29717): 	
+12-26 09:57:44.187 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:796)
+12-26 09:57:44.187 D/Slog    (29717): 	数据测试 数据实际长度：13, 数据长度：13
+12-26 09:57:44.187 D/Slog    (29717): 	
+12-26 09:57:44.187 E/OplayerErrorLog(29717): next = 0
+12-26 09:57:44.187 D/Slog    (29717): 	
+12-26 09:57:44.187 D/Slog    (29717): 	Thread: main, Method: u (File:p5 Line:2722)
+12-26 09:57:44.187 D/Slog    (29717): 	输出type81
+12-26 09:57:44.187 D/Slog    (29717): 	
+12-26 09:57:44.187 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:44.187 W/Oplayer (29717): 	
+12-26 09:57:44.187 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:44.187 W/Oplayer (29717): 	 Receive BA  30  00  05  00  9B  00  6A  02  00  73  00  00  
+12-26 09:57:44.187 W/Oplayer (29717): 	
+12-26 09:57:44.187 D/Slog    (29717): 	
+12-26 09:57:44.187 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:780)
+12-26 09:57:44.187 D/Slog    (29717): 	主命令：02 副命令：73 此条数据的长度：13
+12-26 09:57:44.187 D/Slog    (29717): 	
+12-26 09:57:44.188 D/Slog    (29717): 	
+12-26 09:57:44.188 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:796)
+12-26 09:57:44.188 D/Slog    (29717): 	数据测试 数据实际长度：13, 数据长度：13
+12-26 09:57:44.188 D/Slog    (29717): 	
+12-26 09:57:44.188 E/OplayerErrorLog(29717): next = 0
+12-26 09:57:44.189 I/ImeTracker( 1769): com.badazz.fit:8dbd79ee: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-26 09:57:44.191 D/Slog    (29717): 	
+12-26 09:57:44.191 D/Slog    (29717): 	Thread: main, Method: h (File:c Line:262)
+12-26 09:57:44.191 D/Slog    (29717): 	===== RemoteConfig =====
+12-26 09:57:44.191 D/Slog    (29717): 	fun=fetchRemoteConfig
+12-26 09:57:44.191 D/Slog    (29717): 	LastFetchStatus=1
+12-26 09:57:44.191 D/Slog    (29717): 	FetchTime=Thu Jan 01 00:59:59 GMT+01:00 1970
+12-26 09:57:44.191 D/Slog    (29717): 	MinInterval=7200s
+12-26 09:57:44.191 D/Slog    (29717): 	LastFetchAge=1798275464191
+12-26 09:57:44.191 D/Slog    (29717): 	========================
+12-26 09:57:44.191 D/Slog    (29717): 	
+12-26 09:57:44.191 D/Slog    (29717): 	
+12-26 09:57:44.191 D/Slog    (29717): 	Thread: main, Method: run (File:a Line:1160)
+12-26 09:57:44.191 D/Slog    (29717): 	fetchAndActivate  fail
+12-26 09:57:44.191 D/Slog    (29717): 	
+12-26 09:57:44.191 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:44.191 W/Oplayer (29717): 	
+12-26 09:57:44.191 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:44.191 W/Oplayer (29717): 	 Receive BA  30  00  05  00  9D  00  68  02  00  71  00  00  
+12-26 09:57:44.191 W/Oplayer (29717): 	
+12-26 09:57:44.191 D/Slog    (29717): 	
+12-26 09:57:44.191 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:780)
+12-26 09:57:44.191 D/Slog    (29717): 	主命令：02 副命令：71 此条数据的长度：13
+12-26 09:57:44.191 D/Slog    (29717): 	
+12-26 09:57:44.192 D/Slog    (29717): 	
+12-26 09:57:44.192 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:796)
+12-26 09:57:44.192 D/Slog    (29717): 	数据测试 数据实际长度：13, 数据长度：13
+12-26 09:57:44.192 D/Slog    (29717): 	
+12-26 09:57:44.192 E/OplayerErrorLog(29717): next = 0
+12-26 09:57:44.192 I/ImeTracker(29717): com.badazz.fit:8dbd79ee: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-26 09:57:44.194 W/App     ( 4189): onTrimMemory, level: the process had been showing  a user interface, and is no longer doing so
+12-26 09:57:44.195 W/ResourcesUtils(29717): resId == 0
+12-26 09:57:44.195 E/AGC_LocalResource(29717): decrypt exception: secretKey = nullraw = null
+12-26 09:57:44.196 W/ResourcesUtils(29717): resId == 0
+12-26 09:57:44.196 E/AGC_LocalResource(29717): decrypt exception: secretKey = nullraw = null
+12-26 09:57:44.197 W/ResourcesUtils(29717): resId == 0
+12-26 09:57:44.197 E/AGC_LocalResource(29717): decrypt exception: secretKey = nullraw = null
+12-26 09:57:44.197 W/[AGC_LOG]HMSInstanceIdWrapper(29717): not find package HmsInstanceId
+12-26 09:57:44.197 I/[AGC_LOG]BackendServiceImpl(29717): sendRequest2
+12-26 09:57:44.198 I/ImeTracker( 1769): system_server:6f085a: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+12-26 09:57:44.198 W/ResourcesUtils(29717): resId == 0
+12-26 09:57:44.198 E/AGC_LocalResource(29717): decrypt exception: secretKey = nullraw = null
+12-26 09:57:44.199 W/ResourcesUtils(29717): resId == 0
+12-26 09:57:44.199 E/AGC_LocalResource(29717): decrypt exception: secretKey = nullraw = null
+12-26 09:57:44.199 I/ImeTracker( 1769): system_server:6f085a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 09:57:44.199 W/ResourcesUtils(29717): resId == 0
+12-26 09:57:44.199 E/AGC_LocalResource(29717): decrypt exception: secretKey = nullraw = null
+12-26 09:57:44.200 I/[AGC_LOG]AGCHost(29717): getCachedHostAsync
+12-26 09:57:44.200 I/[AGC_LOG]AGCHost(29717): isTTLValid false：1798405482793
+12-26 09:57:44.200 I/[AGC_LOG]BackendServiceImpl(29717): clientToken:true
+12-26 09:57:44.200 I/[AGC_LOG]BackendServiceImpl(29717): accessToken:false
+12-26 09:57:44.200 D/AGC_ConfigImpl(29717): getRoutePolicy
+12-26 09:57:44.200 D/AGC_ConfigImpl(29717): getRoutePolicy
+12-26 09:57:44.200 D/AGC_ConfigImpl(29717): getRoutePolicy
+12-26 09:57:44.200 D/AGC_ConfigImpl(29717): getRoutePolicy
+12-26 09:57:44.200 W/ResourcesUtils(29717): resId == 0
+12-26 09:57:44.200 E/AGC_LocalResource(29717): decrypt exception: secretKey = nullraw = null
+12-26 09:57:44.200 D/AGC_ConfigImpl(29717): getRoutePolicy
+12-26 09:57:44.200 D/AGC_ConfigImpl(29717): getRoutePolicy
+12-26 09:57:44.200 D/AGC_ConfigImpl(29717): getRoutePolicy
+12-26 09:57:44.200 D/AGC_ConfigImpl(29717): getRoutePolicy
+12-26 09:57:44.201 W/ResourcesUtils(29717): resId == 0
+12-26 09:57:44.201 E/AGC_LocalResource(29717): decrypt exception: secretKey = nullraw = null
+12-26 09:57:44.202 E/[AGC_LOG]AGC_FetchMessageServer(29717): fetch message from server error:com.huawei.agconnect.exception.AGCServerException:  code: 5 message: url is null
+12-26 09:57:44.219 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:44.872 W/libnfc_nci( 4961): userfaultfd: MOVE ioctl seems unsupported: Connection timed out
+12-26 09:57:44.877 D/libnfc_nci( 4961): ART-GC black_dense_end:0x2000000 mid_gen_end:0x2000000 post_compact_end:0x2053000 black_allocations_begin:0x21ec000 young:0 performed_compaction:1
+12-26 09:57:45.135 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceSleep: TX Awake, Sending SLEEP_IND
+12-26 09:57:45.135 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK OFF
+12-26 09:57:45.286 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Release wakelock is released 
+12-26 09:57:45.743 I/FA      ( 4189): Application backgrounded at: timestamp_millis: 1798275463741
+12-26 09:57:46.235 E/Slog    (29717): 	
+12-26 09:57:46.235 E/Slog    (29717): 	Thread: main, Method: run (File:w Line:181)
+12-26 09:57:46.235 E/Slog    (29717): 	超时 无数据返回 下一条 BA  20  00  0D  00  2F  00  4E  0A  00  A0  00  08  08  1A  0C  18  09  38  0A  01  
+12-26 09:57:46.235 E/Slog    (29717): 	
+12-26 09:57:46.239 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:46.239 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:46.239 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK ON
+12-26 09:57:46.240 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Acquire wakelock is acquired 
+12-26 09:57:46.240 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Writing IBS_WAKE_IND
+12-26 09:57:46.240 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:46.242 D/Slog    (29717): 	
+12-26 09:57:46.242 D/Slog    (29717): 	Thread: main, Method: run (File:w Line:207)
+12-26 09:57:46.242 D/Slog    (29717): 	命令发送 nextCommand 发送数据 BA  20  00  0D  00  7F  00  4F  0A  00  A0  00  08  05  1A  0C  18  09  38  0A  01  
+12-26 09:57:46.242 D/Slog    (29717): 	
+12-26 09:57:46.243 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_ACK: 0xFC
+12-26 09:57:46.243 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Signal wack_cond_
+12-26 09:57:46.243 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Unblocked from waiting for FC
+12-26 09:57:46.249 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:46.249 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:46.290 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:46.795 I/QG-K    (    0): qg_battery_soc_smooth_tracking: soc:97, last_soc:97, raw_soc:97, soc_changed:1, update_now:0, charge_status:1, charge_done:0, batt_ma:76
+12-26 09:57:46.795 E/QG-K    (    0): soc_monitor_work: soc:97, raw_soc:97, c:76, s:1
+12-26 09:57:47.124 I/Build333(    0): irq wdog-bark
+12-26 09:57:47.124 I/pm6150_charger(    0): wdog_bark_irq_handler: IRQ: wdog-bark
+12-26 09:57:47.125 I/        (    0): fv calibrate = 0, fv = 4450000
+12-26 09:57:47.125 I/pm6150_charger(    0): smblib_set_charge_param: float voltage = 4450000 (0x55)
+12-26 09:57:47.125 I/        (    0): smblib_set_recharge_volt recharge volt = 4300000, temp = 22092
+12-26 09:57:47.126 E/QCOM-STEPCHG(    0): handle_jeita: BATT_TEMP = 4320000 FCC = 12200000uA FV = 4480000uV
+12-26 09:57:47.126 I/QCOM-STEPCHG(    0): handle_jeita: handle_jeita pd_auth:0, charge_done:0, fast_mode_dis:1
+12-26 09:57:47.126 E/QCOM-STEPCHG(    0): handle_jeita: handle_jeita last_fv:4480000, curr_fv:4480000
+12-26 09:57:47.128 E/QCOM-STEPCHG(    0): handle_step_chg_config: VBATT = 4320000 Step-FCC = 7300000uA taper-fcc: 0 index: 2
+12-26 09:57:47.130 I/QG-K    (    0): qg_status_change_work: charge_status=1 charge_done=0
+12-26 09:57:47.133 E/QG-K    (    0): qg_charge_full_update: Failed to get recharge-soc
+12-26 09:57:47.133 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: rm_soc = 3390
+12-26 09:57:47.133 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: fcc_soc = 3602
+12-26 09:57:47.133 I/QG-K    (    0): qg_charge_full_update: soc=94 health=1 charge_full=0 charge_done=0 charge_status=1 batt_temp=263
+12-26 09:57:47.161 D/QtiCarrierConfigHelper( 2746): WARNING, no carrier configs on phone Id: 1
+12-26 09:57:47.244 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceSleep: TX Awake, Sending SLEEP_IND
+12-26 09:57:47.244 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK OFF
+12-26 09:57:47.394 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Release wakelock is released 
+12-26 09:57:47.450 I/Build333(    0): irq wdog-snarl
+12-26 09:57:47.452 I/        (    0): fv calibrate = 0, fv = 4450000
+12-26 09:57:47.452 I/pm6150_charger(    0): smblib_set_charge_param: float voltage = 4450000 (0x55)
+12-26 09:57:47.452 I/        (    0): smblib_set_recharge_volt recharge volt = 4300000, temp = 22092
+12-26 09:57:47.453 I/QG-K    (    0): qg_status_change_work: charge_status=1 charge_done=0
+12-26 09:57:47.456 E/QG-K    (    0): qg_charge_full_update: Failed to get recharge-soc
+12-26 09:57:47.457 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: rm_soc = 3390
+12-26 09:57:47.457 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: fcc_soc = 3602
+12-26 09:57:47.457 I/QG-K    (    0): qg_charge_full_update: soc=94 health=1 charge_full=0 charge_done=0 charge_status=1 batt_temp=263
+12-26 09:57:49.194 D/InetDiagMessage( 1769): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-26 09:57:49.195 D/InetDiagMessage( 1769): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-26 09:57:49.195 D/InetDiagMessage( 1769): Destroyed live tcp sockets for uids={10367} in 3ms
+12-26 09:57:49.196 D/InetDiagMessage( 1769): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-26 09:57:49.197 D/InetDiagMessage( 1769): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-26 09:57:49.197 D/InetDiagMessage( 1769): Destroyed live tcp sockets for uids={20367} in 2ms
+12-26 09:57:50.650 W/libbinder.BackendUnifiedServiceManager( 6823): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: input
+12-26 09:57:51.245 E/Slog    (29717): 	
+12-26 09:57:51.245 E/Slog    (29717): 	Thread: main, Method: run (File:w Line:181)
+12-26 09:57:51.245 E/Slog    (29717): 	超时 无数据返回 下一条 BA  20  00  0D  00  7F  00  4F  0A  00  A0  00  08  05  1A  0C  18  09  38  0A  01  
+12-26 09:57:51.245 E/Slog    (29717): 	
+12-26 09:57:51.249 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:51.249 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:51.250 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK ON
+12-26 09:57:51.251 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:51.251 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Acquire wakelock is acquired 
+12-26 09:57:51.251 D/Slog    (29717): 	
+12-26 09:57:51.251 D/Slog    (29717): 	Thread: main, Method: run (File:w Line:207)
+12-26 09:57:51.251 D/Slog    (29717): 	命令发送 nextCommand 发送数据 BA  20  00  0D  00  35  00  50  0A  00  A0  00  08  03  1A  0C  19  09  38  0A  01  
+12-26 09:57:51.251 D/Slog    (29717): 	
+12-26 09:57:51.251 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Writing IBS_WAKE_IND
+12-26 09:57:51.251 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_ACK: 0xFC
+12-26 09:57:51.251 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Signal wack_cond_
+12-26 09:57:51.252 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Unblocked from waiting for FC
+12-26 09:57:51.289 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:51.290 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:51.330 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:51.339 I/NearbyMediums( 2875): No BLE Fast/GATT advertisements found in the latest cycle.
+12-26 09:57:51.339 I/NearbyMediums( 2875): Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing, NearbyConnections.TxAdvertisement}
+12-26 09:57:51.379 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:51.379 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:51.383 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:51.384 W/Oplayer (29717): 	
+12-26 09:57:51.384 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:51.384 W/Oplayer (29717): 	 Receive BA  30  00  69  00  CB  00  50  0A  00  A3  00  64  1A  0C  19  00  00  00  00  
+12-26 09:57:51.384 W/Oplayer (29717): 	
+12-26 09:57:51.385 D/Slog    (29717): 	
+12-26 09:57:51.385 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:780)
+12-26 09:57:51.385 D/Slog    (29717): 	主命令：0A 副命令：A3 此条数据的长度：113
+12-26 09:57:51.385 D/Slog    (29717): 	
+12-26 09:57:51.385 D/Slog    (29717): 	
+12-26 09:57:51.385 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:796)
+12-26 09:57:51.385 D/Slog    (29717): 	数据测试 数据实际长度：20, 数据长度：113
+12-26 09:57:51.385 D/Slog    (29717): 	
+12-26 09:57:51.385 E/OplayerErrorLog(29717): next = 0
+12-26 09:57:51.420 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:51.469 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:51.469 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:51.475 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:51.476 W/Oplayer (29717): 	
+12-26 09:57:51.476 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:51.476 W/Oplayer (29717): 	 Receive 42  00  00  00  7D  00  00  00  AC  00  00  02  D4  00  00  03  B9  00  00  03  
+12-26 09:57:51.476 W/Oplayer (29717): 	
+12-26 09:57:51.479 D/Slog    (29717): 	
+12-26 09:57:51.479 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:51.479 D/Slog    (29717): 	字节长度：40 / 113
+12-26 09:57:51.479 D/Slog    (29717): 	
+12-26 09:57:51.480 D/SlogLib_Tag(29717): 	   dataValue.length: 40
+12-26 09:57:51.510 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:51.559 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:51.559 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:51.562 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:51.563 W/Oplayer (29717): 	
+12-26 09:57:51.563 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:51.563 W/Oplayer (29717): 	 Receive B9  00  00  03  B9  00  00  03  C5  00  00  03  DF  00  00  04  E9  00  00  05  
+12-26 09:57:51.563 W/Oplayer (29717): 	
+12-26 09:57:51.564 D/Slog    (29717): 	
+12-26 09:57:51.564 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:51.564 D/Slog    (29717): 	字节长度：60 / 113
+12-26 09:57:51.564 D/Slog    (29717): 	
+12-26 09:57:51.564 D/SlogLib_Tag(29717): 	   dataValue.length: 60
+12-26 09:57:51.600 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:51.649 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:51.649 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:51.654 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:51.654 W/Oplayer (29717): 	
+12-26 09:57:51.654 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:51.654 W/Oplayer (29717): 	 Receive FC  00  00  05  FC  00  00  06  45  00  00  06  45  00  00  06  45  00  00  06  
+12-26 09:57:51.654 W/Oplayer (29717): 	
+12-26 09:57:51.655 D/Slog    (29717): 	
+12-26 09:57:51.655 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:51.655 D/Slog    (29717): 	字节长度：80 / 113
+12-26 09:57:51.655 D/Slog    (29717): 	
+12-26 09:57:51.655 D/SlogLib_Tag(29717): 	   dataValue.length: 80
+12-26 09:57:51.689 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:51.705 E/android.hardware.sensors@1.0-service( 1185): ERROR: Fix ultrasound sensor so it does not return error from poll()
+12-26 09:57:51.739 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:51.739 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:51.742 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:51.743 W/Oplayer (29717): 	
+12-26 09:57:51.743 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:51.743 W/Oplayer (29717): 	 Receive 45  00  00  06  45  00  00  06  45  00  00  06  6D  00  00  07  90  00  00  07  
+12-26 09:57:51.743 W/Oplayer (29717): 	
+12-26 09:57:51.744 D/Slog    (29717): 	
+12-26 09:57:51.744 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:51.744 D/Slog    (29717): 	字节长度：100 / 113
+12-26 09:57:51.744 D/Slog    (29717): 	
+12-26 09:57:51.744 D/SlogLib_Tag(29717): 	   dataValue.length: 100
+12-26 09:57:51.779 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:51.828 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:51.829 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:51.831 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:51.832 W/Oplayer (29717): 	
+12-26 09:57:51.832 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:51.832 W/Oplayer (29717): 	 Receive D2  00  00  0C  72  00  00  10  32  00  00  17  57  
+12-26 09:57:51.832 W/Oplayer (29717): 	
+12-26 09:57:51.833 D/Slog    (29717): 	
+12-26 09:57:51.833 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:51.833 D/Slog    (29717): 	字节长度：113 / 113
+12-26 09:57:51.833 D/Slog    (29717): 	
+12-26 09:57:51.834 D/Slog    (29717): 	
+12-26 09:57:51.834 D/Slog    (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:51.834 D/Slog    (29717): 	长度对应开始发送下一条数据
+12-26 09:57:51.834 D/Slog    (29717): 	
+12-26 09:57:51.837 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:51.838 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:51.838 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:51.839 D/Slog    (29717): 	
+12-26 09:57:51.839 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:989)
+12-26 09:57:51.839 D/Slog    (29717): 	命令发送 nextCommand 发送数据 BA  20  00  0D  00  4F  00  51  0A  00  A0  00  08  01  1A  0C  19  09  38  0A  01  
+12-26 09:57:51.839 D/Slog    (29717): 	
+12-26 09:57:51.840 D/SlogLib_Tag(29717): 	   dataValue.length: 113
+12-26 09:57:51.841 D/Slog    (29717): 	
+12-26 09:57:51.841 D/Slog    (29717): 	Thread: main, Method: u (File:p5 Line:9429)
+12-26 09:57:51.841 D/Slog    (29717): 	历史步数返回  [{month=12, hour=0, year=2026, step=66, day=25}, {month=12, hour=1, year=2026, step=125, day=25}, {month=12, hour=2, year=2026, step=172, day=25}, {month=12, hour=3, year=2026, step=724, day=25}, {month=12, hour=4, year=2026, step=953, day=25}, {month=12, hour=5, year=2026, step=953, day=25}, {month=12, hour=6, year=2026, step=953, day=25}, {month=12, hour=7, year=2026, step=965, day=25}, {month=12, hour=8, year=2026, step=991, day=25}, {month=12, hour=9, year=2026, step=1257, day=25}, {month=12, hour=10, year=2026, step=1532, day=25}, {month=12, hour=11, year=2026, step=1532, day=25}, {month=12, hour=12, year=2026, step=1605, day=25}, {month=12, hour=13, year=2026, step=1605, day=25}, {month=12, hour=14, year=2026, step=1605, day=25}, {month=12, hour=15, year=2026, step=1605, day=25}, {month=12, hour=16, year=2026, step=1605, day=25}, {month=12, hour=17, year=2026, step=1605, day=25}, {month=12, hour=18, year=2026, step=1645, day=25}, {month=12, hour=19, year=2026, step=1936, day=25}, {month=12, hour=20, year=2026, step=2002, day=25}, {month=12, hour=21, year=2026, step=3186, day=25}, {month=12, hour=22, year=2026, step=4146, day=25}, {month=12, hour=23, year=2026, step=5975, day=25}]
+12-26 09:57:51.841 D/Slog    (29717): 	
+12-26 09:57:51.843 D/Slog    (29717): 	
+12-26 09:57:51.843 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.843 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=0, year=2026, step=66, day=25}
+12-26 09:57:51.843 D/Slog    (29717): 	
+12-26 09:57:51.843 D/Slog    (29717): 	
+12-26 09:57:51.843 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.843 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=1, year=2026, step=125, day=25}
+12-26 09:57:51.843 D/Slog    (29717): 	
+12-26 09:57:51.844 D/Slog    (29717): 	
+12-26 09:57:51.844 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.844 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=2, year=2026, step=172, day=25}
+12-26 09:57:51.844 D/Slog    (29717): 	
+12-26 09:57:51.844 D/Slog    (29717): 	
+12-26 09:57:51.844 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.844 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=3, year=2026, step=724, day=25}
+12-26 09:57:51.844 D/Slog    (29717): 	
+12-26 09:57:51.845 D/Slog    (29717): 	
+12-26 09:57:51.845 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.845 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=4, year=2026, step=953, day=25}
+12-26 09:57:51.845 D/Slog    (29717): 	
+12-26 09:57:51.845 D/Slog    (29717): 	
+12-26 09:57:51.845 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.845 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=5, year=2026, step=953, day=25}
+12-26 09:57:51.845 D/Slog    (29717): 	
+12-26 09:57:51.845 D/Slog    (29717): 	
+12-26 09:57:51.845 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.845 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=6, year=2026, step=953, day=25}
+12-26 09:57:51.845 D/Slog    (29717): 	
+12-26 09:57:51.846 D/Slog    (29717): 	
+12-26 09:57:51.846 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.846 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=7, year=2026, step=965, day=25}
+12-26 09:57:51.846 D/Slog    (29717): 	
+12-26 09:57:51.846 D/Slog    (29717): 	
+12-26 09:57:51.846 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.846 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=8, year=2026, step=991, day=25}
+12-26 09:57:51.846 D/Slog    (29717): 	
+12-26 09:57:51.846 D/Slog    (29717): 	
+12-26 09:57:51.846 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.846 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=9, year=2026, step=1257, day=25}
+12-26 09:57:51.846 D/Slog    (29717): 	
+12-26 09:57:51.847 D/Slog    (29717): 	
+12-26 09:57:51.847 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.847 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=10, year=2026, step=1532, day=25}
+12-26 09:57:51.847 D/Slog    (29717): 	
+12-26 09:57:51.847 D/Slog    (29717): 	
+12-26 09:57:51.847 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.847 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=11, year=2026, step=1532, day=25}
+12-26 09:57:51.847 D/Slog    (29717): 	
+12-26 09:57:51.847 D/Slog    (29717): 	
+12-26 09:57:51.847 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.847 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=12, year=2026, step=1605, day=25}
+12-26 09:57:51.847 D/Slog    (29717): 	
+12-26 09:57:51.847 D/Slog    (29717): 	
+12-26 09:57:51.847 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.847 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=13, year=2026, step=1605, day=25}
+12-26 09:57:51.847 D/Slog    (29717): 	
+12-26 09:57:51.848 D/Slog    (29717): 	
+12-26 09:57:51.848 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.848 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=14, year=2026, step=1605, day=25}
+12-26 09:57:51.848 D/Slog    (29717): 	
+12-26 09:57:51.848 D/Slog    (29717): 	
+12-26 09:57:51.848 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.848 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=15, year=2026, step=1605, day=25}
+12-26 09:57:51.848 D/Slog    (29717): 	
+12-26 09:57:51.848 D/Slog    (29717): 	
+12-26 09:57:51.848 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.848 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=16, year=2026, step=1605, day=25}
+12-26 09:57:51.848 D/Slog    (29717): 	
+12-26 09:57:51.849 D/Slog    (29717): 	
+12-26 09:57:51.849 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.849 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=17, year=2026, step=1605, day=25}
+12-26 09:57:51.849 D/Slog    (29717): 	
+12-26 09:57:51.849 D/Slog    (29717): 	
+12-26 09:57:51.849 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.849 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=18, year=2026, step=1645, day=25}
+12-26 09:57:51.849 D/Slog    (29717): 	
+12-26 09:57:51.849 D/Slog    (29717): 	
+12-26 09:57:51.849 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.849 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=19, year=2026, step=1936, day=25}
+12-26 09:57:51.849 D/Slog    (29717): 	
+12-26 09:57:51.849 D/Slog    (29717): 	
+12-26 09:57:51.849 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.849 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=20, year=2026, step=2002, day=25}
+12-26 09:57:51.849 D/Slog    (29717): 	
+12-26 09:57:51.850 D/Slog    (29717): 	
+12-26 09:57:51.850 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.850 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=21, year=2026, step=3186, day=25}
+12-26 09:57:51.850 D/Slog    (29717): 	
+12-26 09:57:51.850 D/Slog    (29717): 	
+12-26 09:57:51.850 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.850 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=22, year=2026, step=4146, day=25}
+12-26 09:57:51.850 D/Slog    (29717): 	
+12-26 09:57:51.850 D/Slog    (29717): 	
+12-26 09:57:51.850 D/Slog    (29717): 	Thread: Thread-36, Method: run (File:g Line:216)
+12-26 09:57:51.850 D/Slog    (29717): 	历史计步数据 saveHistoryStep  {month=12, hour=23, year=2026, step=5975, day=25}
+12-26 09:57:51.850 D/Slog    (29717): 	
+12-26 09:57:51.850 D/Slog    (29717): 	
+12-26 09:57:51.850 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.850 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=0, year=2026, step=66, day=25}
+12-26 09:57:51.850 D/Slog    (29717): 	
+12-26 09:57:51.851 D/Slog    (29717): 	
+12-26 09:57:51.851 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:51.851 D/Slog    (29717): 	历史步数数据保存differenceStep：66
+12-26 09:57:51.851 D/Slog    (29717): 	
+12-26 09:57:51.851 D/Slog    (29717): 	
+12-26 09:57:51.851 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.851 D/Slog    (29717): 	历史步数数据保存differenceStep1：66
+12-26 09:57:51.851 D/Slog    (29717): 	
+12-26 09:57:51.853 E/Slog    (29717): 	
+12-26 09:57:51.853 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.853 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 00:00:00 GMT+01:00 2026 66
+12-26 09:57:51.853 E/Slog    (29717): 	
+12-26 09:57:51.853 E/Slog    (29717): 	
+12-26 09:57:51.853 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.853 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:51.853 E/Slog    (29717): 	
+12-26 09:57:51.869 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:51.874 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:51.874 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:51.883 D/Slog    (29717): 	
+12-26 09:57:51.883 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.883 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=1, year=2026, step=125, day=25}
+12-26 09:57:51.883 D/Slog    (29717): 	
+12-26 09:57:51.883 D/Slog    (29717): 	
+12-26 09:57:51.883 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:51.883 D/Slog    (29717): 	历史步数数据保存differenceStep：59
+12-26 09:57:51.883 D/Slog    (29717): 	
+12-26 09:57:51.884 D/Slog    (29717): 	
+12-26 09:57:51.884 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.884 D/Slog    (29717): 	历史步数数据保存differenceStep1：59
+12-26 09:57:51.884 D/Slog    (29717): 	
+12-26 09:57:51.887 E/Slog    (29717): 	
+12-26 09:57:51.887 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.887 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 01:00:00 GMT+01:00 2026 59
+12-26 09:57:51.887 E/Slog    (29717): 	
+12-26 09:57:51.887 E/Slog    (29717): 	
+12-26 09:57:51.887 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.887 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:51.887 E/Slog    (29717): 	
+12-26 09:57:51.899 D/Slog    (29717): 	
+12-26 09:57:51.899 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.899 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=2, year=2026, step=172, day=25}
+12-26 09:57:51.899 D/Slog    (29717): 	
+12-26 09:57:51.899 D/Slog    (29717): 	
+12-26 09:57:51.899 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:51.899 D/Slog    (29717): 	历史步数数据保存differenceStep：47
+12-26 09:57:51.899 D/Slog    (29717): 	
+12-26 09:57:51.899 D/Slog    (29717): 	
+12-26 09:57:51.899 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.899 D/Slog    (29717): 	历史步数数据保存differenceStep1：47
+12-26 09:57:51.899 D/Slog    (29717): 	
+12-26 09:57:51.901 E/Slog    (29717): 	
+12-26 09:57:51.901 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.901 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 02:00:00 GMT+01:00 2026 47
+12-26 09:57:51.901 E/Slog    (29717): 	
+12-26 09:57:51.901 E/Slog    (29717): 	
+12-26 09:57:51.901 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.901 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:51.901 E/Slog    (29717): 	
+12-26 09:57:51.914 D/Slog    (29717): 	
+12-26 09:57:51.914 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.914 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=3, year=2026, step=724, day=25}
+12-26 09:57:51.914 D/Slog    (29717): 	
+12-26 09:57:51.914 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:51.915 D/Slog    (29717): 	
+12-26 09:57:51.915 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:51.915 D/Slog    (29717): 	历史步数数据保存differenceStep：552
+12-26 09:57:51.915 D/Slog    (29717): 	
+12-26 09:57:51.915 D/Slog    (29717): 	
+12-26 09:57:51.915 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.915 D/Slog    (29717): 	历史步数数据保存differenceStep1：552
+12-26 09:57:51.915 D/Slog    (29717): 	
+12-26 09:57:51.916 E/Slog    (29717): 	
+12-26 09:57:51.916 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.916 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 03:00:00 GMT+01:00 2026 552
+12-26 09:57:51.916 E/Slog    (29717): 	
+12-26 09:57:51.917 E/Slog    (29717): 	
+12-26 09:57:51.917 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.917 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:51.917 E/Slog    (29717): 	
+12-26 09:57:51.919 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:51.919 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:51.921 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:51.922 W/Oplayer (29717): 	
+12-26 09:57:51.922 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:51.922 W/Oplayer (29717): 	 Receive BA  30  00  26  00  7F  00  51  0A  00  A2  00  21  1A  0C  19  01  01  39  02  
+12-26 09:57:51.922 W/Oplayer (29717): 	
+12-26 09:57:51.923 D/Slog    (29717): 	
+12-26 09:57:51.923 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:780)
+12-26 09:57:51.923 D/Slog    (29717): 	主命令：0A 副命令：A2 此条数据的长度：46
+12-26 09:57:51.923 D/Slog    (29717): 	
+12-26 09:57:51.924 D/Slog    (29717): 	
+12-26 09:57:51.924 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:796)
+12-26 09:57:51.924 D/Slog    (29717): 	数据测试 数据实际长度：20, 数据长度：46
+12-26 09:57:51.924 D/Slog    (29717): 	
+12-26 09:57:51.924 E/OplayerErrorLog(29717): next = 0
+12-26 09:57:51.929 D/Slog    (29717): 	
+12-26 09:57:51.929 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.929 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=4, year=2026, step=953, day=25}
+12-26 09:57:51.929 D/Slog    (29717): 	
+12-26 09:57:51.929 D/Slog    (29717): 	
+12-26 09:57:51.929 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:51.929 D/Slog    (29717): 	历史步数数据保存differenceStep：229
+12-26 09:57:51.929 D/Slog    (29717): 	
+12-26 09:57:51.930 D/Slog    (29717): 	
+12-26 09:57:51.930 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.930 D/Slog    (29717): 	历史步数数据保存differenceStep1：229
+12-26 09:57:51.930 D/Slog    (29717): 	
+12-26 09:57:51.931 E/Slog    (29717): 	
+12-26 09:57:51.931 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.931 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 04:00:00 GMT+01:00 2026 229
+12-26 09:57:51.931 E/Slog    (29717): 	
+12-26 09:57:51.931 E/Slog    (29717): 	
+12-26 09:57:51.931 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.931 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:51.931 E/Slog    (29717): 	
+12-26 09:57:51.943 D/Slog    (29717): 	
+12-26 09:57:51.943 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.943 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=5, year=2026, step=953, day=25}
+12-26 09:57:51.943 D/Slog    (29717): 	
+12-26 09:57:51.944 D/Slog    (29717): 	
+12-26 09:57:51.944 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:51.944 D/Slog    (29717): 	历史步数数据保存differenceStep：0
+12-26 09:57:51.944 D/Slog    (29717): 	
+12-26 09:57:51.945 D/Slog    (29717): 	
+12-26 09:57:51.945 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.945 D/Slog    (29717): 	历史步数数据保存differenceStep1：0
+12-26 09:57:51.945 D/Slog    (29717): 	
+12-26 09:57:51.947 E/Slog    (29717): 	
+12-26 09:57:51.947 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.947 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 05:00:00 GMT+01:00 2026 0
+12-26 09:57:51.947 E/Slog    (29717): 	
+12-26 09:57:51.948 E/Slog    (29717): 	
+12-26 09:57:51.948 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.948 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:51.948 E/Slog    (29717): 	
+12-26 09:57:51.958 D/Slog    (29717): 	
+12-26 09:57:51.958 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.958 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=6, year=2026, step=953, day=25}
+12-26 09:57:51.958 D/Slog    (29717): 	
+12-26 09:57:51.959 D/Slog    (29717): 	
+12-26 09:57:51.959 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:51.959 D/Slog    (29717): 	历史步数数据保存differenceStep：0
+12-26 09:57:51.959 D/Slog    (29717): 	
+12-26 09:57:51.959 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:51.959 D/Slog    (29717): 	
+12-26 09:57:51.959 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.959 D/Slog    (29717): 	历史步数数据保存differenceStep1：0
+12-26 09:57:51.959 D/Slog    (29717): 	
+12-26 09:57:51.962 E/Slog    (29717): 	
+12-26 09:57:51.962 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.962 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 06:00:00 GMT+01:00 2026 0
+12-26 09:57:51.962 E/Slog    (29717): 	
+12-26 09:57:51.962 E/Slog    (29717): 	
+12-26 09:57:51.962 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.962 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:51.962 E/Slog    (29717): 	
+12-26 09:57:51.973 D/Slog    (29717): 	
+12-26 09:57:51.973 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.973 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=7, year=2026, step=965, day=25}
+12-26 09:57:51.973 D/Slog    (29717): 	
+12-26 09:57:51.973 D/Slog    (29717): 	
+12-26 09:57:51.973 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:51.973 D/Slog    (29717): 	历史步数数据保存differenceStep：12
+12-26 09:57:51.973 D/Slog    (29717): 	
+12-26 09:57:51.974 D/Slog    (29717): 	
+12-26 09:57:51.974 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.974 D/Slog    (29717): 	历史步数数据保存differenceStep1：12
+12-26 09:57:51.974 D/Slog    (29717): 	
+12-26 09:57:51.975 E/Slog    (29717): 	
+12-26 09:57:51.975 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.975 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 07:00:00 GMT+01:00 2026 12
+12-26 09:57:51.975 E/Slog    (29717): 	
+12-26 09:57:51.976 E/Slog    (29717): 	
+12-26 09:57:51.976 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.976 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:51.976 E/Slog    (29717): 	
+12-26 09:57:51.987 D/Slog    (29717): 	
+12-26 09:57:51.987 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.987 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=8, year=2026, step=991, day=25}
+12-26 09:57:51.987 D/Slog    (29717): 	
+12-26 09:57:51.987 D/Slog    (29717): 	
+12-26 09:57:51.987 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:51.987 D/Slog    (29717): 	历史步数数据保存differenceStep：26
+12-26 09:57:51.987 D/Slog    (29717): 	
+12-26 09:57:51.988 D/Slog    (29717): 	
+12-26 09:57:51.988 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:51.988 D/Slog    (29717): 	历史步数数据保存differenceStep1：26
+12-26 09:57:51.988 D/Slog    (29717): 	
+12-26 09:57:51.989 E/Slog    (29717): 	
+12-26 09:57:51.989 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.989 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 08:00:00 GMT+01:00 2026 26
+12-26 09:57:51.989 E/Slog    (29717): 	
+12-26 09:57:51.990 E/Slog    (29717): 	
+12-26 09:57:51.990 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:51.990 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:51.990 E/Slog    (29717): 	
+12-26 09:57:52.000 D/Slog    (29717): 	
+12-26 09:57:52.000 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.000 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=9, year=2026, step=1257, day=25}
+12-26 09:57:52.000 D/Slog    (29717): 	
+12-26 09:57:52.000 D/Slog    (29717): 	
+12-26 09:57:52.000 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.000 D/Slog    (29717): 	历史步数数据保存differenceStep：266
+12-26 09:57:52.000 D/Slog    (29717): 	
+12-26 09:57:52.001 D/Slog    (29717): 	
+12-26 09:57:52.001 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.001 D/Slog    (29717): 	历史步数数据保存differenceStep1：266
+12-26 09:57:52.001 D/Slog    (29717): 	
+12-26 09:57:52.003 E/Slog    (29717): 	
+12-26 09:57:52.003 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.003 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 09:00:00 GMT+01:00 2026 266
+12-26 09:57:52.003 E/Slog    (29717): 	
+12-26 09:57:52.003 E/Slog    (29717): 	
+12-26 09:57:52.003 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.003 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.003 E/Slog    (29717): 	
+12-26 09:57:52.008 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:52.009 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:52.011 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:52.012 W/Oplayer (29717): 	
+12-26 09:57:52.012 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:52.012 W/Oplayer (29717): 	 Receive 03  2E  01  04  00  00  04  0A  01  04  0E  02  04  28  01  05  17  02  05  2A  
+12-26 09:57:52.012 W/Oplayer (29717): 	
+12-26 09:57:52.013 D/Slog    (29717): 	
+12-26 09:57:52.013 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.013 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=10, year=2026, step=1532, day=25}
+12-26 09:57:52.013 D/Slog    (29717): 	
+12-26 09:57:52.013 D/Slog    (29717): 	
+12-26 09:57:52.013 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:52.013 D/Slog    (29717): 	字节长度：40 / 46
+12-26 09:57:52.013 D/Slog    (29717): 	
+12-26 09:57:52.013 D/Slog    (29717): 	
+12-26 09:57:52.013 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.013 D/Slog    (29717): 	历史步数数据保存differenceStep：275
+12-26 09:57:52.013 D/Slog    (29717): 	
+12-26 09:57:52.013 D/SlogLib_Tag(29717): 	   dataValue.length: 40
+12-26 09:57:52.014 D/Slog    (29717): 	
+12-26 09:57:52.014 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.014 D/Slog    (29717): 	历史步数数据保存differenceStep1：275
+12-26 09:57:52.014 D/Slog    (29717): 	
+12-26 09:57:52.015 E/Slog    (29717): 	
+12-26 09:57:52.015 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.015 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 10:00:00 GMT+01:00 2026 275
+12-26 09:57:52.015 E/Slog    (29717): 	
+12-26 09:57:52.015 E/Slog    (29717): 	
+12-26 09:57:52.015 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.015 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.015 E/Slog    (29717): 	
+12-26 09:57:52.024 D/Slog    (29717): 	
+12-26 09:57:52.024 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.024 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=11, year=2026, step=1532, day=25}
+12-26 09:57:52.024 D/Slog    (29717): 	
+12-26 09:57:52.025 D/Slog    (29717): 	
+12-26 09:57:52.025 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.025 D/Slog    (29717): 	历史步数数据保存differenceStep：0
+12-26 09:57:52.025 D/Slog    (29717): 	
+12-26 09:57:52.025 D/Slog    (29717): 	
+12-26 09:57:52.025 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.025 D/Slog    (29717): 	历史步数数据保存differenceStep1：0
+12-26 09:57:52.025 D/Slog    (29717): 	
+12-26 09:57:52.026 E/Slog    (29717): 	
+12-26 09:57:52.026 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.026 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 11:00:00 GMT+01:00 2026 0
+12-26 09:57:52.026 E/Slog    (29717): 	
+12-26 09:57:52.026 E/Slog    (29717): 	
+12-26 09:57:52.026 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.026 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.026 E/Slog    (29717): 	
+12-26 09:57:52.036 D/Slog    (29717): 	
+12-26 09:57:52.036 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.036 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=12, year=2026, step=1605, day=25}
+12-26 09:57:52.036 D/Slog    (29717): 	
+12-26 09:57:52.036 D/Slog    (29717): 	
+12-26 09:57:52.036 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.036 D/Slog    (29717): 	历史步数数据保存differenceStep：73
+12-26 09:57:52.036 D/Slog    (29717): 	
+12-26 09:57:52.037 D/Slog    (29717): 	
+12-26 09:57:52.037 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.037 D/Slog    (29717): 	历史步数数据保存differenceStep1：73
+12-26 09:57:52.037 D/Slog    (29717): 	
+12-26 09:57:52.038 E/Slog    (29717): 	
+12-26 09:57:52.038 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.038 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 12:00:00 GMT+01:00 2026 73
+12-26 09:57:52.038 E/Slog    (29717): 	
+12-26 09:57:52.038 E/Slog    (29717): 	
+12-26 09:57:52.038 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.038 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.038 E/Slog    (29717): 	
+12-26 09:57:52.049 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:52.052 D/Slog    (29717): 	
+12-26 09:57:52.052 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.052 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=13, year=2026, step=1605, day=25}
+12-26 09:57:52.052 D/Slog    (29717): 	
+12-26 09:57:52.052 D/Slog    (29717): 	
+12-26 09:57:52.052 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.052 D/Slog    (29717): 	历史步数数据保存differenceStep：0
+12-26 09:57:52.052 D/Slog    (29717): 	
+12-26 09:57:52.053 D/Slog    (29717): 	
+12-26 09:57:52.053 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.053 D/Slog    (29717): 	历史步数数据保存differenceStep1：0
+12-26 09:57:52.053 D/Slog    (29717): 	
+12-26 09:57:52.054 E/Slog    (29717): 	
+12-26 09:57:52.054 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.054 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 13:00:00 GMT+01:00 2026 0
+12-26 09:57:52.054 E/Slog    (29717): 	
+12-26 09:57:52.054 E/Slog    (29717): 	
+12-26 09:57:52.054 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.054 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.054 E/Slog    (29717): 	
+12-26 09:57:52.065 D/Slog    (29717): 	
+12-26 09:57:52.065 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.065 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=14, year=2026, step=1605, day=25}
+12-26 09:57:52.065 D/Slog    (29717): 	
+12-26 09:57:52.065 D/Slog    (29717): 	
+12-26 09:57:52.065 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.065 D/Slog    (29717): 	历史步数数据保存differenceStep：0
+12-26 09:57:52.065 D/Slog    (29717): 	
+12-26 09:57:52.065 D/Slog    (29717): 	
+12-26 09:57:52.065 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.065 D/Slog    (29717): 	历史步数数据保存differenceStep1：0
+12-26 09:57:52.065 D/Slog    (29717): 	
+12-26 09:57:52.067 E/Slog    (29717): 	
+12-26 09:57:52.067 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.067 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 14:00:00 GMT+01:00 2026 0
+12-26 09:57:52.067 E/Slog    (29717): 	
+12-26 09:57:52.067 E/Slog    (29717): 	
+12-26 09:57:52.067 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.067 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.067 E/Slog    (29717): 	
+12-26 09:57:52.080 D/Slog    (29717): 	
+12-26 09:57:52.080 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.080 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=15, year=2026, step=1605, day=25}
+12-26 09:57:52.080 D/Slog    (29717): 	
+12-26 09:57:52.080 D/Slog    (29717): 	
+12-26 09:57:52.080 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.080 D/Slog    (29717): 	历史步数数据保存differenceStep：0
+12-26 09:57:52.080 D/Slog    (29717): 	
+12-26 09:57:52.081 D/Slog    (29717): 	
+12-26 09:57:52.081 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.081 D/Slog    (29717): 	历史步数数据保存differenceStep1：0
+12-26 09:57:52.081 D/Slog    (29717): 	
+12-26 09:57:52.082 E/Slog    (29717): 	
+12-26 09:57:52.082 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.082 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 15:00:00 GMT+01:00 2026 0
+12-26 09:57:52.082 E/Slog    (29717): 	
+12-26 09:57:52.082 E/Slog    (29717): 	
+12-26 09:57:52.082 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.082 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.082 E/Slog    (29717): 	
+12-26 09:57:52.095 D/Slog    (29717): 	
+12-26 09:57:52.095 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.095 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=16, year=2026, step=1605, day=25}
+12-26 09:57:52.095 D/Slog    (29717): 	
+12-26 09:57:52.096 D/Slog    (29717): 	
+12-26 09:57:52.096 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.096 D/Slog    (29717): 	历史步数数据保存differenceStep：0
+12-26 09:57:52.096 D/Slog    (29717): 	
+12-26 09:57:52.097 D/Slog    (29717): 	
+12-26 09:57:52.097 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.097 D/Slog    (29717): 	历史步数数据保存differenceStep1：0
+12-26 09:57:52.097 D/Slog    (29717): 	
+12-26 09:57:52.099 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:52.099 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:52.099 E/Slog    (29717): 	
+12-26 09:57:52.099 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.099 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 16:00:00 GMT+01:00 2026 0
+12-26 09:57:52.099 E/Slog    (29717): 	
+12-26 09:57:52.099 E/Slog    (29717): 	
+12-26 09:57:52.099 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.099 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.099 E/Slog    (29717): 	
+12-26 09:57:52.101 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:52.102 W/Oplayer (29717): 	
+12-26 09:57:52.102 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:52.102 W/Oplayer (29717): 	 Receive 01  05  35  00  06  33  
+12-26 09:57:52.102 W/Oplayer (29717): 	
+12-26 09:57:52.103 D/Slog    (29717): 	
+12-26 09:57:52.103 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:52.103 D/Slog    (29717): 	字节长度：46 / 46
+12-26 09:57:52.103 D/Slog    (29717): 	
+12-26 09:57:52.103 D/Slog    (29717): 	
+12-26 09:57:52.103 D/Slog    (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:52.103 D/Slog    (29717): 	长度对应开始发送下一条数据
+12-26 09:57:52.103 D/Slog    (29717): 	
+12-26 09:57:52.106 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:52.106 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:52.107 D/Slog    (29717): 	
+12-26 09:57:52.107 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:989)
+12-26 09:57:52.107 D/Slog    (29717): 	命令发送 nextCommand 发送数据 BA  20  00  0D  00  08  00  52  0A  00  A0  00  08  02  1A  0C  19  09  38  0A  01  
+12-26 09:57:52.107 D/Slog    (29717): 	
+12-26 09:57:52.108 D/SlogLib_Tag(29717): 	   dataValue.length: 46
+12-26 09:57:52.108 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:52.108 D/SlogLib_Tag(29717): 	   历史睡眠返回   0A  00  A2  00  21  1A  0C  19  01  01  39  02  03  2E  01  04  00  00  04  0A  01  04  0E  02  04  28  01  05  17  02  05  2A  01  05  35  00  06  33  
+12-26 09:57:52.111 D/Slog    (29717): 	
+12-26 09:57:52.111 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.111 D/Slog    (29717): 	睡眠原始数据   {sleepMode=1, sleepMinute=57, sleepHour=1}
+12-26 09:57:52.111 D/Slog    (29717): 	
+12-26 09:57:52.112 D/Slog    (29717): 	
+12-26 09:57:52.112 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.112 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=17, year=2026, step=1605, day=25}
+12-26 09:57:52.112 D/Slog    (29717): 	
+12-26 09:57:52.112 D/Slog    (29717): 	
+12-26 09:57:52.112 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.112 D/Slog    (29717): 	睡眠解析数据  sleepMode2= 117 0 Fri Dec 25 01:57:00 GMT+01:00 2026
+12-26 09:57:52.112 D/Slog    (29717): 	
+12-26 09:57:52.113 D/Slog    (29717): 	
+12-26 09:57:52.113 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.113 D/Slog    (29717): 	历史步数数据保存differenceStep：0
+12-26 09:57:52.113 D/Slog    (29717): 	
+12-26 09:57:52.113 D/Slog    (29717): 	
+12-26 09:57:52.113 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.113 D/Slog    (29717): 	睡眠原始数据   {sleepMode=2, sleepMinute=46, sleepHour=3}
+12-26 09:57:52.113 D/Slog    (29717): 	
+12-26 09:57:52.113 D/Slog    (29717): 	
+12-26 09:57:52.113 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.113 D/Slog    (29717): 	历史步数数据保存differenceStep1：0
+12-26 09:57:52.113 D/Slog    (29717): 	
+12-26 09:57:52.114 D/Slog    (29717): 	
+12-26 09:57:52.114 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.114 D/Slog    (29717): 	睡眠解析数据  sleepMode2= 226 117 Fri Dec 25 03:46:00 GMT+01:00 2026
+12-26 09:57:52.114 D/Slog    (29717): 	
+12-26 09:57:52.114 D/Slog    (29717): 	
+12-26 09:57:52.114 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.114 D/Slog    (29717): 	睡眠解析数据  sleepMode 226  117 1  date 2026-12-25 01:57:00  subTime  109 
+12-26 09:57:52.114 D/Slog    (29717): 	
+12-26 09:57:52.115 D/Slog    (29717): 	
+12-26 09:57:52.115 D/Slog    (29717): 	Thread: main, Method: accept (File:e Line:535)
+12-26 09:57:52.115 D/Slog    (29717): 	开始保存睡眠: Fri Dec 25 01:57:00 GMT+01:00 2026 1 109
+12-26 09:57:52.115 D/Slog    (29717): 	
+12-26 09:57:52.116 E/Slog    (29717): 	
+12-26 09:57:52.116 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.116 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 17:00:00 GMT+01:00 2026 0
+12-26 09:57:52.116 E/Slog    (29717): 	
+12-26 09:57:52.116 E/Slog    (29717): 	
+12-26 09:57:52.116 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.116 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.116 E/Slog    (29717): 	
+12-26 09:57:52.125 D/Slog    (29717): 	
+12-26 09:57:52.125 D/Slog    (29717): 	Thread: main, Method: L0 (File:z2 Line:116)
+12-26 09:57:52.125 D/Slog    (29717): 	save sub sleep Fri Dec 25 01:57:00 GMT+01:00 2026  1  109
+12-26 09:57:52.125 D/Slog    (29717): 	
+12-26 09:57:52.126 D/Slog    (29717): 	
+12-26 09:57:52.126 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.126 D/Slog    (29717): 	睡眠原始数据   {sleepMode=1, sleepMinute=0, sleepHour=4}
+12-26 09:57:52.126 D/Slog    (29717): 	
+12-26 09:57:52.127 D/Slog    (29717): 	
+12-26 09:57:52.127 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.127 D/Slog    (29717): 	睡眠解析数据  sleepMode2= 240 226 Fri Dec 25 04:00:00 GMT+01:00 2026
+12-26 09:57:52.127 D/Slog    (29717): 	
+12-26 09:57:52.128 D/Slog    (29717): 	
+12-26 09:57:52.128 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.128 D/Slog    (29717): 	睡眠解析数据  sleepMode 240  226 2  date 2026-12-25 03:46:00  subTime  14 
+12-26 09:57:52.128 D/Slog    (29717): 	
+12-26 09:57:52.134 D/Slog    (29717): 	
+12-26 09:57:52.134 D/Slog    (29717): 	Thread: main, Method: accept (File:e Line:535)
+12-26 09:57:52.134 D/Slog    (29717): 	开始保存睡眠: Fri Dec 25 03:46:00 GMT+01:00 2026 2 14
+12-26 09:57:52.134 D/Slog    (29717): 	
+12-26 09:57:52.136 D/Slog    (29717): 	
+12-26 09:57:52.136 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.136 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=18, year=2026, step=1645, day=25}
+12-26 09:57:52.136 D/Slog    (29717): 	
+12-26 09:57:52.137 D/Slog    (29717): 	
+12-26 09:57:52.137 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.137 D/Slog    (29717): 	历史步数数据保存differenceStep：40
+12-26 09:57:52.137 D/Slog    (29717): 	
+12-26 09:57:52.137 D/Slog    (29717): 	
+12-26 09:57:52.137 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.137 D/Slog    (29717): 	历史步数数据保存differenceStep1：40
+12-26 09:57:52.137 D/Slog    (29717): 	
+12-26 09:57:52.139 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:52.144 E/Slog    (29717): 	
+12-26 09:57:52.144 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.144 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 18:00:00 GMT+01:00 2026 40
+12-26 09:57:52.144 E/Slog    (29717): 	
+12-26 09:57:52.144 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:52.144 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:52.145 E/Slog    (29717): 	
+12-26 09:57:52.145 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.145 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.145 E/Slog    (29717): 	
+12-26 09:57:52.146 D/Slog    (29717): 	
+12-26 09:57:52.146 D/Slog    (29717): 	Thread: main, Method: L0 (File:z2 Line:116)
+12-26 09:57:52.146 D/Slog    (29717): 	save sub sleep Fri Dec 25 03:46:00 GMT+01:00 2026  2  14
+12-26 09:57:52.146 D/Slog    (29717): 	
+12-26 09:57:52.147 D/Slog    (29717): 	
+12-26 09:57:52.147 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.147 D/Slog    (29717): 	睡眠原始数据   {sleepMode=0, sleepMinute=10, sleepHour=4}
+12-26 09:57:52.147 D/Slog    (29717): 	
+12-26 09:57:52.148 D/Slog    (29717): 	
+12-26 09:57:52.148 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.148 D/Slog    (29717): 	睡眠解析数据  sleepMode2= 250 240 Fri Dec 25 04:10:00 GMT+01:00 2026
+12-26 09:57:52.148 D/Slog    (29717): 	
+12-26 09:57:52.149 D/Slog    (29717): 	
+12-26 09:57:52.149 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.149 D/Slog    (29717): 	睡眠解析数据  sleepMode 250  240 1  date 2026-12-25 04:00:00  subTime  10 
+12-26 09:57:52.149 D/Slog    (29717): 	
+12-26 09:57:52.153 D/Slog    (29717): 	
+12-26 09:57:52.153 D/Slog    (29717): 	Thread: main, Method: accept (File:e Line:535)
+12-26 09:57:52.153 D/Slog    (29717): 	开始保存睡眠: Fri Dec 25 04:00:00 GMT+01:00 2026 1 10
+12-26 09:57:52.153 D/Slog    (29717): 	
+12-26 09:57:52.156 D/Slog    (29717): 	
+12-26 09:57:52.156 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.156 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=19, year=2026, step=1936, day=25}
+12-26 09:57:52.156 D/Slog    (29717): 	
+12-26 09:57:52.157 D/Slog    (29717): 	
+12-26 09:57:52.157 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.157 D/Slog    (29717): 	历史步数数据保存differenceStep：291
+12-26 09:57:52.157 D/Slog    (29717): 	
+12-26 09:57:52.158 D/Slog    (29717): 	
+12-26 09:57:52.158 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.158 D/Slog    (29717): 	历史步数数据保存differenceStep1：291
+12-26 09:57:52.158 D/Slog    (29717): 	
+12-26 09:57:52.162 E/Slog    (29717): 	
+12-26 09:57:52.162 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.162 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 19:00:00 GMT+01:00 2026 291
+12-26 09:57:52.162 E/Slog    (29717): 	
+12-26 09:57:52.163 E/Slog    (29717): 	
+12-26 09:57:52.163 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.163 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.163 E/Slog    (29717): 	
+12-26 09:57:52.164 D/Slog    (29717): 	
+12-26 09:57:52.164 D/Slog    (29717): 	Thread: main, Method: L0 (File:z2 Line:116)
+12-26 09:57:52.164 D/Slog    (29717): 	save sub sleep Fri Dec 25 04:00:00 GMT+01:00 2026  1  10
+12-26 09:57:52.164 D/Slog    (29717): 	
+12-26 09:57:52.164 D/Slog    (29717): 	
+12-26 09:57:52.164 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.164 D/Slog    (29717): 	睡眠原始数据   {sleepMode=1, sleepMinute=14, sleepHour=4}
+12-26 09:57:52.164 D/Slog    (29717): 	
+12-26 09:57:52.165 D/Slog    (29717): 	
+12-26 09:57:52.165 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.165 D/Slog    (29717): 	睡眠解析数据  sleepMode2= 254 250 Fri Dec 25 04:14:00 GMT+01:00 2026
+12-26 09:57:52.165 D/Slog    (29717): 	
+12-26 09:57:52.166 D/Slog    (29717): 	
+12-26 09:57:52.166 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.166 D/Slog    (29717): 	睡眠解析数据  sleepMode 254  250 0  date 2026-12-25 04:10:00  subTime  4 
+12-26 09:57:52.166 D/Slog    (29717): 	
+12-26 09:57:52.167 D/Slog    (29717): 	
+12-26 09:57:52.167 D/Slog    (29717): 	Thread: main, Method: accept (File:e Line:535)
+12-26 09:57:52.167 D/Slog    (29717): 	开始保存睡眠: Fri Dec 25 04:10:00 GMT+01:00 2026 0 4
+12-26 09:57:52.167 D/Slog    (29717): 	
+12-26 09:57:52.173 D/Slog    (29717): 	
+12-26 09:57:52.173 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.173 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=20, year=2026, step=2002, day=25}
+12-26 09:57:52.173 D/Slog    (29717): 	
+12-26 09:57:52.175 D/Slog    (29717): 	
+12-26 09:57:52.175 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.175 D/Slog    (29717): 	历史步数数据保存differenceStep：66
+12-26 09:57:52.175 D/Slog    (29717): 	
+12-26 09:57:52.175 D/Slog    (29717): 	
+12-26 09:57:52.175 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.175 D/Slog    (29717): 	历史步数数据保存differenceStep1：66
+12-26 09:57:52.175 D/Slog    (29717): 	
+12-26 09:57:52.180 E/Slog    (29717): 	
+12-26 09:57:52.180 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.180 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 20:00:00 GMT+01:00 2026 66
+12-26 09:57:52.180 E/Slog    (29717): 	
+12-26 09:57:52.180 D/Slog    (29717): 	
+12-26 09:57:52.180 D/Slog    (29717): 	Thread: main, Method: L0 (File:z2 Line:116)
+12-26 09:57:52.180 D/Slog    (29717): 	save sub sleep Fri Dec 25 04:10:00 GMT+01:00 2026  0  4
+12-26 09:57:52.180 D/Slog    (29717): 	
+12-26 09:57:52.181 E/Slog    (29717): 	
+12-26 09:57:52.181 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.181 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.181 E/Slog    (29717): 	
+12-26 09:57:52.181 D/Slog    (29717): 	
+12-26 09:57:52.181 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.181 D/Slog    (29717): 	睡眠原始数据   {sleepMode=2, sleepMinute=40, sleepHour=4}
+12-26 09:57:52.181 D/Slog    (29717): 	
+12-26 09:57:52.182 D/Slog    (29717): 	
+12-26 09:57:52.182 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.182 D/Slog    (29717): 	睡眠解析数据  sleepMode2= 280 254 Fri Dec 25 04:40:00 GMT+01:00 2026
+12-26 09:57:52.182 D/Slog    (29717): 	
+12-26 09:57:52.182 D/Slog    (29717): 	
+12-26 09:57:52.182 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.182 D/Slog    (29717): 	睡眠解析数据  sleepMode 280  254 1  date 2026-12-25 04:14:00  subTime  26 
+12-26 09:57:52.182 D/Slog    (29717): 	
+12-26 09:57:52.183 D/Slog    (29717): 	
+12-26 09:57:52.183 D/Slog    (29717): 	Thread: main, Method: accept (File:e Line:535)
+12-26 09:57:52.183 D/Slog    (29717): 	开始保存睡眠: Fri Dec 25 04:14:00 GMT+01:00 2026 1 26
+12-26 09:57:52.183 D/Slog    (29717): 	
+12-26 09:57:52.185 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:52.189 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:52.189 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:52.189 D/Slog    (29717): 	
+12-26 09:57:52.189 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.189 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=21, year=2026, step=3186, day=25}
+12-26 09:57:52.189 D/Slog    (29717): 	
+12-26 09:57:52.190 D/Slog    (29717): 	
+12-26 09:57:52.190 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.190 D/Slog    (29717): 	历史步数数据保存differenceStep：1184
+12-26 09:57:52.190 D/Slog    (29717): 	
+12-26 09:57:52.191 D/Slog    (29717): 	
+12-26 09:57:52.191 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.191 D/Slog    (29717): 	历史步数数据保存differenceStep1：1184
+12-26 09:57:52.191 D/Slog    (29717): 	
+12-26 09:57:52.195 D/Slog    (29717): 	
+12-26 09:57:52.195 D/Slog    (29717): 	Thread: main, Method: L0 (File:z2 Line:116)
+12-26 09:57:52.195 D/Slog    (29717): 	save sub sleep Fri Dec 25 04:14:00 GMT+01:00 2026  1  26
+12-26 09:57:52.195 D/Slog    (29717): 	
+12-26 09:57:52.195 D/Slog    (29717): 	
+12-26 09:57:52.195 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.195 D/Slog    (29717): 	睡眠原始数据   {sleepMode=1, sleepMinute=23, sleepHour=5}
+12-26 09:57:52.195 D/Slog    (29717): 	
+12-26 09:57:52.196 E/Slog    (29717): 	
+12-26 09:57:52.196 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.196 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 21:00:00 GMT+01:00 2026 1184
+12-26 09:57:52.196 E/Slog    (29717): 	
+12-26 09:57:52.196 E/Slog    (29717): 	
+12-26 09:57:52.196 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.196 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.196 E/Slog    (29717): 	
+12-26 09:57:52.196 D/Slog    (29717): 	
+12-26 09:57:52.196 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.196 D/Slog    (29717): 	睡眠解析数据  sleepMode2= 323 280 Fri Dec 25 05:23:00 GMT+01:00 2026
+12-26 09:57:52.196 D/Slog    (29717): 	
+12-26 09:57:52.197 D/Slog    (29717): 	
+12-26 09:57:52.197 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.197 D/Slog    (29717): 	睡眠解析数据  sleepMode 323  280 2  date 2026-12-25 04:40:00  subTime  43 
+12-26 09:57:52.197 D/Slog    (29717): 	
+12-26 09:57:52.198 D/Slog    (29717): 	
+12-26 09:57:52.198 D/Slog    (29717): 	Thread: main, Method: accept (File:e Line:535)
+12-26 09:57:52.198 D/Slog    (29717): 	开始保存睡眠: Fri Dec 25 04:40:00 GMT+01:00 2026 2 43
+12-26 09:57:52.198 D/Slog    (29717): 	
+12-26 09:57:52.206 D/Slog    (29717): 	
+12-26 09:57:52.206 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.206 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=22, year=2026, step=4146, day=25}
+12-26 09:57:52.206 D/Slog    (29717): 	
+12-26 09:57:52.206 D/Slog    (29717): 	
+12-26 09:57:52.206 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.206 D/Slog    (29717): 	历史步数数据保存differenceStep：960
+12-26 09:57:52.206 D/Slog    (29717): 	
+12-26 09:57:52.207 D/Slog    (29717): 	
+12-26 09:57:52.207 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.207 D/Slog    (29717): 	历史步数数据保存differenceStep1：960
+12-26 09:57:52.207 D/Slog    (29717): 	
+12-26 09:57:52.208 E/Slog    (29717): 	
+12-26 09:57:52.208 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.208 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 22:00:00 GMT+01:00 2026 960
+12-26 09:57:52.208 E/Slog    (29717): 	
+12-26 09:57:52.208 E/Slog    (29717): 	
+12-26 09:57:52.208 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.208 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.208 E/Slog    (29717): 	
+12-26 09:57:52.216 D/Slog    (29717): 	
+12-26 09:57:52.216 D/Slog    (29717): 	Thread: main, Method: L0 (File:z2 Line:116)
+12-26 09:57:52.216 D/Slog    (29717): 	save sub sleep Fri Dec 25 04:40:00 GMT+01:00 2026  2  43
+12-26 09:57:52.216 D/Slog    (29717): 	
+12-26 09:57:52.216 D/Slog    (29717): 	
+12-26 09:57:52.216 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.216 D/Slog    (29717): 	睡眠原始数据   {sleepMode=2, sleepMinute=42, sleepHour=5}
+12-26 09:57:52.216 D/Slog    (29717): 	
+12-26 09:57:52.217 D/Slog    (29717): 	
+12-26 09:57:52.217 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.217 D/Slog    (29717): 	睡眠解析数据  sleepMode2= 342 323 Fri Dec 25 05:42:00 GMT+01:00 2026
+12-26 09:57:52.217 D/Slog    (29717): 	
+12-26 09:57:52.218 D/Slog    (29717): 	
+12-26 09:57:52.218 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.218 D/Slog    (29717): 	睡眠解析数据  sleepMode 342  323 1  date 2026-12-25 05:23:00  subTime  19 
+12-26 09:57:52.218 D/Slog    (29717): 	
+12-26 09:57:52.222 D/Slog    (29717): 	
+12-26 09:57:52.222 D/Slog    (29717): 	Thread: main, Method: accept (File:e Line:535)
+12-26 09:57:52.222 D/Slog    (29717): 	开始保存睡眠: Fri Dec 25 05:23:00 GMT+01:00 2026 1 19
+12-26 09:57:52.222 D/Slog    (29717): 	
+12-26 09:57:52.223 D/Slog    (29717): 	
+12-26 09:57:52.223 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.223 D/Slog    (29717): 	历史步数数据保存：{month=12, hour=23, year=2026, step=5975, day=25}
+12-26 09:57:52.223 D/Slog    (29717): 	
+12-26 09:57:52.224 D/Slog    (29717): 	
+12-26 09:57:52.224 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:139)
+12-26 09:57:52.224 D/Slog    (29717): 	历史步数数据保存differenceStep：1829
+12-26 09:57:52.224 D/Slog    (29717): 	
+12-26 09:57:52.225 D/Slog    (29717): 	
+12-26 09:57:52.225 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.225 D/Slog    (29717): 	历史步数数据保存differenceStep1：1829
+12-26 09:57:52.225 D/Slog    (29717): 	
+12-26 09:57:52.226 E/Slog    (29717): 	
+12-26 09:57:52.226 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.226 E/Slog    (29717): 	保存计步数据 date = Fri Dec 25 23:00:00 GMT+01:00 2026 1829
+12-26 09:57:52.226 E/Slog    (29717): 	
+12-26 09:57:52.226 E/Slog    (29717): 	
+12-26 09:57:52.226 E/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:y2 Line:338)
+12-26 09:57:52.226 E/Slog    (29717): 	保存计步数据 week = 52
+12-26 09:57:52.226 E/Slog    (29717): 	
+12-26 09:57:52.229 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:52.237 D/Slog    (29717): 	
+12-26 09:57:52.237 D/Slog    (29717): 	Thread: main, Method: L0 (File:z2 Line:116)
+12-26 09:57:52.237 D/Slog    (29717): 	save sub sleep Fri Dec 25 05:23:00 GMT+01:00 2026  1  19
+12-26 09:57:52.237 D/Slog    (29717): 	
+12-26 09:57:52.237 D/Slog    (29717): 	
+12-26 09:57:52.237 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.237 D/Slog    (29717): 	睡眠原始数据   {sleepMode=1, sleepMinute=53, sleepHour=5}
+12-26 09:57:52.237 D/Slog    (29717): 	
+12-26 09:57:52.238 D/Slog    (29717): 	
+12-26 09:57:52.238 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.238 D/Slog    (29717): 	睡眠解析数据  sleepMode2= 353 342 Fri Dec 25 05:53:00 GMT+01:00 2026
+12-26 09:57:52.238 D/Slog    (29717): 	
+12-26 09:57:52.238 D/Slog    (29717): 	
+12-26 09:57:52.238 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.238 D/Slog    (29717): 	睡眠解析数据  sleepMode 353  342 2  date 2026-12-25 05:42:00  subTime  11 
+12-26 09:57:52.238 D/Slog    (29717): 	
+12-26 09:57:52.243 D/Slog    (29717): 	
+12-26 09:57:52.243 D/Slog    (29717): 	Thread: main, Method: accept (File:e Line:535)
+12-26 09:57:52.243 D/Slog    (29717): 	开始保存睡眠: Fri Dec 25 05:42:00 GMT+01:00 2026 2 11
+12-26 09:57:52.243 D/Slog    (29717): 	
+12-26 09:57:52.246 D/Slog    (29717): 	
+12-26 09:57:52.246 D/Slog    (29717): 	Thread: Thread-36, Method: onNext (File:n Line:45)
+12-26 09:57:52.246 D/Slog    (29717): 	历史步数合并为历史当前步数 totalStep 5975  lastDate Fri Dec 25 23:00:00 GMT+01:00 2026
+12-26 09:57:52.246 D/Slog    (29717): 	
+12-26 09:57:52.254 D/Slog    (29717): 	
+12-26 09:57:52.254 D/Slog    (29717): 	Thread: main, Method: L0 (File:z2 Line:116)
+12-26 09:57:52.254 D/Slog    (29717): 	save sub sleep Fri Dec 25 05:42:00 GMT+01:00 2026  2  11
+12-26 09:57:52.254 D/Slog    (29717): 	
+12-26 09:57:52.254 D/Slog    (29717): 	
+12-26 09:57:52.254 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.254 D/Slog    (29717): 	睡眠原始数据   {sleepMode=0, sleepMinute=51, sleepHour=6}
+12-26 09:57:52.254 D/Slog    (29717): 	
+12-26 09:57:52.255 D/Slog    (29717): 	
+12-26 09:57:52.255 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.255 D/Slog    (29717): 	睡眠解析数据  sleepMode2= 411 353 Fri Dec 25 06:51:00 GMT+01:00 2026
+12-26 09:57:52.255 D/Slog    (29717): 	
+12-26 09:57:52.255 D/Slog    (29717): 	
+12-26 09:57:52.255 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.255 D/Slog    (29717): 	睡眠解析数据  sleepMode 411  353 1  date 2026-12-25 05:53:00  subTime  58 
+12-26 09:57:52.255 D/Slog    (29717): 	
+12-26 09:57:52.259 D/Slog    (29717): 	
+12-26 09:57:52.259 D/Slog    (29717): 	Thread: main, Method: accept (File:e Line:535)
+12-26 09:57:52.259 D/Slog    (29717): 	开始保存睡眠: Fri Dec 25 05:53:00 GMT+01:00 2026 1 58
+12-26 09:57:52.259 D/Slog    (29717): 	
+12-26 09:57:52.262 D/Slog    (29717): 	
+12-26 09:57:52.262 D/Slog    (29717): 	Thread: Thread-36, Method: onComplete (File:y2 Line:28)
+12-26 09:57:52.262 D/Slog    (29717): 	历史步数数据保存完成：[(Fri Dec 25 00:00:00 GMT+01:00 2026, 66), (Fri Dec 25 01:00:00 GMT+01:00 2026, 59), (Fri Dec 25 02:00:00 GMT+01:00 2026, 47), (Fri Dec 25 03:00:00 GMT+01:00 2026, 552), (Fri Dec 25 04:00:00 GMT+01:00 2026, 229), (Fri Dec 25 05:00:00 GMT+01:00 2026, 0), (Fri Dec 25 06:00:00 GMT+01:00 2026, 0), (Fri Dec 25 07:00:00 GMT+01:00 2026, 12), (Fri Dec 25 08:00:00 GMT+01:00 2026, 26), (Fri Dec 25 09:00:00 GMT+01:00 2026, 266), (Fri Dec 25 10:00:00 GMT+01:00 2026, 275), (Fri Dec 25 11:00:00 GMT+01:00 2026, 0), (Fri Dec 25 12:00:00 GMT+01:00 2026, 73), (Fri Dec 25 13:00:00 GMT+01:00 2026, 0), (Fri Dec 25 14:00:00 GMT+01:00 2026, 0), (Fri Dec 25 15:00:00 GMT+01:00 2026, 0), (Fri Dec 25 16:00:00 GMT+01:00 2026, 0), (Fri Dec 25 17:00:00 GMT+01:00 2026, 0), (Fri Dec 25 18:00:00 GMT+01:00 2026, 40), (Fri Dec 25 19:00:00 GMT+01:00 2026, 291), (Fri Dec 25 20:00:00 GMT+01:00 2026, 66), (Fri Dec 25 21:00:00 GMT+01:00 2026, 1184), (Fri Dec 25 22:00:00 GMT+01:00 2026, 960), (Fri Dec 25 23:00:00 GMT+01:00 2026, 1829)]
+12-26 09:57:52.262 D/Slog    (29717): 	
+12-26 09:57:52.264 D/Slog    (29717): 	
+12-26 09:57:52.264 D/Slog    (29717): 	Thread: Thread-36, Method: onComplete (File:y2 Line:33)
+12-26 09:57:52.264 D/Slog    (29717): 	历史步数数据保存完成：[(Fri Dec 25 00:00:00 GMT+01:00 2026, 0.04488), (Fri Dec 25 01:00:00 GMT+01:00 2026, 0.04012), (Fri Dec 25 02:00:00 GMT+01:00 2026, 0.03196), (Fri Dec 25 03:00:00 GMT+01:00 2026, 0.37536), (Fri Dec 25 04:00:00 GMT+01:00 2026, 0.15572), (Fri Dec 25 05:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 06:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 07:00:00 GMT+01:00 2026, 0.00816), (Fri Dec 25 08:00:00 GMT+01:00 2026, 0.01768), (Fri Dec 25 09:00:00 GMT+01:00 2026, 0.18088), (Fri Dec 25 10:00:00 GMT+01:00 2026, 0.187), (Fri Dec 25 11:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 12:00:00 GMT+01:00 2026, 0.04964), (Fri Dec 25 13:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 14:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 15:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 16:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 17:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 18:00:00 GMT+01:00 2026, 0.0272), (Fri Dec 25 19:00:00 GMT+01:00 2026, 0.19788), (Fri Dec 25 20:00:00 GMT+01:00 2026, 0.04488), (Fri Dec 25 21:00:00 GMT+01:00 2026, 0.80512), (Fri Dec 25 22:00:00 GMT+01:00 2026, 0.6528), (Fri Dec 25 23:00:00 GMT+01:00 2026, 1.24372)]
+12-26 09:57:52.264 D/Slog    (29717): 	
+12-26 09:57:52.265 D/Slog    (29717): 	
+12-26 09:57:52.265 D/Slog    (29717): 	Thread: Thread-36, Method: onComplete (File:n Line:68)
+12-26 09:57:52.265 D/Slog    (29717): 	历史步数数据保存完成：[(Fri Dec 25 00:00:00 GMT+01:00 2026, 2.9171999), (Fri Dec 25 01:00:00 GMT+01:00 2026, 2.6077998), (Fri Dec 25 02:00:00 GMT+01:00 2026, 2.0774), (Fri Dec 25 03:00:00 GMT+01:00 2026, 24.398401), (Fri Dec 25 04:00:00 GMT+01:00 2026, 10.121799), (Fri Dec 25 05:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 06:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 07:00:00 GMT+01:00 2026, 0.5304), (Fri Dec 25 08:00:00 GMT+01:00 2026, 1.1492001), (Fri Dec 25 09:00:00 GMT+01:00 2026, 11.757199), (Fri Dec 25 10:00:00 GMT+01:00 2026, 12.155001), (Fri Dec 25 11:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 12:00:00 GMT+01:00 2026, 3.2266), (Fri Dec 25 13:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 14:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 15:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 16:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 17:00:00 GMT+01:00 2026, 0.0), (Fri Dec 25 18:00:00 GMT+01:00 2026, 1.768), (Fri Dec 25 19:00:00 GMT+01:00 2026, 12.8622), (Fri Dec 25 20:00:00 GMT+01:00 2026, 2.9171999), (Fri Dec 25 21:00:00 GMT+01:00 2026, 52.332798), (Fri Dec 25 22:00:00 GMT+01:00 2026, 42.432003), (Fri Dec 25 23:00:00 GMT+01:00 2026, 80.841805)]
+12-26 09:57:52.265 D/Slog    (29717): 	
+12-26 09:57:52.270 D/Slog    (29717): 	
+12-26 09:57:52.270 D/Slog    (29717): 	Thread: main, Method: L0 (File:z2 Line:116)
+12-26 09:57:52.270 D/Slog    (29717): 	save sub sleep Fri Dec 25 05:53:00 GMT+01:00 2026  1  58
+12-26 09:57:52.270 D/Slog    (29717): 	
+12-26 09:57:52.271 D/Slog    (29717): 	
+12-26 09:57:52.271 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.271 D/Slog    (29717): 	睡眠解析数据  sleepMode 0  date 2026-12-25 06:51:00  subTime  0 
+12-26 09:57:52.271 D/Slog    (29717): 	
+12-26 09:57:52.273 D/Slog    (29717): 	
+12-26 09:57:52.273 D/Slog    (29717): 	Thread: main, Method: accept (File:e Line:582)
+12-26 09:57:52.273 D/Slog    (29717): 	开始保存睡眠: Fri Dec 25 06:51:00 GMT+01:00 2026 0 0
+12-26 09:57:52.273 D/Slog    (29717): 	
+12-26 09:57:52.278 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:52.279 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:52.281 D/Slog    (29717): 	
+12-26 09:57:52.281 D/Slog    (29717): 	Thread: main, Method: L0 (File:z2 Line:116)
+12-26 09:57:52.281 D/Slog    (29717): 	save sub sleep Fri Dec 25 06:51:00 GMT+01:00 2026  0  0
+12-26 09:57:52.281 D/Slog    (29717): 	
+12-26 09:57:52.282 D/Slog    (29717): 	
+12-26 09:57:52.282 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.282 D/Slog    (29717): 	睡眠总解析数据  lightTime 222  deepTime 68  soberTime  4 remTime 0
+12-26 09:57:52.282 D/Slog    (29717): 	
+12-26 09:57:52.283 D/Slog    (29717): 	
+12-26 09:57:52.283 D/Slog    (29717): 	Thread: main, Method: onNext (File:u Line:8)
+12-26 09:57:52.283 D/Slog    (29717): 	睡眠总解析数据  lightTime= [SleepSegmentSporadicNaps(time=Fri Dec 25 01:57:00 GMT+01:00 2026, totleSleepTime=109, lastSleepModel=1), SleepSegmentSporadicNaps(time=Fri Dec 25 03:46:00 GMT+01:00 2026, totleSleepTime=14, lastSleepModel=2), SleepSegmentSporadicNaps(time=Fri Dec 25 04:00:00 GMT+01:00 2026, totleSleepTime=10, lastSleepModel=1), SleepSegmentSporadicNaps(time=Fri Dec 25 04:10:00 GMT+01:00 2026, totleSleepTime=4, lastSleepModel=0), SleepSegmentSporadicNaps(time=Fri Dec 25 04:14:00 GMT+01:00 2026, totleSleepTime=26, lastSleepModel=1), SleepSegmentSporadicNaps(time=Fri Dec 25 04:40:00 GMT+01:00 2026, totleSleepTime=43, lastSleepModel=2), SleepSegmentSporadicNaps(time=Fri Dec 25 05:23:00 GMT+01:00 2026, totleSleepTime=19, lastSleepModel=1), SleepSegmentSporadicNaps(time=Fri Dec 25 05:42:00 GMT+01:00 2026, totleSleepTime=11, lastSleepModel=2), SleepSegmentSporadicNaps(time=Fri Dec 25 05:53:00 GMT+01:00 2026, totleSleepTime=58, lastSleepModel=1)]
+12-26 09:57:52.283 D/Slog    (29717): 	
+12-26 09:57:52.311 D/Slog    (29717): 	
+12-26 09:57:52.311 D/Slog    (29717): 	Thread: main, Method: k0 (File:z2 Line:8)
+12-26 09:57:52.311 D/Slog    (29717): 	segmentssegments22=[SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2033), mac='C1:6E:E4:48:06:00', time=1798160220, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=109, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2037), mac='C1:6E:E4:48:06:00', time=1798166760, week=52, sleepMode=2, light=0, deep=0, sober=0, rem=0, subTime=14, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c203b), mac='C1:6E:E4:48:06:00', time=1798167600, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=10, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c203f), mac='C1:6E:E4:48:06:00', time=1798168200, week=52, sleepMode=0, light=0, deep=0, sober=0, rem=0, subTime=4, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2043), mac='C1:6E:E4:48:06:00', time=1798168440, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=26, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2047), mac='C1:6E:E4:48:06:00', time=1798170000, week=52, sleepMode=2, light=0, deep=0, sober=0, rem=0, subTime=43, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c204b), mac='C1:6E:E4:48:06:00', time=1798172580, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=19, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c204f), mac='C1:6E:E4:48:06:00', time=1798173720, week=52, sleepMode=2, light=0, deep=0, sober=0, rem=0, subTime=11, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2053), mac='C1:6E:E4:48:06:00', time=1798174380, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=58, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2057), mac='C1:6E:E4:48:06:00', time=1798177860, week=52, sleepMode=0, light=0, deep=0, sober=0, rem=0, subTime=0, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false)]
+12-26 09:57:52.311 D/Slog    (29717): 	
+12-26 09:57:52.313 D/Slog    (29717): 	
+12-26 09:57:52.313 D/Slog    (29717): 	Thread: main, Method: k0 (File:z2 Line:8)
+12-26 09:57:52.313 D/Slog    (29717): 	longestFalseSegment=[SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2033), mac='C1:6E:E4:48:06:00', time=1798160220, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=109, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2037), mac='C1:6E:E4:48:06:00', time=1798166760, week=52, sleepMode=2, light=0, deep=0, sober=0, rem=0, subTime=14, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c203b), mac='C1:6E:E4:48:06:00', time=1798167600, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=10, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c203f), mac='C1:6E:E4:48:06:00', time=1798168200, week=52, sleepMode=0, light=0, deep=0, sober=0, rem=0, subTime=4, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2043), mac='C1:6E:E4:48:06:00', time=1798168440, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=26, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2047), mac='C1:6E:E4:48:06:00', time=1798170000, week=52, sleepMode=2, light=0, deep=0, sober=0, rem=0, subTime=43, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c204b), mac='C1:6E:E4:48:06:00', time=1798172580, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=19, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c204f), mac='C1:6E:E4:48:06:00', time=1798173720, week=52, sleepMode=2, light=0, deep=0, sober=0, rem=0, subTime=11, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2053), mac='C1:6E:E4:48:06:00', time=1798174380, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=58, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false), SleepSegment(sleepMode=SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2057), mac='C1:6E:E4:48:06:00', time=1798177860, week=52, sleepMode=0, light=0, deep=0, sober=0, rem=0, subTime=0, subsection=true, breathRate=0, isManuallyAdd=false), sublevel=false)]
+12-26 09:57:52.313 D/Slog    (29717): 	
+12-26 09:57:52.315 D/Slog    (29717): 	
+12-26 09:57:52.315 D/Slog    (29717): 	Thread: main, Method: O0 (File:z2 Line:16)
+12-26 09:57:52.315 D/Slog    (29717): 	查询分段睡眠数据：[SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2033), mac='C1:6E:E4:48:06:00', time=1798160220, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=109, subsection=true, breathRate=0, isManuallyAdd=false), SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2037), mac='C1:6E:E4:48:06:00', time=1798166760, week=52, sleepMode=2, light=0, deep=0, sober=0, rem=0, subTime=14, subsection=true, breathRate=0, isManuallyAdd=false), SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c203b), mac='C1:6E:E4:48:06:00', time=1798167600, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=10, subsection=true, breathRate=0, isManuallyAdd=false), SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c203f), mac='C1:6E:E4:48:06:00', time=1798168200, week=52, sleepMode=0, light=0, deep=0, sober=0, rem=0, subTime=4, subsection=true, breathRate=0, isManuallyAdd=false), SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2043), mac='C1:6E:E4:48:06:00', time=1798168440, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=26, subsection=true, breathRate=0, isManuallyAdd=false), SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2047), mac='C1:6E:E4:48:06:00', time=1798170000, week=52, sleepMode=2, light=0, deep=0, sober=0, rem=0, subTime=43, subsection=true, breathRate=0, isManuallyAdd=false), SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c204b), mac='C1:6E:E4:48:06:00', time=1798172580, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=19, subsection=true, breathRate=0, isManuallyAdd=false), SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c204f), mac='C1:6E:E4:48:06:00', time=1798173720, week=52, sleepMode=2, light=0, deep=0, sober=0, rem=0, subTime=11, subsection=true, breathRate=0, isManuallyAdd=false), SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2053), mac='C1:6E:E4:48:06:00', time=1798174380, week=52, sleepMode=1, light=0, deep=0, sober=0, rem=0, subTime=58, subsection=true, breathRate=0, isManuallyAdd=false), SleepModel(_id=BsonObjectId(6b2f61fb1b52b84e976c2057), mac='C1:6E:E4:48:06:00', time=1798177860, week=52, sleepMode=0, light=0, deep=0, sober=0, rem=0, subTime=0, subsection=true, breathRate=0, isManuallyAdd=false)]
+12-26 09:57:52.315 D/Slog    (29717): 	
+12-26 09:57:52.315 I/System.out(29717): 最长睡眠段落 (第 1 段):
+12-26 09:57:52.315 I/System.out(29717): 开始时间: Fri Dec 25 01:57:00 GMT+01:00 2026, 累计睡眠时间: 109 分钟
+12-26 09:57:52.315 I/System.out(29717): 开始时间: Fri Dec 25 03:46:00 GMT+01:00 2026, 累计睡眠时间: 14 分钟
+12-26 09:57:52.315 I/System.out(29717): 开始时间: Fri Dec 25 04:00:00 GMT+01:00 2026, 累计睡眠时间: 10 分钟
+12-26 09:57:52.315 I/System.out(29717): 开始时间: Fri Dec 25 04:10:00 GMT+01:00 2026, 累计睡眠时间: 4 分钟
+12-26 09:57:52.316 I/System.out(29717): 开始时间: Fri Dec 25 04:14:00 GMT+01:00 2026, 累计睡眠时间: 26 分钟
+12-26 09:57:52.316 I/System.out(29717): 开始时间: Fri Dec 25 04:40:00 GMT+01:00 2026, 累计睡眠时间: 43 分钟
+12-26 09:57:52.316 I/System.out(29717): 开始时间: Fri Dec 25 05:23:00 GMT+01:00 2026, 累计睡眠时间: 19 分钟
+12-26 09:57:52.316 I/System.out(29717): 开始时间: Fri Dec 25 05:42:00 GMT+01:00 2026, 累计睡眠时间: 11 分钟
+12-26 09:57:52.316 I/System.out(29717): 开始时间: Fri Dec 25 05:53:00 GMT+01:00 2026, 累计睡眠时间: 58 分钟
+12-26 09:57:52.316 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:52.316 W/Oplayer (29717): 	
+12-26 09:57:52.316 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:52.316 W/Oplayer (29717): 	 Receive BA  70  00  4B  00  69  00  52  0A  00  A4  00  46  1A  0C  19  13  00  12  40  
+12-26 09:57:52.316 W/Oplayer (29717): 	
+12-26 09:57:52.317 D/Slog    (29717): 	
+12-26 09:57:52.317 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:780)
+12-26 09:57:52.317 D/Slog    (29717): 	主命令：0A 副命令：A4 此条数据的长度：83
+12-26 09:57:52.317 D/Slog    (29717): 	
+12-26 09:57:52.317 D/Slog    (29717): 	
+12-26 09:57:52.317 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:796)
+12-26 09:57:52.317 D/Slog    (29717): 	数据测试 数据实际长度：20, 数据长度：83
+12-26 09:57:52.317 D/Slog    (29717): 	
+12-26 09:57:52.317 E/OplayerErrorLog(29717): next = 1
+12-26 09:57:52.317 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:52.317 W/Oplayer (29717): 	
+12-26 09:57:52.317 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:52.317 W/Oplayer (29717): 	 Receive 1A  0C  19  13  1E  10  5D  1A  0C  19  14  00  12  4C  1A  0C  19  14  1E  11  
+12-26 09:57:52.317 W/Oplayer (29717): 	
+12-26 09:57:52.318 D/Slog    (29717): 	
+12-26 09:57:52.318 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:52.318 D/Slog    (29717): 	字节长度：40 / 83
+12-26 09:57:52.318 D/Slog    (29717): 	
+12-26 09:57:52.318 D/SlogLib_Tag(29717): 	   dataValue.length: 40
+12-26 09:57:52.319 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:52.369 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:52.369 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:52.372 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:52.373 W/Oplayer (29717): 	
+12-26 09:57:52.373 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:52.373 W/Oplayer (29717): 	 Receive 88  1A  0C  19  15  00  12  56  1A  0C  19  15  1E  10  37  1A  0C  19  16  00  
+12-26 09:57:52.373 W/Oplayer (29717): 	
+12-26 09:57:52.373 D/Slog    (29717): 	
+12-26 09:57:52.373 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:52.373 D/Slog    (29717): 	字节长度：60 / 83
+12-26 09:57:52.373 D/Slog    (29717): 	
+12-26 09:57:52.373 D/SlogLib_Tag(29717): 	   dataValue.length: 60
+12-26 09:57:52.409 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:52.445 I/[bq27z561] fg_read_battID(    0): BQ_ID :
+12-26 09:57:52.445 I/[bq27z561] fg_read_battID(    0): [0] : [0x46]
+12-26 09:57:52.445 I/[bq27z561] fg_read_battID(    0): [1] : [0x46]
+12-26 09:57:52.445 I/[bq27z561] fg_read_battID(    0): [2] : [0x4e]
+12-26 09:57:52.445 I/[bq27z561] fg_read_battID(    0): [3] : [0x32]
+12-26 09:57:52.447 I/[bq27z561] fg_get_raw_soc(    0): fg_get_raw_soc tmp_soc:9411, rm:3390, fcc:3602, raw_soc:9672
+12-26 09:57:52.447 I/[bq27z561] fg_read_system_soc(    0): rsoc 94 raw_soc:9672,batt_volt:4320,Cur:-41
+12-26 09:57:52.447 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): bq_battery_soc_smooth_tracking:bq->optimiz_soc:0 last_batt_soc:96 raw_soc:9400 bq->ffc_smooth:0 batt_soc:96
+12-26 09:57:52.447 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): batt_ma_avg:-30, batt_ma:-41, cold_smooth:0, optimiz_soc:97
+12-26 09:57:52.447 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): delta_time:0, change_delta:10238, unit_time:0 soc_changed:0, bq->update_now:1, bq->ffc_smooth 0
+12-26 09:57:52.447 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): raw_soc:9400 batt_soc:96,last_batt_soc:96,system_soc:96 bq->fast_mode:0
+12-26 09:57:52.449 I/[bq27z561] fg_get_raw_soc(    0): fg_get_raw_soc tmp_soc:9411, rm:3390, fcc:3602, raw_soc:9672
+12-26 09:57:52.459 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:52.459 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:52.462 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:52.463 W/Oplayer (29717): 	
+12-26 09:57:52.463 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:52.463 W/Oplayer (29717): 	 Receive 13  55  1A  0C  19  16  1E  10  4B  1A  0C  19  17  00  12  48  1A  0C  19  17  
+12-26 09:57:52.463 W/Oplayer (29717): 	
+12-26 09:57:52.464 D/Slog    (29717): 	
+12-26 09:57:52.464 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:52.464 D/Slog    (29717): 	字节长度：80 / 83
+12-26 09:57:52.464 D/Slog    (29717): 	
+12-26 09:57:52.464 D/SlogLib_Tag(29717): 	   dataValue.length: 80
+12-26 09:57:52.491 I/[bq27z561] fg_get_gague_mode(    0): gague status FD 0, FC = 0, TD 0 TC 0
+12-26 09:57:52.491 I/[bq27z561] fg_update_status(    0): SOC:96,Volt:4328,Cur:-41,Temp:263,RM:3390,FC:3602,FAST:0 Chg_Status:2 FC0,FD0
+12-26 09:57:52.492 I/[bq27z561] fg_update_charge_full(    0): raw:9672,done:0,full:0,health:1
+12-26 09:57:52.499 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:52.548 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:52.549 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:52.552 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:52.553 W/Oplayer (29717): 	
+12-26 09:57:52.553 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:52.553 W/Oplayer (29717): 	 Receive 1E  11  4F  
+12-26 09:57:52.553 W/Oplayer (29717): 	
+12-26 09:57:52.553 D/Slog    (29717): 	
+12-26 09:57:52.553 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:52.553 D/Slog    (29717): 	字节长度：83 / 83
+12-26 09:57:52.553 D/Slog    (29717): 	
+12-26 09:57:52.554 D/Slog    (29717): 	
+12-26 09:57:52.554 D/Slog    (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:52.554 D/Slog    (29717): 	长度对应开始发送下一条数据
+12-26 09:57:52.554 D/Slog    (29717): 	
+12-26 09:57:52.554 D/SlogLib_Tag(29717): 	   dataValue.length: 83
+12-26 09:57:52.554 D/SlogLib_Tag(29717): 	   COMMAND_DATA_RESULT_dataInterception newArr:1A  0C  19  13  00  12  40  1A  0C  19  13  1E  10  5D  1A  0C  19  14  00  12  4C  1A  0C  19  14  1E  11  88  1A  0C  19  15  00  12  56  1A  0C  19  15  1E  10  37  1A  0C  19  16  00  13  55  1A  0C  19  16  1E  10  4B  1A  0C  19  17  00  12  48  1A  0C  19  17  1E  11  4F  
+12-26 09:57:52.554 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-25 19:0:18  心率 64
+12-26 09:57:52.554 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-25 19:30:16  心率 93
+12-26 09:57:52.555 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-25 20:0:18  心率 76
+12-26 09:57:52.555 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-25 20:30:17  心率 -120
+12-26 09:57:52.555 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-25 21:0:18  心率 86
+12-26 09:57:52.555 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-25 21:30:16  心率 55
+12-26 09:57:52.556 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-25 22:0:19  心率 85
+12-26 09:57:52.556 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-25 22:30:16  心率 75
+12-26 09:57:52.556 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-25 23:0:18  心率 72
+12-26 09:57:52.556 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-25 23:30:17  心率 79
+12-26 09:57:52.557 D/Slog    (29717): 	
+12-26 09:57:52.557 D/Slog    (29717): 	Thread: main, Method: u (File:p5 Line:9472)
+12-26 09:57:52.557 D/Slog    (29717): 	历史心率返回  [{date=Fri Dec 25 19:00:18 GMT+01:00 2026, heart=64}, {date=Fri Dec 25 19:30:16 GMT+01:00 2026, heart=93}, {date=Fri Dec 25 20:00:18 GMT+01:00 2026, heart=76}, {date=Fri Dec 25 20:30:17 GMT+01:00 2026, heart=136}, {date=Fri Dec 25 21:00:18 GMT+01:00 2026, heart=86}, {date=Fri Dec 25 21:30:16 GMT+01:00 2026, heart=55}, {date=Fri Dec 25 22:00:19 GMT+01:00 2026, heart=85}, {date=Fri Dec 25 22:30:16 GMT+01:00 2026, heart=75}, {date=Fri Dec 25 23:00:18 GMT+01:00 2026, heart=72}, {date=Fri Dec 25 23:30:17 GMT+01:00 2026, heart=79}]
+12-26 09:57:52.557 D/Slog    (29717): 	
+12-26 09:57:52.563 D/Slog    (29717): 	
+12-26 09:57:52.563 D/Slog    (29717): 	Thread: main, Method: a (File:q4 Line:5)
+12-26 09:57:52.563 D/Slog    (29717): 	同步完成最后一条命令！！！false+false
+12-26 09:57:52.563 D/Slog    (29717): 	
+12-26 09:57:52.589 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:52.639 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:52.639 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:52.646 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:52.647 W/Oplayer (29717): 	
+12-26 09:57:52.647 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:52.647 W/Oplayer (29717): 	 Receive BA  30  00  83  00  BE  00  52  0A  00  A4  00  7E  1A  0C  1A  00  1E  10  49  
+12-26 09:57:52.647 W/Oplayer (29717): 	
+12-26 09:57:52.648 D/Slog    (29717): 	
+12-26 09:57:52.648 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:780)
+12-26 09:57:52.648 D/Slog    (29717): 	主命令：0A 副命令：A4 此条数据的长度：139
+12-26 09:57:52.648 D/Slog    (29717): 	
+12-26 09:57:52.648 D/Slog    (29717): 	
+12-26 09:57:52.648 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:796)
+12-26 09:57:52.648 D/Slog    (29717): 	数据测试 数据实际长度：20, 数据长度：139
+12-26 09:57:52.648 D/Slog    (29717): 	
+12-26 09:57:52.648 E/OplayerErrorLog(29717): next = 0
+12-26 09:57:52.679 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:52.729 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:52.729 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:52.732 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:52.733 W/Oplayer (29717): 	
+12-26 09:57:52.733 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:52.733 W/Oplayer (29717): 	 Receive 1A  0C  1A  01  00  12  43  1A  0C  1A  01  1E  10  4C  1A  0C  1A  02  00  12  
+12-26 09:57:52.733 W/Oplayer (29717): 	
+12-26 09:57:52.734 D/Slog    (29717): 	
+12-26 09:57:52.734 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:52.734 D/Slog    (29717): 	字节长度：40 / 139
+12-26 09:57:52.734 D/Slog    (29717): 	
+12-26 09:57:52.734 D/SlogLib_Tag(29717): 	   dataValue.length: 40
+12-26 09:57:52.770 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:52.819 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:52.819 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:52.822 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:52.824 W/Oplayer (29717): 	
+12-26 09:57:52.824 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:52.824 W/Oplayer (29717): 	 Receive 40  1A  0C  1A  02  1E  10  43  1A  0C  1A  03  00  12  45  1A  0C  1A  03  1E  
+12-26 09:57:52.824 W/Oplayer (29717): 	
+12-26 09:57:52.825 D/Slog    (29717): 	
+12-26 09:57:52.825 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:52.825 D/Slog    (29717): 	字节长度：60 / 139
+12-26 09:57:52.825 D/Slog    (29717): 	
+12-26 09:57:52.825 D/SlogLib_Tag(29717): 	   dataValue.length: 60
+12-26 09:57:52.860 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:52.909 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:52.909 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:52.912 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:52.913 W/Oplayer (29717): 	
+12-26 09:57:52.913 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:52.913 W/Oplayer (29717): 	 Receive 10  3D  1A  0C  1A  04  00  12  44  1A  0C  1A  04  1E  10  3F  1A  0C  1A  05  
+12-26 09:57:52.913 W/Oplayer (29717): 	
+12-26 09:57:52.913 D/Slog    (29717): 	
+12-26 09:57:52.913 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:52.913 D/Slog    (29717): 	字节长度：80 / 139
+12-26 09:57:52.913 D/Slog    (29717): 	
+12-26 09:57:52.913 D/SlogLib_Tag(29717): 	   dataValue.length: 80
+12-26 09:57:52.950 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:52.999 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:52.999 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:53.002 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:53.004 W/Oplayer (29717): 	
+12-26 09:57:53.004 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:53.004 W/Oplayer (29717): 	 Receive 00  12  3D  1A  0C  1A  05  1E  10  3F  1A  0C  1A  06  00  12  42  1A  0C  1A  
+12-26 09:57:53.004 W/Oplayer (29717): 	
+12-26 09:57:53.004 D/Slog    (29717): 	
+12-26 09:57:53.004 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:53.004 D/Slog    (29717): 	字节长度：100 / 139
+12-26 09:57:53.004 D/Slog    (29717): 	
+12-26 09:57:53.004 D/SlogLib_Tag(29717): 	   dataValue.length: 100
+12-26 09:57:53.040 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:53.089 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:53.089 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:53.092 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:53.094 W/Oplayer (29717): 	
+12-26 09:57:53.094 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:53.094 W/Oplayer (29717): 	 Receive 06  1E  10  44  1A  0C  1A  07  00  12  38  1A  0C  1A  07  1E  10  47  1A  0C  
+12-26 09:57:53.094 W/Oplayer (29717): 	
+12-26 09:57:53.095 D/Slog    (29717): 	
+12-26 09:57:53.095 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:53.095 D/Slog    (29717): 	字节长度：120 / 139
+12-26 09:57:53.095 D/Slog    (29717): 	
+12-26 09:57:53.095 D/SlogLib_Tag(29717): 	   dataValue.length: 120
+12-26 09:57:53.107 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceSleep: TX Awake, Sending SLEEP_IND
+12-26 09:57:53.129 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:53.129 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK OFF
+12-26 09:57:53.179 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:53.179 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK ON
+12-26 09:57:53.179 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:53.182 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:53.183 W/Oplayer (29717): 	
+12-26 09:57:53.183 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:53.183 W/Oplayer (29717): 	 Receive 1A  08  00  19  65  1A  0C  1A  08  1E  10  3D  1A  0C  1A  09  00  12  40  
+12-26 09:57:53.183 W/Oplayer (29717): 	
+12-26 09:57:53.184 D/Slog    (29717): 	
+12-26 09:57:53.184 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:967)
+12-26 09:57:53.184 D/Slog    (29717): 	字节长度：139 / 139
+12-26 09:57:53.184 D/Slog    (29717): 	
+12-26 09:57:53.184 D/Slog    (29717): 	
+12-26 09:57:53.184 D/Slog    (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:53.184 D/Slog    (29717): 	长度对应开始发送下一条数据
+12-26 09:57:53.184 D/Slog    (29717): 	
+12-26 09:57:53.187 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:53.187 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:53.187 D/Slog    (29717): 	
+12-26 09:57:53.187 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:989)
+12-26 09:57:53.187 D/Slog    (29717): 	命令发送 nextCommand 发送数据 BA  20  00  0D  00  C1  00  53  0A  00  A0  00  08  07  1A  0C  19  09  38  0A  01  
+12-26 09:57:53.187 D/Slog    (29717): 	
+12-26 09:57:53.188 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Writing IBS_WAKE_IND
+12-26 09:57:53.188 D/SlogLib_Tag(29717): 	   dataValue.length: 139
+12-26 09:57:53.188 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:53.188 D/SlogLib_Tag(29717): 	   COMMAND_DATA_RESULT_dataInterception newArr:1A  0C  1A  00  1E  10  49  1A  0C  1A  01  00  12  43  1A  0C  1A  01  1E  10  4C  1A  0C  1A  02  00  12  40  1A  0C  1A  02  1E  10  43  1A  0C  1A  03  00  12  45  1A  0C  1A  03  1E  10  3D  1A  0C  1A  04  00  12  44  1A  0C  1A  04  1E  10  3F  1A  0C  1A  05  00  12  3D  1A  0C  1A  05  1E  10  3F  1A  0C  1A  06  00  12  42  1A  0C  1A  06  1E  10  44  1A  0C  1A  07  00  12  38  1A  0C  1A  07  1E  10  47  1A  0C  1A  08  00  19  65  1A  0C  1A  08  1E  10  3D  1A  0C  1A  09  00  12  40  
+12-26 09:57:53.188 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 0:30:16  心率 73
+12-26 09:57:53.188 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_ACK: 0xFC
+12-26 09:57:53.188 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Signal wack_cond_
+12-26 09:57:53.188 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Unblocked from waiting for FC
+12-26 09:57:53.188 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 1:0:18  心率 67
+12-26 09:57:53.188 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 1:30:16  心率 76
+12-26 09:57:53.189 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 2:0:18  心率 64
+12-26 09:57:53.189 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 2:30:16  心率 67
+12-26 09:57:53.189 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 3:0:18  心率 69
+12-26 09:57:53.189 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 3:30:16  心率 61
+12-26 09:57:53.189 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 4:0:18  心率 68
+12-26 09:57:53.190 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 4:30:16  心率 63
+12-26 09:57:53.190 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 5:0:18  心率 61
+12-26 09:57:53.190 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 5:30:16  心率 63
+12-26 09:57:53.190 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 6:0:18  心率 66
+12-26 09:57:53.191 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 6:30:16  心率 68
+12-26 09:57:53.191 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 7:0:18  心率 56
+12-26 09:57:53.191 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 7:30:16  心率 71
+12-26 09:57:53.191 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 8:0:25  心率 101
+12-26 09:57:53.191 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 8:30:16  心率 61
+12-26 09:57:53.192 D/SlogLib_Tag(29717): 	   历史心率返回 2026-12-26 9:0:18  心率 64
+12-26 09:57:53.193 D/Slog    (29717): 	
+12-26 09:57:53.193 D/Slog    (29717): 	Thread: main, Method: u (File:p5 Line:9472)
+12-26 09:57:53.193 D/Slog    (29717): 	历史心率返回  [{date=Sat Dec 26 00:30:16 GMT+01:00 2026, heart=73}, {date=Sat Dec 26 01:00:18 GMT+01:00 2026, heart=67}, {date=Sat Dec 26 01:30:16 GMT+01:00 2026, heart=76}, {date=Sat Dec 26 02:00:18 GMT+01:00 2026, heart=64}, {date=Sat Dec 26 02:30:16 GMT+01:00 2026, heart=67}, {date=Sat Dec 26 03:00:18 GMT+01:00 2026, heart=69}, {date=Sat Dec 26 03:30:16 GMT+01:00 2026, heart=61}, {date=Sat Dec 26 04:00:18 GMT+01:00 2026, heart=68}, {date=Sat Dec 26 04:30:16 GMT+01:00 2026, heart=63}, {date=Sat Dec 26 05:00:18 GMT+01:00 2026, heart=61}, {date=Sat Dec 26 05:30:16 GMT+01:00 2026, heart=63}, {date=Sat Dec 26 06:00:18 GMT+01:00 2026, heart=66}, {date=Sat Dec 26 06:30:16 GMT+01:00 2026, heart=68}, {date=Sat Dec 26 07:00:18 GMT+01:00 2026, heart=56}, {date=Sat Dec 26 07:30:16 GMT+01:00 2026, heart=71}, {date=Sat Dec 26 08:00:25 GMT+01:00 2026, heart=101}, {date=Sat Dec 26 08:30:16 GMT+01:00 2026, heart=61}, {date=Sat Dec 26 09:00:18 GMT+01:00 2026, heart=64}]
+12-26 09:57:53.193 D/Slog    (29717): 	
+12-26 09:57:53.197 D/Slog    (29717): 	
+12-26 09:57:53.197 D/Slog    (29717): 	Thread: main, Method: a (File:q4 Line:5)
+12-26 09:57:53.197 D/Slog    (29717): 	同步完成最后一条命令！！！false+false
+12-26 09:57:53.197 D/Slog    (29717): 	
+12-26 09:57:53.219 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:53.224 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:53.224 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:53.265 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:53.269 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:53.269 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:53.272 D/SlogLib_Tag(29717): 	   ____________ 接收到数据 
+12-26 09:57:53.272 W/Oplayer (29717): 	
+12-26 09:57:53.272 W/Oplayer (29717): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:57:53.272 W/Oplayer (29717): 	 Receive BA  30  00  0C  00  0C  00  53  0A  00  AE  00  07  1A  0C  19  01  01  00  00  
+12-26 09:57:53.272 W/Oplayer (29717): 	
+12-26 09:57:53.273 D/Slog    (29717): 	
+12-26 09:57:53.273 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:780)
+12-26 09:57:53.273 D/Slog    (29717): 	主命令：0A 副命令：AE 此条数据的长度：20
+12-26 09:57:53.273 D/Slog    (29717): 	
+12-26 09:57:53.273 D/Slog    (29717): 	
+12-26 09:57:53.273 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:796)
+12-26 09:57:53.273 D/Slog    (29717): 	数据测试 数据实际长度：20, 数据长度：20
+12-26 09:57:53.273 D/Slog    (29717): 	
+12-26 09:57:53.276 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:53.276 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:53.277 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:53.278 D/Slog    (29717): 	
+12-26 09:57:53.278 D/Slog    (29717): 	Thread: main, Method: handleMessage (File:d Line:938)
+12-26 09:57:53.278 D/Slog    (29717): 	命令发送 nextCommand 发送数据 BA  20  00  0D  00  BB  00  54  0A  00  A0  00  08  05  1A  0C  19  09  38  0A  01  
+12-26 09:57:53.278 D/Slog    (29717): 	
+12-26 09:57:53.279 E/OplayerErrorLog(29717): next = 0
+12-26 09:57:53.309 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:53.314 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:53.314 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:53.355 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:53.660 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:53.665 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:53.671 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:53.676 I/Build333(    0): irq usbin-collapse
+12-26 09:57:53.676 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:53.681 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:53.687 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:53.692 I/Build333(    0): irq usbin-icl-change
+12-26 09:57:53.693 I/Build333(    0): irq usbin-collapse
+12-26 09:57:53.693 I/Build333(    0): irq aicl-done
+12-26 09:57:54.013 D/Slog    (29717): 	
+12-26 09:57:54.013 D/Slog    (29717): 	Thread: main, Method: run (File:y1 Line:104)
+12-26 09:57:54.013 D/Slog    (29717): 	是否支持Agps：false
+12-26 09:57:54.013 D/Slog    (29717): 	
+12-26 09:57:54.277 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceSleep: TX Awake, Sending SLEEP_IND
+12-26 09:57:54.277 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK OFF
+12-26 09:57:54.427 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Release wakelock is released 
+12-26 09:57:54.475 I/smblib_fcc_taper_work(    0): rm_soc = 3390
+12-26 09:57:54.475 I/smblib_fcc_taper_work(    0): fcc_soc = 3602
+12-26 09:57:54.476 I/        (    0): smblib_fcc_taper_work batt_temp=263
+12-26 09:57:54.476 E/        (    0): smblib_fcc_taper_work curr_volt 4318000, too low, or charge full
+12-26 09:57:54.730 I/pm6150_charger(    0): smblib_icl_change_work: icl_settled=600000
+12-26 09:57:54.731 I/        (    0): fv calibrate = 0, fv = 4450000
+12-26 09:57:54.731 I/pm6150_charger(    0): smblib_set_charge_param: float voltage = 4450000 (0x55)
+12-26 09:57:54.731 I/        (    0): smblib_set_recharge_volt recharge volt = 4300000, temp = 22092
+12-26 09:57:55.613 I/Build333(    0): irq wdog-snarl
+12-26 09:57:55.615 I/        (    0): fv calibrate = 0, fv = 4450000
+12-26 09:57:55.615 I/pm6150_charger(    0): smblib_set_charge_param: float voltage = 4450000 (0x55)
+12-26 09:57:55.615 I/        (    0): smblib_set_recharge_volt recharge volt = 4300000, temp = 22092
+12-26 09:57:55.615 E/QCOM-STEPCHG(    0): handle_jeita: BATT_TEMP = 4328000 FCC = 12200000uA FV = 4480000uV
+12-26 09:57:55.615 I/QCOM-STEPCHG(    0): handle_jeita: handle_jeita pd_auth:0, charge_done:0, fast_mode_dis:1
+12-26 09:57:55.615 E/QCOM-STEPCHG(    0): handle_jeita: handle_jeita last_fv:4480000, curr_fv:4480000
+12-26 09:57:55.616 E/QCOM-STEPCHG(    0): handle_step_chg_config: VBATT = 4328000 Step-FCC = 7300000uA taper-fcc: 0 index: 2
+12-26 09:57:55.617 I/QG-K    (    0): qg_status_change_work: charge_status=1 charge_done=0
+12-26 09:57:55.620 E/QG-K    (    0): qg_charge_full_update: Failed to get recharge-soc
+12-26 09:57:55.621 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: rm_soc = 3390
+12-26 09:57:55.622 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: fcc_soc = 3602
+12-26 09:57:55.622 I/QG-K    (    0): qg_charge_full_update: soc=94 health=1 charge_full=0 charge_done=0 charge_status=1 batt_temp=263
+12-26 09:57:55.644 D/QtiCarrierConfigHelper( 2746): WARNING, no carrier configs on phone Id: 1
+12-26 09:57:55.769 D/BoundBrokerSvc( 2875): onUnbind: Intent { act=com.google.android.gms.measurement.START xflg=0x4 pkg=com.google.android.gms }
+12-26 09:57:57.033 E/        (    0): ibat_ua =-77209
+12-26 09:57:57.035 I/QG-K    (    0): qg_battery_soc_smooth_tracking: soc:97, last_soc:97, raw_soc:97, soc_changed:1, update_now:0, charge_status:1, charge_done:0, batt_ma:-77
+12-26 09:57:57.035 E/QG-K    (    0): soc_monitor_work: soc:97, raw_soc:97, c:-77, s:1
+12-26 09:57:58.284 E/Slog    (29717): 	
+12-26 09:57:58.284 E/Slog    (29717): 	Thread: main, Method: run (File:w Line:181)
+12-26 09:57:58.284 E/Slog    (29717): 	超时 无数据返回 下一条 BA  20  00  0D  00  BB  00  54  0A  00  A0  00  08  05  1A  0C  19  09  38  0A  01  
+12-26 09:57:58.284 E/Slog    (29717): 	
+12-26 09:57:58.288 D/SlogLib_Tag(29717): 	   write TXchar - status=true
+12-26 09:57:58.288 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:57:58.289 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK ON
+12-26 09:57:58.289 D/SlogLib_Tag(29717): 	   onCharacteristicWrite: 写入成功 
+12-26 09:57:58.290 D/Slog    (29717): 	
+12-26 09:57:58.290 D/Slog    (29717): 	Thread: main, Method: run (File:w Line:207)
+12-26 09:57:58.290 D/Slog    (29717): 	命令发送 nextCommand 发送数据 BA  20  00  0D  00  EB  00  55  0A  00  A0  00  08  08  1A  0C  19  09  38  0A  01  
+12-26 09:57:58.290 D/Slog    (29717): 	
+12-26 09:57:58.290 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Acquire wakelock is acquired 
+12-26 09:57:58.291 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Writing IBS_WAKE_IND
+12-26 09:57:58.291 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_ACK: 0xFC
+12-26 09:57:58.291 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Signal wack_cond_
+12-26 09:57:58.291 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Unblocked from waiting for FC
+12-26 09:57:58.309 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:57:58.309 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:57:58.350 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:57:59.007 D/WindowOnBackDispatcher(29717): setTopOnBackInvokedCallback (unwrapped): null
+12-26 09:57:59.009 D/CoreBackPreview( 1769): Window{7e07b85 u0 com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity}: Setting back callback null
+12-26 09:57:59.031 V/WindowManager( 1769): Unknown focus tokens, dropping reportFocusChanged
+12-26 09:57:59.065 I/ImeTracker( 1769): com.badazz.fit:9c741645: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-26 09:57:59.066 I/ImeTracker(29717): com.badazz.fit:9c741645: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-26 09:57:59.070 I/ImeTracker( 1769): system_server:80a48b3b: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+12-26 09:57:59.071 I/ImeTracker( 1769): system_server:80a48b3b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 09:57:59.291 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceSleep: TX Awake, Sending SLEEP_IND
+12-26 09:57:59.291 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK OFF
+12-26 09:57:59.442 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Release wakelock is released 
+12-26 09:57:59.706 E/android.hardware.sensors@1.0-service( 1185): ERROR: Fix ultrasound sensor so it does not return error from poll()
+12-26 09:58:01.341 I/NearbyMediums( 2875): No BLE Fast/GATT advertisements found in the latest cycle.
+12-26 09:58:01.341 I/NearbyMediums( 2875): Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing, NearbyConnections.TxAdvertisement}
+12-26 09:58:01.784 I/logd    (    0): logdr: UID=0 GID=0 PID=7572 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

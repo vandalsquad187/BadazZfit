@@ -1,0 +1,197 @@
+--------- beginning of system
+12-26 09:17:00.861 W/ActivityTaskManager( 1769): callingPackage for (uid=0, pid=11871) has no WPC
+--------- beginning of main
+12-26 09:17:00.861 I/NearbyMediums( 2875): No BLE Fast/GATT advertisements found in the latest cycle.
+12-26 09:17:00.861 I/NearbyMediums( 2875): Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing, NearbyConnections.TxAdvertisement}
+12-26 09:17:00.862 I/NearbyConnections( 2875): Processing lost BlePeripheral BlePeripheral{advertisement=BleAdvertisement { version=2, socketVersion=2, isFast=true, serviceIdHash=null, data=[ 0x23 0x30 0x42 0x32 0x56 0x11 0x32 0x98 0x59 0x3c 0x16 0x6e 0xce 0x81 0x3c 0xed 0x85 0x1f 0x20 0x1e 0xc9 0xc5 0x4c ], deviceToken=[ 0x64 0x51 ], rxAdvertisement=null }, dctAdvertisement=null, address=null, psm=0, deviceToken=<ByteString@a03580b size=2 contents="dQ">, isSecondProfile=false, rxInstantConnectionAdv=null}.
+12-26 09:17:00.862 V/GrammaticalInflectionUtils( 1769): AttributionSource: android.content.AttributionSource@7589396f does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-26 09:17:00.863 I/NearbyConnections( 2875): Lost BleEndpoint for BlePeripheral BlePeripheral{advertisement=BleAdvertisement { version=2, socketVersion=2, isFast=true, serviceIdHash=null, data=[ 0x23 0x30 0x42 0x32 0x56 0x11 0x32 0x98 0x59 0x3c 0x16 0x6e 0xce 0x81 0x3c 0xed 0x85 0x1f 0x20 0x1e 0xc9 0xc5 0x4c ], deviceToken=[ 0x64 0x51 ], rxAdvertisement=null }, dctAdvertisement=null, address=null, psm=0, deviceToken=<ByteString@a03580b size=2 contents="dQ">, isSecondProfile=false, rxInstantConnectionAdv=null} (with EndpointId 0B2V and EndpointInfo [ 0x32 0x98 0x59 0x3c 0x16 0x6e 0xce 0x81 0x3c 0xed 0x85 0x1f 0x20 0x1e 0xc9 0xc5 0x4c ]).
+12-26 09:17:00.864 I/NearbyConnections( 2875): ClientProxy(249760294) reporting onEndpointLost(0B2V)
+--------- beginning of kernel
+12-26 09:17:00.865 W/cpufreq (    0): libperfmgr: Invalid min_freq 9999999, clamping to max_freq 1804800
+12-26 09:17:00.865 W/cpufreq (    0): libperfmgr: Invalid min_freq 9999999, clamping to max_freq 2304000
+12-26 09:17:00.865 W/cpufreq (    0): libperfmgr: min_freq 2304000 > max_freq 1708800, clamping to max_freq
+12-26 09:17:00.870 I/ActivityTaskManager( 1769): START u0 {flg=0x10000000 xflg=0x4 cmp=com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity} with LAUNCH_SINGLE_TASK from uid 0 (com.android.shell) (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-26 09:17:00.870 D/ShellSplitScreen( 2532): logExit: no-op, mLoggerSessionId is null
+12-26 09:17:00.873 V/ShellDesktopMode( 2532): DesktopTasksController: handleRequest request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=624 effectiveUid=10376 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.badazz.fit/com.oplayer.orunningplus.function.main.MainActivity } baseActivity=ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.MainActivity} topActivity=ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity} origActivity=null realActivity=ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.MainActivity} numActivities=2 lastActiveTime=29140094 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@b83b80a} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{486bb2 com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatMode=undefinedundefined} topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false isTopAppLocked=false}, pipChange = null, remoteTransitionInfo = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, flags = 0, debugId = 95 }
+12-26 09:17:00.873 V/ShellDesktopMode( 2532): DesktopTasksController: skipping handleRequest reason=triggerTask's display doesn't support desktop mode
+12-26 09:17:00.874 I/FIAM.Display(22186): Unbinding from activity: com.oplayer.orunningplus.function.main.MainActivity
+12-26 09:17:00.874 I/FIAM.Headless(22186): Removing display event component
+12-26 09:17:00.874 D/FirebaseSessions(22186): App backgrounded on com.badazz.fit
+12-26 09:17:00.880 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:00.886 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:00.886 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:00.891 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:00.894 D/BoundBrokerSvc( 2875): onBind: Intent { act=com.google.android.gms.measurement.START xflg=0x4 pkg=com.google.android.gms }
+12-26 09:17:00.894 D/BoundBrokerSvc( 2875): Loading bound service for intent: Intent { act=com.google.android.gms.measurement.START xflg=0x4 pkg=com.google.android.gms }
+12-26 09:17:00.903 D/AndroidAutoSize(22186): com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity used the global configuration.
+12-26 09:17:00.904 D/AndroidAutoSize(22186): The com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity has been adapted! 
+12-26 09:17:00.904 D/AndroidAutoSize(22186): ScreenRingDisplayActivity Info: isBaseOnWidth = true, designWidthInDp = 360.000000, designWidthInSubunits = 360.000000, targetDensity = 3.000000, targetScaledDensity = 3.000000, targetDensityDpi = 480, targetXdpi = 3.000000
+12-26 09:17:00.988 D/b/417220811( 3027): invalidateLoadedTasks - previous requestLoadId: -1
+12-26 09:17:01.080 E/perf_hint(22186): createSessionUsingConfig: PerformanceHint cannot create session. PowerHintSessions are not supported!
+12-26 09:17:01.090 D/AndroidAutoSize(22186): com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity used the global configuration.
+12-26 09:17:01.090 D/AndroidAutoSize(22186): The com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity has been adapted! 
+12-26 09:17:01.090 D/AndroidAutoSize(22186): ScreenRingDisplayActivity Info: isBaseOnWidth = true, designWidthInDp = 360.000000, designWidthInSubunits = 360.000000, targetDensity = 3.000000, targetScaledDensity = 3.000000, targetDensityDpi = 480, targetXdpi = 3.000000
+12-26 09:17:01.091 I/FIAM.Display(22186): Binding to activity: com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity
+12-26 09:17:01.091 I/FIAM.Headless(22186): Setting display event component
+12-26 09:17:01.091 D/FirebaseSessions(22186): App foregrounded on com.badazz.fit
+12-26 09:17:01.095 E/perf_hint(22186): createSessionUsingConfig: PerformanceHint cannot create session. PowerHintSessions are not supported!
+12-26 09:17:01.099 D/WindowOnBackDispatcher(22186): setTopOnBackInvokedCallback (unwrapped): android.app.Dialog$$ExternalSyntheticLambda2@d6a3d62
+12-26 09:17:01.100 D/CoreBackPreview( 1769): Window{cd1fe94 u0 com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c7746f5, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-26 09:17:01.111 D/WindowOnBackDispatcher(22186): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@e4da26a
+12-26 09:17:01.112 D/CoreBackPreview( 1769): Window{4f557df u0 com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ce60c8a, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-26 09:17:01.112 D/VRI[ScreenRingDisplayActivity](22186): WindowInsets changed: 1080x2400 statusBars:[0,100,0,0] navigationBars:[0,0,0,53] mandatorySystemGestures:[0,119,0,70] 
+12-26 09:17:01.173 W/bt_osi_alarm(25828): system/osi/src/alarm.cc:242 alarm_cancel: alarm is null
+12-26 09:17:01.173 D/SlogLib_Tag(22186): 	   write TXchar - status=true
+12-26 09:17:01.174 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK ON
+12-26 09:17:01.174 D/SlogLib_Tag(22186): 	   onCharacteristicWrite: 写入成功 
+12-26 09:17:01.174 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Acquire wakelock is acquired 
+12-26 09:17:01.174 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Writing IBS_WAKE_IND
+12-26 09:17:01.174 D/Slog    (22186): 	
+12-26 09:17:01.174 D/Slog    (22186): 	Thread: DefaultDispatcher-worker-1, Method: resumeWith (File:a Line:8)
+12-26 09:17:01.174 D/Slog    (22186): 	sendInstruction 发送数据 BA  20  00  05  00  99  00  5D  A7  00  19  00  00  
+12-26 09:17:01.174 D/Slog    (22186): 	
+12-26 09:17:01.178 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_ACK: 0xFC
+12-26 09:17:01.178 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Signal wack_cond_
+12-26 09:17:01.178 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceWakeUp: Unblocked from waiting for FC
+12-26 09:17:01.250 I/ActivityTaskManager( 1769): Displayed com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity for user 0: +250ms
+12-26 09:17:01.253 D/ShellSplitScreen( 2532): startAnimation: transition=95 isSplitActive=false
+12-26 09:17:01.253 V/ShellDesktopMode( 2532): DesktopMixedTransitionHandler: No pending desktop transition
+12-26 09:17:01.260 V/WindowManager( 1769): Sent Transition (#95) createdAt=12-26 09:17:00.863 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=624 effectiveUid=10376 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.badazz.fit/com.oplayer.orunningplus.function.main.MainActivity } baseActivity=ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.MainActivity} topActivity=ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity} origActivity=null realActivity=ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.MainActivity} numActivities=2 lastActiveTime=29140094 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1273f60 Task{45f6d2c #624 type=standard A=10376:com.badazz.fit}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{8b585c com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatMode=undefinedundefined} topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false isTopAppLocked=false}, pipChange = null, remoteTransitionInfo = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, flags = 0, debugId = 95 }
+12-26 09:17:01.260 V/WindowManager( 1769):     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-26 09:17:01.261 V/WindowManager( 1769):     info={id=95 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-26 09:17:01.261 V/WindowManager( 1769):         {m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{76264069 u0 com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity#1197)/@0x49e49a9 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=-1->0 r=-1->0:-1 bc=ff303030 activity=ActivityTransitionInfo { component = ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.ScreenRingDisplayActivity}, taskId = 624, appCompatTransitionInfo = null } opt={t=FROM_STYLE mUserId=0}},
+12-26 09:17:01.261 V/WindowManager( 1769):         {m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{203496671 u0 com.badazz.fit/com.oplayer.orunningplus.function.main.MainActivity#1154)/@0x5a9d930 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 bc=ff303030 activity=ActivityTransitionInfo { component = ComponentInfo{com.badazz.fit/com.oplayer.orunningplus.function.main.MainActivity}, taskId = 624, appCompatTransitionInfo = null } opt={t=FROM_STYLE mUserId=0}}
+12-26 09:17:01.261 V/WindowManager( 1769):     ]}
+12-26 09:17:01.264 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.264 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.271 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.271 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.271 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.273 W/AdvertisingIdSettings( 2875): Package com.badazz.fit failed Ad Id permission check. Apps that target Android SDK 33 or higher should declare com.google.android.gms.permission.AD_ID in the app manifest to access Ad Id.
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.275 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:01.277 D/BoundBrokerSvc( 2875): onRebind: Intent { act=com.google.android.gms.presencemanager.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-26 09:17:01.280 D/BoundBrokerSvc( 2875): onRebind: Intent { act=com.google.android.gms.presencemanager.service.INTERNAL_IDENTITY dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-26 09:17:01.409 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:17:01.409 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:17:01.433 I/ImeTracker( 1769): com.badazz.fit:f6352d3c: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-26 09:17:01.434 I/ImeTracker(22186): com.badazz.fit:f6352d3c: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-26 09:17:01.443 I/ImeTracker( 1769): system_server:2d6d8df7: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+12-26 09:17:01.444 I/ImeTracker( 1769): system_server:2d6d8df7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 09:17:01.449 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:17:01.749 V/WindowManager( 1769): Finish Transition (#95): created at 12-26 09:17:00.863 collect-started=0.076ms request-sent=5.798ms started=10.371ms ready=22.772ms sent=384.531ms commit=26.518ms finished=885.396ms
+12-26 09:17:01.751 D/VRI[MainActivity](22186): visibilityChanged oldVisibility=true newVisibility=false
+12-26 09:17:01.757 W/ImageReader_JNI( 1769): Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-26 09:17:01.784 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:17:01.784 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:17:01.826 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:17:01.846 D/WindowOnBackDispatcher(22186): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@e5961dd
+12-26 09:17:01.848 D/CoreBackPreview( 1769): Window{6802668 u0 com.badazz.fit/com.oplayer.orunningplus.function.main.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@90648b6, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-26 09:17:01.931 D/BackgroundInstallControlService( 1769): Package event received: 0
+12-26 09:17:02.159 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:17:02.159 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:17:02.161 D/SlogLib_Tag(22186): 	   ____________ 接收到数据 
+12-26 09:17:02.162 W/Oplayer (22186): 	
+12-26 09:17:02.162 W/Oplayer (22186): 	Thread: main, Method: dispatchMessage (File:Handler Line:132)
+12-26 09:17:02.162 W/Oplayer (22186): 	 Receive BA  30  00  05  00  99  00  5D  A7  00  19  00  00  
+12-26 09:17:02.162 W/Oplayer (22186): 	
+12-26 09:17:02.162 E/OplayerErrorLog(22186): next = 0
+12-26 09:17:02.164 E/android.hardware.sensors@1.0-service( 1185): ERROR: Fix ultrasound sensor so it does not return error from poll()
+12-26 09:17:02.199 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:17:02.393 E/WifiHAL ( 1191): wifihal_event_mgmt_tx_status: secure nan NULL
+12-26 09:17:02.430 E/WifiHAL ( 1191): wifihal_event_mgmt_tx_status: secure nan NULL
+12-26 09:17:02.787 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): DeviceSleep: TX Awake, Sending SLEEP_IND
+12-26 09:17:02.787 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK OFF
+12-26 09:17:02.938 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Release wakelock is released 
+12-26 09:17:02.967 I/Build333(    0): irq usbin-icl-change
+12-26 09:17:02.973 I/Build333(    0): irq usbin-icl-change
+12-26 09:17:02.978 I/Build333(    0): irq usbin-icl-change
+12-26 09:17:02.984 I/Build333(    0): irq usbin-collapse
+12-26 09:17:02.984 I/Build333(    0): irq usbin-icl-change
+12-26 09:17:02.989 I/Build333(    0): irq usbin-icl-change
+12-26 09:17:02.994 I/Build333(    0): irq usbin-icl-change
+12-26 09:17:03.000 I/Build333(    0): irq usbin-icl-change
+12-26 09:17:03.000 I/Build333(    0): irq usbin-collapse
+12-26 09:17:03.000 I/Build333(    0): irq aicl-done
+12-26 09:17:04.041 I/pm6150_charger(    0): smblib_icl_change_work: icl_settled=650000
+12-26 09:17:04.043 I/        (    0): fv calibrate = 0, fv = 4450000
+12-26 09:17:04.043 I/pm6150_charger(    0): smblib_set_charge_param: float voltage = 4450000 (0x55)
+12-26 09:17:04.043 I/        (    0): smblib_set_recharge_volt recharge volt = 4300000, temp = 22092
+12-26 09:17:05.089 I/[bq27z561] fg_read_battID(    0): BQ_ID :
+12-26 09:17:05.089 I/[bq27z561] fg_read_battID(    0): [0] : [0x46]
+12-26 09:17:05.089 I/[bq27z561] fg_read_battID(    0): [1] : [0x46]
+12-26 09:17:05.089 I/[bq27z561] fg_read_battID(    0): [2] : [0x4e]
+12-26 09:17:05.089 I/[bq27z561] fg_read_battID(    0): [3] : [0x32]
+12-26 09:17:05.091 I/[bq27z561] fg_get_raw_soc(    0): fg_get_raw_soc tmp_soc:9339, rm:3364, fcc:3602, raw_soc:9598
+12-26 09:17:05.091 I/[bq27z561] fg_read_system_soc(    0): rsoc 93 raw_soc:9598,batt_volt:4341,Cur:-98
+12-26 09:17:05.091 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): bq_battery_soc_smooth_tracking:bq->optimiz_soc:0 last_batt_soc:95 raw_soc:9300 bq->ffc_smooth:0 batt_soc:95
+12-26 09:17:05.092 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): batt_ma_avg:-51, batt_ma:-98, cold_smooth:0, optimiz_soc:96
+12-26 09:17:05.092 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): delta_time:0, change_delta:327679, unit_time:0 soc_changed:0, bq->update_now:1, bq->ffc_smooth 0
+12-26 09:17:05.092 I/[bq27z561] bq_battery_soc_smooth_tracking(    0): raw_soc:9300 batt_soc:95,last_batt_soc:95,system_soc:95 bq->fast_mode:0
+12-26 09:17:05.094 I/[bq27z561] fg_get_raw_soc(    0): fg_get_raw_soc tmp_soc:9339, rm:3364, fcc:3602, raw_soc:9598
+12-26 09:17:05.139 I/[bq27z561] fg_get_gague_mode(    0): gague status FD 0, FC = 0, TD 0 TC 0
+12-26 09:17:05.139 I/[bq27z561] fg_update_status(    0): SOC:95,Volt:4317,Cur:-98,Temp:266,RM:3364,FC:3602,FAST:0 Chg_Status:1 FC0,FD0
+12-26 09:17:05.139 I/[bq27z561] fg_update_charge_full(    0): raw:9598,done:0,full:0,health:1
+12-26 09:17:05.569 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_WAKE_IND: 0xFD
+12-26 09:17:05.569 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK ON
+12-26 09:17:05.569 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Acquire wakelock is acquired 
+12-26 09:17:05.570 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Writing IBS_WAKE_ACK
+12-26 09:17:05.571 E/bluetooth-asha(25828): system/bta/hearing_aid/hearing_aid.cc:583 OnConnectionUpdateComplete: unknown device: conn_id=0x2d
+12-26 09:17:05.572 D/BluetoothGatt(22186): onConnectionUpdated() - device=XX:XX:XX:XX:06:00 interval=36 latency=0 timeout=400 status=0
+12-26 09:17:05.572 D/BLE     (22186): 连接间隔：36 (45.0ms)
+12-26 09:17:05.572 D/BLE     (22186): 从机延迟：0
+12-26 09:17:05.572 D/BLE     (22186): 连接超时：400 (4000ms)
+12-26 09:17:05.572 D/BLE     (22186): 状态：0
+12-26 09:17:05.610 I/vendor.qti.bluetooth@1.0-ibs_handler( 1172): ProcessIbsCmd: Received IBS_SLEEP_IND: 0xFE
+12-26 09:17:05.610 D/vendor.qti.bluetooth@1.0-ibs_handler( 1172): SerialClockVote: vote for UART CLK OFF
+12-26 09:17:05.761 D/vendor.qti.bluetooth@1.0-wake_lock( 1172): Release wakelock is released 
+12-26 09:17:06.227 I/Build333(    0): irq wdog-snarl
+12-26 09:17:06.229 I/        (    0): fv calibrate = 0, fv = 4450000
+12-26 09:17:06.229 I/pm6150_charger(    0): smblib_set_charge_param: float voltage = 4450000 (0x55)
+12-26 09:17:06.229 I/        (    0): smblib_set_recharge_volt recharge volt = 4300000, temp = 22092
+12-26 09:17:06.231 E/QCOM-STEPCHG(    0): handle_jeita: BATT_TEMP = 4327000 FCC = 12200000uA FV = 4480000uV
+12-26 09:17:06.231 I/QCOM-STEPCHG(    0): handle_jeita: handle_jeita pd_auth:0, charge_done:0, fast_mode_dis:1
+12-26 09:17:06.231 E/QCOM-STEPCHG(    0): handle_jeita: handle_jeita last_fv:4480000, curr_fv:4480000
+12-26 09:17:06.231 I/QG-K    (    0): qg_status_change_work: charge_status=1 charge_done=0
+12-26 09:17:06.232 E/QCOM-STEPCHG(    0): handle_step_chg_config: VBATT = 4327000 Step-FCC = 7300000uA taper-fcc: 0 index: 2
+12-26 09:17:06.243 E/QG-K    (    0): qg_charge_full_update: Failed to get recharge-soc
+12-26 09:17:06.244 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: rm_soc = 3364
+12-26 09:17:06.244 I/QG-K    (    0): qg_charge_full_update: qg_charge_full_update: fcc_soc = 3602
+12-26 09:17:06.244 I/QG-K    (    0): qg_charge_full_update: soc=93 health=1 charge_full=0 charge_done=0 charge_status=1 batt_temp=266
+12-26 09:17:06.270 D/QtiCarrierConfigHelper( 2746): WARNING, no carrier configs on phone Id: 1
+12-26 09:17:07.627 I/smblib_fcc_taper_work(    0): rm_soc = 3364
+12-26 09:17:07.627 I/smblib_fcc_taper_work(    0): fcc_soc = 3602
+12-26 09:17:07.627 I/        (    0): smblib_fcc_taper_work batt_temp=266
+12-26 09:17:07.628 E/        (    0): smblib_fcc_taper_work curr_volt 4312000, too low, or charge full
+12-26 09:17:09.673 E/        (    0): ibat_ua =-115051
+12-26 09:17:09.675 I/QG-K    (    0): qg_battery_soc_smooth_tracking: soc:97, last_soc:97, raw_soc:97, soc_changed:1, update_now:0, charge_status:1, charge_done:0, batt_ma:-115
+12-26 09:17:09.675 E/QG-K    (    0): soc_monitor_work: soc:97, raw_soc:97, c:-115, s:1
+12-26 09:17:09.869 W/libbinder.BackendUnifiedServiceManager(12508): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: input
+12-26 09:17:10.165 E/android.hardware.sensors@1.0-service( 1185): ERROR: Fix ultrasound sensor so it does not return error from poll()
+12-26 09:17:10.863 I/NearbyMediums( 2875): No BLE Fast/GATT advertisements found in the latest cycle.
+12-26 09:17:10.863 I/NearbyMediums( 2875): Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing, NearbyConnections.TxAdvertisement}
+12-26 09:17:11.305 D/BoundBrokerSvc( 2875): onUnbind: Intent { act=com.google.android.gms.measurement.START xflg=0x4 pkg=com.google.android.gms }
+12-26 09:17:11.310 D/AppOpHistoryHelper( 1769): MetricHandler reporting 20 records.
+12-26 09:17:12.908 I/logd    (    0): logdr: UID=0 GID=0 PID=12710 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

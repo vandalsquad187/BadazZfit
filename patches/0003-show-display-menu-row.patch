@@ -1,0 +1,13 @@
+--- a/smali_classes4/com/oplayer/orunningplus/function/main/icTodaySpecific/icCustomSetting/WatchSettingsActivity.smali
++++ b/smali_classes4/com/oplayer/orunningplus/function/main/icTodaySpecific/icCustomSetting/WatchSettingsActivity.smali
+@@ -2128,7 +2128,9 @@
+ 
+     move-result v8
+ 
+-    if-eqz v8, :cond_21
++    # BADAZZFIX: this watch never reports the capability bit, which hid the
++    # "Bildschirmzeit" row.  Always take the branch that shows it.
++    nop
+ 
+     invoke-virtual {p0}, Lcom/oplayer/orunningplus/base/BaseActivity;->getMBind()Landroidx/databinding/ViewDataBinding;
+ 

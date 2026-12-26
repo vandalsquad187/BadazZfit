@@ -1,0 +1,19 @@
+# apktool decode trees – regenerate with scripts/apply-patches.sh
+/apktool_out/
+/work/
+/split_extract/
+/jadx_code/
+/jadx.log
+
+# toolchain (apktool.jar, ~25 MB – nachinstallieren)
+/tools/
+
+# build outputs
+*.apk
+*.idsig
+
+# scratch captures at repo root (selected evidence lives in logs/)
+/*.log
+/*.txt
+/*.png
+/ui*.xml

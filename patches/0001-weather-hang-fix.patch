@@ -1,0 +1,11 @@
+--- a/smali_classes4/bo/x.smali
++++ b/smali_classes4/bo/x.smali
+@@ -2104,6 +2104,8 @@
+ 
+     :cond_9
+     :goto_4
++    invoke-virtual/range {p0 .. p4}, Lbo/x;->g(Ljava/lang/Boolean;Lcom/oplayer/db/model/NewWeatherDataModel;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;)V
++
+     return-void
+ .end method
+ 
