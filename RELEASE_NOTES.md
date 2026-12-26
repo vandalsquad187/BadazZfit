@@ -1,0 +1,97 @@
+# BadazzFit v1.0.0
+
+Entbloatete und umgebrandete Version der Fitness-App **MSmartfit 2.2.0**
+für das Armband **MU-SW-12A / 12C / 12F / 12G** (Fitipower/Sifli,
+USB `18e3:9106`, BLE).
+
+- **Package:** `com.badazz.fit` (statt `com.msmartfit…`)
+- **App-Name:** BadazzFit
+- **Basis:** Fat-APK = alle 3 XAPK-Splits zusammengefügt, signiert mit
+  dem Keystore `CN=BadazzFit`
+
+> Die vollständige technische Dokumentation steht in [`AGENTS.md`](AGENTS.md).
+
+## Was in dieser Version enthalten ist
+
+| Patch | Wirkung |
+|---|---|
+| `0001` | **Wetter-Hang-Fix** – `bo/x.g(...)` wird auch ohne Standort/Permission aufgerufen |
+| `0002` | `02/EE` wird überhaupt erst gesendet (synthetisiert `e3`, da die Watch nie auf `02/F0` antwortet) |
+| `0003` | Menüzeile **„Display & Helligkeit"** erscheint (Capability-Bit der Watch ist immer leer) |
+| `0006` | Bildschirmzeit wird als **Sekunden** gesendet statt als Adapter-Index |
+| `0007` | Standort-Provider-Fallback – verhindert, dass beide `requestLocationUpdates()` übersprungen werden |
+| `0008` | Wetter-Sync bekommt den gecachten GPS-Fix, rastet nicht mehr gegen den ersten Fix |
+
+### Wetter
+
+Funktioniert nachweislich: `03/30` (Aktuell) und `03/37` (7-Tage-Prognose,
+UTF-16LE-Stadtname) werden übertragen und quittiert.
+
+Voraussetzung: **Standortdienste des Telefons müssen ein** sein
+(`adb shell cmd location set-location-enabled true`).
+
+## Bekannte Einschränkung
+
+### Die Bildschirmzeit lässt sich weiterhin nicht ändern (5 s)
+
+Das war Ziel Nr. 3 dieser Session und ist **firmwareseitig nicht erreichbar**.
+Alle drei Kanäle, die die App kennt, wurden systematisch geprüft:
+
+| Kanal | Ergebnis |
+|---|---|
+| `02/EE` (App: Helligkeit/Dauer) | quittiert, **ignoriert** – Helligkeit 25↔100 ohne sichtbare Wirkung |
+| `A7/1B` (App: Ring-Display) | quittiert, **ignoriert** |
+| `02/27` `screen`-Feld | wird **dauerhaft im Flash gespeichert** (überlebt einen Reboot), **aber nie angewandt** |
+
+Beweis für `02/27`: Der Readback über `02/2F` (Payload-Byte 55) meldet
+`1`, auch wenn die App in diesem Lauf **keinen einzigen** `02/27`-Frame
+gesendet hat – der Wert stammt also aus dem Flash. Mit `screen = 1` hätte
+jede plausible Einheit (Sekunden → 1 s, Index → 10 s, Minuten → 60 s) eine
+sichtbare Änderung ergeben. Es blieb konstant ~5 s.
+
+Das Watch besitzt ein eigenes Menü (Helligkeit, Reboot), aber **keinen**
+Display-/Timeout-Eintrag. Eine Drehung der Helligkeit am Watch erzeugt
+**keinen einzigen BLE-Frame** – die Uhr pusht ihre Display-Konfiguration
+nicht von sich aus.
+
+Details, Messprotokolle und offene Angriffspunkte: `AGENTS.md` §4.
+
+## Nicht enthalten (bewusst)
+
+Rein diagnostische Patches, die nur für die Untersuchung gedacht waren:
+
+- `0004` – erzwungenes BLE-Logging (`LogInitializer`)
+- `0005` / `0010` – `02/27`-Wert-Probes (`10`, dann `1`)
+- `0011` – `02/27` gar nicht senden (bricht Sprache-/Zeitformat-Sync)
+- `0009` – zusätzlich `A7/1B` senden (von der Firmware ignoriert)
+
+Diese stecken nur im Diagnose-Baum `work/`, nicht im Release-Baum
+`work_release/`.
+
+## Installation
+
+```bash
+adb install -r BadazzFit_v1.0.0.apk
+```
+
+App ist nicht vorinstalliert → Neupinstallation mit dem neuen
+Signaturschlüssel ist unkritisch. Vorhandene Installationen mit anderer
+Signatur müssen ggf. zuerst entfernt werden.
+
+## Bauen aus dem Quellcode
+
+```bash
+scripts/apply-patches.sh                          # decode + Shipping-Patches
+scripts/build.sh work_release BadazzFit.apk       # build + zipalign + sign
+```
+
+Der Diagnose-Baum `work/` darf **nicht** direkt als Release gebaut werden –
+er enthält die Debug-Marker `0004`/`0009`/`0010`/`0011`.
+
+## Offene Punkte
+
+- Eigenes Zifferblatt (Watchface)
+- Debloat Stage 2 (`com/huawei`, `com/google/gms`, `com/google/firebase`)
+  – ⚠️ Firebase liefert die Wetter-API-URL und den API-Key, erst lokal
+  ersetzen, dann entfernen
+- Eigene Android-Studio-App auf den extrahierten Sifli/CRP/KCT-Bibliotheken

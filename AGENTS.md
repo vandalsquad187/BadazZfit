@@ -15,8 +15,8 @@ Fitness-Armband **MU-SW-12A / 12C / 12F / 12G** gehört.
 | # | Ziel | Status |
 |---|------|--------|
 | 1 | App entbloaten, umbenennen zu BadazzFit (`com.badazz.fit`) | **erledigt** (Stage 1) |
-| 2 | Wetter-Sync-Hang beheben | **erledigt** (Patch `0001`) |
-| 3 | **Bildschirmzeit des Watches auf 10 s einstellbar machen** | **Patch drauf, physikalischer Test ausstehend** |
+| 2 | Wetter-Sync-Hang beheben | **erledigt** (Patch `0001` + `0007`/`0008`), vom Nutzer bestätigt |
+| 3 | **Bildschirmzeit des Watches auf 10 s einstellbar machen** | **erschöpft – firmwareseitig nicht erreichbar** (siehe §4) |
 | 4 | Eigenes Zifferblatt (Watchface) designt bekommen | offen |
 | 5 | Stage 2 Debloat (`com/huawei`, `com/google/gms`, `com/google/firebase`) | offen, riskant |
 | 6 | Eigene Android-Studio-App auf den extrahierten BLE-Libs (Sifli/CRP/KCT) | langfristig |
@@ -34,6 +34,7 @@ Sprache der Nutzerschnittstelle ist **Deutsch** – Antworten auf Deutsch.
 | apktool | `~/badazzfit-work/tools/apktool.jar` (2.12.1) |
 | build-tools | `/home/x/android-sdk/build-tools/34.0.0` (`aapt2`, `zipalign`, `apksigner`) |
 | adb | `/home/x/android-sdk/platform-tools/adb` |
+| gh-CLI | `~/.local/bin/gh` 2.107.0, eingeloggt als **vandalsquad187** |
 | Signatur | `~/Downloads/badazzfit.keystore`, Passwort `badazz` |
 | Quell-APK | `~/Downloads/BadazzFit.apk` (Fat-APK = alle 3 XAPK-Splits zusammengefügt) |
 | Original-XAPK | `~/Downloads/MSmartfit_2.2.0_APKPure.xapk` |
@@ -43,14 +44,22 @@ Gerät/Watch:
 - Host: Arch-basiert, `sudo` nur via `echo "." | sudo -S`.
 - Handy: Xiaomi 2209116AG (sweet), Android 16, arm64, **kein Root**.
 - adb-Serial: `f0f11b0f0013`.
-- Watch über BLE, Name `5D:3C:4C:05:58:B4`, USB-ID des Fitipower-Controllers
-  `18e3:9106` (USB-Weg wurde verworfen – App/Pfad ist der richtige).
+- Watch über BLE, Werktrennung `SB1366HF` (Anzeigename), MAC `5D:3C:4C:05:58:B4`,
+  USB-ID des Fitipower-Controllers `18e3:9106` (USB-Weg wurde verworfen –
+  App/Pfad ist der richtige).
 - **Kein HCI-Snoop, kein Root** → Beobachtung nur über den App-eigenen Log.
 
 ### Bauen & Installieren
 
 ```bash
 cd ~/badazzfit-work
+scripts/apply-patches.sh              # decode (falls nötig) + Shipping-Patches
+scripts/build.sh work BadazzFit.apk   # build + zipalign + sign + install
+```
+
+Manuell (entspricht `scripts/build.sh`):
+
+```bash
 java -jar tools/apktool.jar b -a /home/x/android-sdk/build-tools/34.0.0/aapt2 work -o out_unsigned.apk
 /home/x/android-sdk/build-tools/34.0.0/zipalign -f -p 4 out_unsigned.apk out_aligned.apk
 /home/x/android-sdk/build-tools/34.0.0/apksigner sign \
@@ -63,130 +72,165 @@ Decode von vorn (falls `work/` verloren geht):
 
 ```bash
 java -jar tools/apktool.jar d -f -o work ~/Downloads/BadazzFit.apk
-# dann patches/0001..0008 anwenden (siehe scripts/apply-patches.sh)
+# dann patches/0002,0003,0006,0007,0008 anwenden (scripts/apply-patches.sh)
 ```
 
 ---
 
 ## 3. Patch-Inventar (`patches/`)
 
-Alle Patches applyen sauber gegen `apktool_out/` (`patch --dry-run -p1`).
+Alle Patches applyen sauber gegen einen frischen Decode
+(`patch --dry-run -p1 -N`, verifiziert am 2026-12-26).
 
-| Patch | Datei | Wirkung | In finale Version? |
+| Patch | Datei | Wirkung | Im Release? |
 |---|---|---|---|
-| `0001-weather-hang-fix.patch` | `smali_classes4/bo/x.smali` | `:cond_9` ruft `bo/x.g(...)` statt `return-void` → Wetter wird auch ohne Standort/Permission geholt | **ja** |
+| `0001-weather-hang-fix.patch` | `smali_classes4/bo/x.smali` | `:cond_9` ruft `bo/x.g(...)` statt `return-void` → Wetter wird auch ohne Standort/Permission geholt | **ja** (steckt schon in der Baseline-APK, wird beim Apply übersprungen) |
 | `0002-screen-duration-never-sent.patch` | `.../icCustomSetting/DeviceDisplayActivity.smali` | `initData()` erzeugt ein `e3` (DeviceDisplayConfig), sonst wird `02/EE` nie gesendet | **ja** |
 | `0003-show-display-menu-row.patch` | `.../icCustomSetting/WatchSettingsActivity.smali` | erzwingt Capability-Bit `device_set_screen_duration_display` → Menüeintrag „Display & Helligkeit" erscheint | **ja** |
-| `0004-DEBUG-force-logging.patch` | `.../init/LogInitializer.smali` | erzwingt `Loi/c.a = true` → dauerhaftes BLE-Logging | **NEIN – Debug only, vor Release zurückbauen** |
-| `0005-DEBUG-force-02-27-screen-time.patch` | `.../manager/p5.smali` (`n0()`) | erzwingt Byte2 von `02/27` auf `10` – **wirkungslos**, Watch quittiert, wendet aber nicht an | **NEIN – vor Release zurückbauen** |
+| `0004-DEBUG-force-logging.patch` | `.../init/LogInitializer.smali` | erzwingt `Loi/c.a = true` → dauerhaftes BLE-Logging | **NEIN – Debug only** |
+| `0005-DEBUG-force-02-27-screen-time.patch` | `.../manager/p5.smali` (`n0()`) | erzwingt Byte2 von `02/27` auf `10` | **NEIN – Experiment, wirkungslos** |
 | `0006-screen-duration-seconds.patch` | `.../icCustomSetting/DeviceDisplayActivity.smali` (`W()`) | mappt den Dauer-Index `0..6` auf **Sekunden** `[5,10,15,25,30,45,60]` in Byte1 | **ja** |
 | `0007-location-provider-fallback.patch` | `.../function/main/MainActivity.smali` (`onResume()`) | ohne „network"-Provider → `P = "gps"`, sonst `"passive"`; verhindert den Sprung über **beide** `requestLocationUpdates()` | **ja** |
-| `0008-seed-current-location.patch` | `.../function/main/MainActivity.smali` (`onResume()`) | setzt `OSportApplication.j` aus `getLastKnownLocation(P)` → der1. Wetter-Sync rastet nicht mehr gegen den 1. GPS-Fix | **ja** |
+| `0008-seed-current-location.patch` | `.../function/main/MainActivity.smali` (`onResume()`) | setzt `OSportApplication.j` aus `getLastKnownLocation(P)` → der 1. Wetter-Sync rastet nicht mehr gegen den 1. GPS-Fix | **ja** |
 
-Alle Patches applyen sauber gegen einen frischen Decode
-(`patch --dry-run -p1 -N`, verifiziert am 2026-12-26). `0001` steckt bereits
-in der Baseline-APK `~/Downloads/BadazzFit.apk` und wird daher übersprungen.
+### Nur im Diagnose-Baum (`work/`), nicht als Patch-Datei abgelegt
 
-Alle Patches sind im Smali mit `# BADAZZFIX` / `# BADAZZPROBE` markiert:
+Diese drei entstehen aus der Bildschirmzeit-Untersuchung und sind **nicht**
+ Teil des Releases. Sie sind im Smali als `# BADAZZFIX 0009/0010/0011`
+ markiert und müssen für einen Release-Build entfernt werden (am einfachsten:
+frischer Decode + `scripts/apply-patches.sh`).
+
+| Marke | Datei | Wirkung | Warum nicht im Release |
+|---|---|---|---|
+| `BADAZZFIX 0009` | `DeviceDisplayActivity.W()` Z628 | sendet zusätzlich `A7/1B` (Ring-Display-Config) | von der Firmware **ignoriert** (siehe §4) – nur ein überflüssiger Frame |
+| `BADAZZFIX 0010` | `p5.n0()` Z13428 | erzwingt `02/27` Byte2 = `1` (Diskriminier-Test) | reines Experiment |
+| `BADAZZFIX 0011` | `p5.n0()` Z12772 | `return-void` → `02/27` wird **gar nicht gesendet** | bricht Sprache/Zeitformat-Sync; nur für den Native-Readback-Test |
+| `BADAZZPROBE` | `LogInitializer` Z63 | erzwungenes Logging | Debug only |
+
+Alle Marker sichtbar mit:
 
 ```bash
 grep -rn "BADAZZFIX\|BADAZZPROBE" work/smali*/ --include=*.smali
 ```
 
-**Vor jedem Release:** `0004` und `0005` entfernen und neu bauen.
+**Vor jedem Release:** `0004`, `0009`, `0010`, `0011` entfernen und neu bauen
+– oder, sicherer, `work_release/` aus frischem Decode +
+`scripts/apply-patches.sh` erzeugen (siehe §9).
 
 ---
 
-## 4. Das Kernproblem „Bildschirmzeit" (Session-Erkenntnis Nr. 1)
+## 4. Kernproblem „Bildschirmzeit" – ABSCHLUSSBERICHT
 
-### Was die App zeigt
+> **Ergebnis: Das Problem ist firmwareseitig. Keiner der drei Kanäle, die die
+> App kennt, wird von dieser Firmware angewandt – obwohl zwei davon
+> quittiert und einer sogar dauerhaft gespeichert wird.**
+
+### 4.1 Was die App zeigt
 
 `DeviceDisplayActivity` (Layout `activity_settings_display.xml`, Titel
 „Display & Helligkeit") enthält:
 
-- `seekbar` → Helligkeit
+- `seekbar` → Helligkeit (min 25, max 100)
 - `sb_wake_up` → „Anheben zum aktivieren"
 - `rv_duration` + `tv_title_duration` (`@string/screen_on_time` = „Bildschirmzeit")
   → Liste **`[5, 10, 15, 25, 30, 45, 60]`** (Sekunden)
+- `sb_always_on_display` (im Layout `gone`)
 
-### Was gesendet wird
+**Es gibt keine `02/F0`-Antwort** → das Feld `e3` (`DeviceDisplayActivity.d`)
+bleibt `null`, ohne Patch `0002` wird `W()` nie ausgeführt. Das war die
+eigentliche Ursache dafür, dass vorher *gar nichts* ankam.
 
-`DeviceDisplayActivity.W()` baut ein 8-Byte-Payload und ruft
-`ni/b.z(0x02, 0xEE, bytes)` → `p5.P(frame)`:
+### 4.2 Die drei Kanäle – und ihr Befund
 
-| Byte | Feld (`e3`) | Bedeutung |
+| Kanal | Payload | Verhalten der Firmware |
 |---|---|---|
-| 0 | `a` | `luminance` (Helligkeit), Default `0x19` = 25 |
-| 1 | `d` | **`lightUpTime` – nach Patch `0006` SEKUNDEN** (`0x0A` = 10 s); appseitig ein Index, Firmware ignoriert Index-Werte |
-| 2 | `b` | `theDashboard` → schaltet „Anheben zum aktivieren" (`0xff` = nicht unterstützt) |
-| 3 | `c` | `isRaiseTheWrist` |
-| 4–5 | `f` | `startTime` (lo, hi) |
-| 6–7 | `g` | `endTime` (lo, hi) |
+| **`02/EE`** (`W()`, 8 Bytes) `[luminance][lightUpTime][dashboard][raise][startHi][startLo][endHi][endLo]` | ACK mit leerem Payload | **ignoriert.** Helligkeit 25↔100 → sichtbar keine Änderung (Nutzer: „bildschirm wirkt auf max helligkeit") |
+| **`A7/1B`** (`ScreenRingDisplayActivity.W()`, 7 Bytes) `[brightness][curIndex][allDay][open][close]` | ACK | **ignoriert.** `brightness=25` → keine Änderung, Dauer weiter ~5 s |
+| **`02/27`** (`p5.n0()`, 4 Bytes) `[language][12h][**screen**][pair]` | ACK **und dauerhaft gespeichert** | **gespeichert, aber nie angewandt** |
 
-Feldnamen stammen aus `e3.toString()`:
-`DeviceDisplayConfig(luminance=, dashboard=, isRaiseTheWrist=, lightUpTime=,
-brightScaleList=, startTime=, endTime=)`.
+### 4.3 Der Beweis für `02/27` – vier Läufe
 
-**Vorschau des tatsächlich gesendeten Frames (10 s, nach `0006`):**
+Der `02/2F`-Readback (Payload-Byte 55, `v4[2]`, Key `screen`) macht den
+Wert messbar. Vier unabhängige Läufe:
 
-```
-Sende: BA 20 00 0D 00 90 00 50 02 00 EE 00 08  19 0A 00 01 00 00 00 00
-Antw:  BA 30 00 05 00 4D 00 50 02 00 EE 00 00        (ACK, leeres Payload)
-```
+| Zeit | App sendet `02/27`? | Readback `payload[55]` | Gemessene Einschaltzeit |
+|---|---|---|---|
+| 09:11 (Baseline) | ja, `04 00 06 00` | `06` | ~5 s |
+| 10:10 (Patch `0005`) | ja, `04 00 0A 00` | `0A` | ~5 s |
+| 18:43 (Patch `0010`) | ja, `04 00 01 00` | `01` | ~5 s |
+| 18:57 (Patch `0011`, **kein Send**) | **nein – 0 Frames** | **`01`** | ~5 s |
 
-Vor `0006` stand in Byte1 der **Index** (`01` = 10 s-Row). Beobachtung:
-Index 1 **und** Index 6 ließen das Display beide ~5 s an – ein Indextabelle
-hätte Index 6 = 45/60 s ergeben, nie beobachtet. Byte1 als **Sekunden**
-(`0A` = 10, `3C` = 60) erklärt beide Messungen, weil 1 s und 6 s an der
-5-s-Untergrenze des Firmwares clammen.
+Der letzte Strich ist der Beweis: **ohne einen einzigen gesendeten `02/27`
+meldet die Uhr weiterhin `1`.** Der Wert liegt also im Flash und hat den
+vom Nutzer ausgeführten **Menü-Reboot überlebt**.
 
-### Warum vorher nie etwas ankam (die eigentliche Ursache)
+Und mit `screen = 1` hätte *jede* plausible Zuordnung eine sichtbare
+Änderung ergeben:
 
-1. `W()` beginnt mit `if-eqz v0, :cond_0` – gibt zurück, wenn `e3 == null`.
-2. `e3` (Feld `DeviceDisplayActivity.d`) wird **ausschließlich** in
-   `onGetEvent()` gesetzt, wenn EventBus-Event **`device_display_cof`** eintrifft.
-3. Dieses Event wird in `p5.u(BB,Object)` gepostet – und zwar **nur** im
-   Handler der **`02/F0`-Anzeige-Konfigurations-Read**.
-4. **Dieser Watch antwortet auf `02/F0` nie** (Request `F0` → erwartete
-   Response `F1`; im Probe-Test „timeout").
-5. → `e3` bleibt für immer `null` → `W()` gibt zurück → **`02/EE` wurde von
-   der App nie übertragen.**
+- Einheit **Sekunden** → 1 s statt 5 s
+- **Index** in `[5,10,15,25,30,45,60]` → 10 s
+- Einheit **Minuten** → 60 s
 
-> ⚠️ Alle früheren Aussagen „02/EE getestet, keine Wirkung" waren wertlos –
-> es ging gar nichts raus. Ebenso der `02/27`-Test (siehe unten).
+Es blieb konstant ~5 s. **Das Feld ist dekorativ.**
 
-Patch `0002` umgeht das: `initData()` erzeugt ein `e3` mit den aktuellen
-UI-Werten (`a=25`, `b=1`) und übernimmt den Dauer-Index aus dem Adapter
-(`DurationAdapter.b`), damit UI und Frame nie auseinanderlaufen.
+> ⚠️ Wichtig für künftige Sessions: `02/2F` Key `screen` ist
+> **nicht** identisch mit „Bildschirmzeit". Er wird in `i5.smali` (Z287) als
+> Pref `system_screen` abgelegt und aus dem Watch-Push
+> `系统用户设置下发` / `系统用户抬手亮屏设置` geschrieben – dieser Push
+> **kommt nie**. Damit ist der `02/2F`-Readback die einzige Beobachtungsmöglichkeit.
 
-### Capability-Bit / Menüeintrag
+### 4.4 Was der Nutzer physisch beobachtet hat
 
-- `device_set_screen_duration_display` wird in `p5` aus dem **`long2`-Bitfeld**
-  des Watches berechnet (Shift/Maske), in `t.smali` zurückgesetzt.
-- Dieses Watch-Setzt das Bit **nicht** → in `WatchSettingsActivity.initView()`
-  (`if-eqz v8, :cond_21`) und in `UniversalSettingsActivity` (Zeile ~392,
-  schreibt `xi/d.p`) wird die Zeile ausgeblendet.
-- Patch `0003` noppt die Prüfung in `WatchSettingsActivity` → Zeile
-  **„Display & Helligkeit"** erscheint (geklickt via `lm/n`, Index →
-  `:pswitch_18` → `DeviceDisplayActivity`).
+- Wetter: **funktioniert** („wetter läuft wieder :)")
+- `02/27` 6 s → 10 s: weiterhin ~5 s
+- `02/EE` Helligkeit 25↔100: **keine** Änderung
+- `A7/1B` `brightness=25`: **keine** Änderung, Dauer weiter 5 s
+- Watch-**Reboot über das Uhr-Menü** (existiert!): danach weiterhin 5 s
+- Watch-Menü enthält **keinen** Punkt „Display" / „Mehr"
 
-### Stand / Nächster Schritt
+### 4.5 Uhren-Menü und Helligkeits-Test (Session-Erkenntnis Nr. 3)
 
-- ✅ `02/EE` wird gesendet und quittiert (nach `0002`).
-- ✅ Byte1 ist jetzt **Sekunden** (nach `0006`), Captures in
-  `logs/02-EE-round2-frames.txt`: `64 3C` (60 s) und `64 0A` (10 s), beide ACK.
-- ⏳ **Physischer Test offen:** bleibt das Watch-Display nach „10 s" ~10 s an?
-  - Ja → `0004`/`0005` zurückbauen, Release bauen.
-  - Nein → `02/EE` wird von der Firmware ignoriert → `A7/1B`
-    (`ScreenRingDisplayActivity.W()`, 7-Byte-Payload, gleiche Semantik)
-    bzw. andere Main-Commands (`04`, `16`) und ein Watch-Neustart zum
-    Testen, ob der gespeicherte `02/27`-Wert beim Einschalten greift.
+**Neu entdeckt:** Das Watch hat ein eigenes Menü – vorher wurde angenommen,
+es habe keine Einstellungen. Bekannt sind bisher: **Helligkeit**
+(funktioniert, wirkt sofort), **Reboot**. Kein Display-/Timeout-Eintrag.
+
+Test mit laufendem BLE-Capture (`bright.log`, Verbindung ab 19:07:51 stabil,
+197 Notification-Ereignisse):
+
+- Helligkeit an der Uhr auf Minimum, dann zurück auf Maximum gedreht
+- **Ergebnis: 0 BA-Frames** im ganzen Zeitraum 19:11–19:16 (nach 19:10:37
+  kein einziger Frame, keine unbekannte Main/Sub-Command)
+
+**Schlussfolgerung:** Die Uhr pusht ihre Display-Konfiguration **nicht
+spontan** an die App. Wenn sie es überhaupt tut, dann nur auf Leseanforderung.
+Damit ist der Helligkeits-Weg als Quelle für das Display-Protokoll
+vorläufig versiegelt – es sei denn, man findet einen Read-Befehl, der das
+Byte trägt (Diff-Test: Watch auf Minimum → App-Neustart → alle Reads mit
+der Baseline byte-für-byte vergleichen). **Dieser Diff-Test ist noch nicht
+durchgeführt** (Baseline liegt in `bright.log`, Read `02/2F` 19:08:21).
+
+### 4.6 Offene Angriffspunkte (in der Reihenfolge der Wahrscheinlichkeit)
+
+1. **Diff-Test** aus §4.5 – der einzige noch offene saubere Versuch, ein
+   lesbares Display-Byte zu finden.
+2. **Menüliste der Uhr vollständig** erfragen – falls irgendwo
+   „Einstellungen", „System", „Zeit", „Energiesparen"/„Sparmodus" existiert,
+   könnte die Bildschirmzeit dort versteckt sein (auch ohne „Display"-Namen).
+3. Noch nie gesendete `02/xx`-Subcommands testen, die ein Display-Setting
+   sein könnten: `02/51` (`p5.f(D)`), `02/71`, `02/73`, `02/3E`, `02/2A`,
+   `02/34`. Raten, nicht belegt – letzte Option.
+
+**Wenn nichts davon trägt: die 5 s sind firmwareseitig fest und nicht per
+App änderbar.** Dann ist Ziel 3 abzuschließen als „nicht erreichbar" und
+die Energie in Zifferblätter (Ziel 4) zu stecken.
 
 ---
 
 ## 4b. Wetter im Zifferblatt (Session-Erkenntnis Nr. 2)
 
-### Symptom
+**Status: funktioniert – vom Nutzer bestätigt.**
+
+### Symptom (behoben)
 
 Zifferblatt zeigte nur „App verbinden"; App loggte
 `当天天气请求失败` + `未获取到定位，并且本地没有天气数据，请求天气失败！！`.
@@ -239,20 +283,10 @@ und die tatsächlich ins Armband übertragenen Frames:
 Bau: `b1.SendWeather2Device()` → `ni/b.z(0x03, 0x30, [low, high, code, temp])`
 bzw. `z(0x03, 0x37, …)` → `p5.W(frame)`.
 
-### Rahmenformat – Mode-Byte
-
-`oi/a.d` (statisch) erscheint **zweimal** im Rahmen:
-
-```
-oi/a.b():  payloadFrame = [main][oi/a.d][sub][lenHi][lenLo][payload]
-oi/a.a():  header        = [BA][d==0 ? 0x20 : 0x21][len][CRC(t|u)][seq] + payloadFrame
-```
-
-NormalFrames haben `d = 0` (`0x20`). `d` wird aus **empfangenen** GATT-
-Notifications gesetzt (`ki/c.onCharacteristicChanged`: `value[1] & 0x0F`);
-Wetter-Frames laufen mit `d = 0x0F` → Header-Byte `0x21`. `idx4/5` = CRC
-(`oi/f.t` bei `d==0`, sonst `oi/f.u`), `idx6/7` = inkrementierte Seq-Nummer,
-in ACKs zurückgespiegelt. **`0x21` ist also kein Fehler.**
+**Throttle:** Pref `sync_weather_time`, 180 s (`0xb4`) Gate in
+`MainActivity.x0()`. API-Key stammt aus Firebase Remote Config
+(`openweather_keys_array`) – **deshalb darf Stage-2-Debloat Firebase nicht
+entfernen, bevor der Key lokal hinterlegt ist.**
 
 ---
 
@@ -265,51 +299,167 @@ in ACKs zurückgespiegelt. **`0x21` ist also kein Fehler.**
 ```
 
 - `dir`: `0x20` = Senden, `0x30` = Empfangen.
-- Empfangs-Nutzlast beginnt bei `b[13]`.
+- **Header sind 7 Bytes nach `BA`**, das `payloadFrame` beginnt bei Token-Index 8,
+  die Nutlast beginnt bei `payloadFrame`-Index 5.
+- ACK = `BA 30 …` mit gespiegeltem main/sub und `payloadLen = 00`.
 - Logcat zerlegt lange Nachrichten in 20-Byte-Kacheln → Frames müssen
   zusammengesetzt werden (neues Frame beginnt mit `BA`).
+- **Mode-Byte `oi/a.d`** erscheint zweimal:
+  `oi/a.b()` → `[main][oi/a.d][sub][lenHi][lenLo][payload]`,
+  `oi/a.a()` → `[BA][d==0 ? 0x20 : 0x21][CRC: t() bei d==0, sonst u()][seq] + inner`.
+  `d` wird aus **empfangenen** GATT-Notifications gesetzt
+  (`ki/c.onCharacteristicChanged`: `value[1] & 0x0F`).
+  **`dir=0x21` und `idx9 != 0` sind kein Fehler** – Wetter-Frames laufen mit
+  `d = 0x0F`. Nicht als „Frame kaputt" missdeuten.
+- `0xA7` steht im Smali als `const/16 …, -0x59`.
 
-### Bestätigte Befehle (am Connect sichtbar)
+### Read/Response-Paarung
+
+**Request `xx/yy` → Response `xx/(yy+1)`:** `02/40→02/41`, `01/12→01/13`,
+`02/F0→02/F1`, `02/2E→02/2F`, `A7/10→A7/11` (vermutet), `A7/19→A7/1A`.
+
+### 5.1 Der `02/2F`-Parser (74 Bytes) – vollständig entschlüsselt
+
+Stelle: `li/b.h()` `:sswitch_c`, Z10454–11778.
+
+- `arraycopy(v2, srcOffset, …)` – `v2` ist der Payload-Frame, Nutlast ab
+  Index 5 → **Payload-Index = `srcOffset − 5`**.
+- Blöcke: `[0..24]`, `[25..32]`=`v13`, `[33..40]`=`v14`, `[41]`,
+  `[42..46]`=`v3`, `[47..52]`=`v7`, **`[53..56]`=`v4`**, `[57..64]`=`v12`,
+  `[65..66]`, `[67..70]`, `[71..73]`.
+- `v27 = v4` (Z10767). Keys des 4-Byte-Blocks `v4`:
+
+| Offset | Key | Zeile |
+|---|---|---|
+| `payload[53]` | `language` | Z11358 |
+| `payload[54]` | 12-/24-h-Format | Z~11364 |
+| **`payload[55]`** | **`screen`** | **Z11382** |
+| `payload[56]` | `pair` | Z11394 |
+
+- Weitere Keys: `sex`/`age`/`height`/`weight`/`goal` (Z11108–11194),
+  `hand`/`raise`/`wrist` (Z11534–11576, Heben-zum-Aktivieren),
+  `start`/`end`/`repeat`/`threshold` (Z10994–11472, **Sitz-Reminder**).
+- **Roter Faden geschlossen:** `payload[25..32]` =
+  `01 00 00 7F 00 1E 00 64` ist der **Sitz-Reminder-Block**
+  (Log `久坐提醒接收`), **nicht** Helligkeit. Damit existiert für `02/EE`
+  und `A7/1B` **kein Readback** – ihr Zustand ist prinzipiell unbeobachtbar.
+
+`02/2F` Nonzero-Byte-Map als Referenz (Baseline `connect_log.txt`):
+
+```
+34:38 35:AA 36:3C 38:1B 39:58 41:03 47:01 50:17 51:3B 52:1E
+53:04 55:06 68:1B 69:58 71:01 72:01 73:01
+ab ee4 zusätzlich: 25:01 28:7F 30:1E 32:64 57:01 62:7F 64:1E
+```
+
+> ⚠️ Frühere Annahme „der `02/2F`-Log ist abgeschnitten" war **falsch** –
+> `D/SlogLib_Tag` loggt den vollständigen Frame inkl. aller 74 Bytes.
+
+### 5.2 Bestätigte Befehle (am Connect sichtbar)
 
 `0A/AC`, `0A/A3`, `0A/A2`, `0A/A4`, `0A/AE`, `0A/A5`, `12/02`,
 `04/41` (`32 00` = 50 %), `02/40`→`02/41`, `01/12`→`01/13`,
-`02/2E`→`02/2F` (74 B), `02/27` (Set, ACK), `02/20` (1 B), `02/41` (4 B),
-`02/EE` (Set, ACK – **seit Patch 0002 wirklich in Übertragung**).
+`02/2E`→`02/2F` (74 B), `02/27` (Set, ACK **und gespeichert**),
+`02/20` (1 B), `02/41` (4 B `00 00 00 71`), `02/EE` (Set, ACK),
+`A7/19` (ACK, **leeres** Payload), `A7/1B` (ACK), `03/30`, `03/37`.
 
-Read/Response-Paarung: **Request `xx/yy` → Response `xx/(yy+1)`**
-(`02/40→02/41`, `01/12→01/13`, `02/F0→02/F1`, `02/2E→02/2F`).
+### 5.3 Befehlsmatrix (mit korrektem Frame-Parser abgeleitet)
 
-### Tot / nicht implementiert
+Gesendet: `01/12 02/01 02/04 02/10 02/20 02/22 02/23 02/27 02/2A 02/2C
+02/2E 02/34 02/3E 02/40 02/42 02/44 02/47 02/51 02/62 02/64 02/70 02/71
+02/72 02/73 02/EE 02/F2 02/F4 03/30 03/37 04/40 04/60 06/60 0A/A0 0A/A6
+0E/F1 12/01 12/08 16/01 16/05 81/0B 83/01 A7/19 A7/1B`
 
-`02/F0`, `02/F1`, `A7/19`, alle 16 Kandidaten aus dem Probe-Test
-(`02/62 51 2A 64 73 71 10 F2 72 47 3E 70 44 42 2C F4`;
-geantwortet hatten nur `02/3E, 02/51, 02/71, 02/73, 02/F2` – jeweils mit
-**leerem Echo**, die anderen 11 Timeouts).
+**Ohne jede Antwort (tot):**
+`01/12 02/10 02/2C 02/2E 02/40 02/42 02/44 02/47 02/62 02/64 02/70 02/72
+02/F4 04/40 0A/A0 0A/A6 12/01 12/08 16/01 16/05 81/0B`
 
-### Wichtige Parser / Klassen
+`02/F0`, `02/F1`, `02/26` antworten ebenfalls nie. `16/xx` ist allgemein
+nicht unterstützt. Aus dem Probe-Test antworteten `02/3E, 02/51, 02/71,
+02/73, 02/F2` – jeweils mit **leerem Echo** (das waren keine echten Reads,
+sondern CRC-/Feldfehler im ersten Parser; mit dem korrekten Parser sind sie
+als echte Sends verifiziert).
+
+**`02/xx`-Sender-Zuordnung (Auszug):**
+
+| Sub | Sender |
+|---|---|
+| `02/10` | `UniversalSettingsActivity`/`ReminderSettingsActivity` `initData`, `ni/b.a()`, `p5.updateFirmware` |
+| `02/27` | `p5.n0()` (einziger Builder; Aufrufer p5:8656, 9984, 19355) |
+| `02/2E` | `p5.a()` (Connect, `数据同步 deviceConnectedSuccess`) |
+| `02/42` | `MainActivity.onCreate` (`oplayer_device_function_long`), `disConnectBle()` |
+| `02/44`/`02/42` | `p5.u()` (`device_bt_cof`/`device_support_contact`) |
+| `02/47` | `p5.a()` |
+| `02/51` | `p5.f(D)` |
+| `02/62` | `contact` onClick (`device_support_contact_number`), `ni/b.j()/w()` |
+| `02/64` | `p5.saveDisturbRemidns` (勿扰模式下发), `ni/b.x()` |
+| `02/EE` | `DeviceDisplayActivity.W()` / `ScreenRingDisplayActivity.W()` |
+
+### 5.4 Die `A7`-Familie (vollständig enumeriert)
+
+Reale Sender, `0xA7` steht als `-0x59`:
+
+| Sub | Methode | Kontext |
+|---|---|---|
+| `A7/10` Read | `UniversalSettingsActivity` L338 & L1096, `ReminderSettingsActivity` L1979 | – |
+| `A7/12` Write | `p5.M(RemindModel)` L4846 | Erinnerung |
+| `A7/19` Read | `ScreenRingDisplayActivity.initData` L793 | ACK leer → Feld `d` bleibt `null` |
+| `A7/1B` Write | `ScreenRingDisplayActivity.W()` L756 (+ unser Patch in `DeviceDisplayActivity`) | **ignoriert** |
+| `A7/1F` Read | `ni/b.t()` L2501, nur aus `p5.u()` L23884 in der Capability-Decodierung | feuert nie (kein `long2`) |
+| `A7/28` | `kotlinx/coroutines/rx3/a` L726 | – |
+| `A7/37` | `ni/b.E(Boolean, int×5)` | **EDA-Auto-Detect** (`vi/d` L2150 `EDA自动检测设置`), **kein** Display |
+| `A7/39` | `p5.k()` L1544, gerufen aus p5:24386 | – |
+| `A7/42` | `f5/b.smali` L575 | – |
+
+### 5.5 Capability-Decodierung – fundamentaler Fehler in der App
+
+**Ursache:** Das Watch berichtet nur eine **4-Byte**-Capability-Maske, die
+App dekodiert aus einer **64-Bit**-Maske → die Prüfung ist strukturell immer
+`false`.
+
+- `long2`-Bitfeld fehlt → `A7/1F`-Read und Block-B-Capabilities feuern nie.
+- Konkret gescheitert: `device_set_screen_duration_display` → Menüzeile
+  „Display & Helligkeit" wäre ohne Patch `0003` unsichtbar.
+- `02/41` liefert 4 Bytes `00 00 00 71` = Maske `0x71`.
+- Capability-Flags werden in `t.smali` (Z5994, Z6507) zurückgesetzt.
+
+### 5.6 Wichtige Parser / Klassen
 
 | Datei | Rolle |
 |---|---|
-| `smali_classes4/li/b.smali` | Response-Parser. `sparse-switch` (ab ~Z19314) bildet Sub→Case: `0x2f→:sswitch_c` (Systemconfig, Keys `language/screen/pair/raise/wrist/...`), `-0xf (=0xF1)→:sswitch_12` (Anzeige-Config, Keys `theDashboard/isRaiseTheWrist/lightUpTime/brightScaleList`). `:sswitch_c` bei Z10454, 74-Byte-Pfad `:cond_6c` bei Z10644, `screen`-Key bei Z11382. |
-| `smali_classes4/com/oplayer/orunningplus/manager/p5.smali` | Befehlswarteschlange & Dispatcher `u(BB,Object)`. `n0()` Z12769 = `02/27`-Set, `chageLanguage` Z9984, Capability-Setzer Z22909/Z23021, `02/26`-Read Z24083, `P([B)` Z4943 = Send-Einstieg (**gibt bei `!isConnected()` still zurück!**), `device_display_cof`-Post Z21705 (Ring) und Z25060 (`02/F0`-Handler). |
+| `smali_classes4/li/b.smali` | Response-Parser. `sparse-switch` (ab ~Z19314) bildet Sub→Case: `0x2f→:sswitch_c` (Systemconfig, `02/2F`), `-0xf (=0xF1)→:sswitch_12` (Anzeige-Config, Keys `theDashboard/isRaiseTheWrist/lightUpTime/brightScaleList`). `:sswitch_c` Z10454–11778, 74-Byte-Pfad `:cond_6c` Z10644, `screen` Z11382, `:sswitch_a` Z8876 = `02/41`-Capability-Decodierung. |
+| `smali_classes4/com/oplayer/orunningplus/manager/p5.smali` | Befehlswarteschlange & Dispatcher `u(BB,Object)` Z19388. `n0()` Z12769–13463 = `02/27`-Set, `chageLanguage` Z9984, Capability-Setzer Z22909/Z23021, `02/26`-Read Z24083, `P([B)` Z4943 = Send-Einstieg (**gibt bei `!isConnected()` still zurück!**), `M(RemindModel)` Z4788 (`A7/12`), `k()` Z1537 (`A7/39`), `device_display_cof`-Post Z21705 (Ring) und Z25060 (`02/F0`-Handler). |
 | `.../manager/e3.smali` | `DeviceDisplayConfig`, Felder `a..g`, Default `a=0x19`, sonst 0. |
-| `.../manager/i5.smali` | parst `02/2F` und schreibt `screen` → Pref `system_screen` (Z287). |
+| `.../manager/i5.smali` | parst `02/2F` und schreibt `screen` → Pref `system_screen` (Z287), range-guarded `if-gt v1,v2` / `if-ge v2,0xff`. Schreibt **nur** aus einem Watch-Push, der nie kommt. |
 | `.../manager/t.smali` | setzt Capability-Flags zurück (Z5994, Z6507). |
-| `.../icCustomSetting/DeviceDisplayActivity.smali` | `W()` Z456, `initData()` Z571 (sendet `02/F0`), `onGetEvent()` Z1355, Adapter-Erzeugung Z1171. |
-| `.../icCustomSetting/WatchSettingsActivity.smali` | Menüzeilen, `lm/n`-Listener (Z1482…), Capability-Prüfung Z2125. |
+| `.../icCustomSetting/DeviceDisplayActivity.smali` | `W()` Z456, `initData()` Z571 (sendet `02/F0`), `onGetEvent()` Z1355, Adapter-Erzeugung Z1171, Click-Listener-Verdrahtung Z1230–1310 (`j`→AOD, `k`→`sb_wake_up`, `l`→seekbar/`lm/f` idx0, `onStopTrackingTouch`→`W()`). |
+| `.../icCustomSetting/ScreenRingDisplayActivity.smali` | Referenz-`W()` L756 (`A7/1B`), `initData()` L793 (`A7/19`), `onGetEvent` = einziger Setter von Feld `d`. |
+| `.../icCustomSetting/WatchSettingsActivity.smali` | Menüzeilen, `lm/n`-Listener (Z1482…), Capability-Prüfung Z2125/Z2162. |
 | `smali_classes4/lm/n.smali` | Menü-Click-Routing, packed-switch → Activities. |
 | `smali_classes4/lm/d.smali` | `DeviceDisplayActivity`-Click-Listener: `onItemClick` setzt `e3.d = Index` und ruft `W()`; `g()` (Switch) setzt `e3.c` bzw. `e3.b`. |
+| `smali_classes4/ni/b.smali` | Frame-Bau. `y(BB)`, `z(BB[B)`, `t()` Z2501 (`A7/1F`), `E(...)` Z733 (`A7/37`). |
 | `.../icCustomSetting/DurationAdapter.smali` | Feld `b` = ausgewählter Index (Default 0), `c(I)` aktualisiert. |
+| `.../utils/w.smali` | Capability-/Pref-Lookup. |
 
-### `02/27` („系统用户设置下发")
+**Binding-Feld → ID in `DeviceDisplayActivity`:** `j` = `sb_always_on_display`,
+`k` = `sb_wake_up`, `l` = `seekbar`, `g`/`h` = `rl_remind_star`/`rl_reminder_set_end`.
 
-4-Byte-Payload `[Sprache, 12h-Format, system_screen(亮屏时间), 0]`, wird am
-Connect und bei Sprachwechsel gesendet, Watch ACKed (`02/27 len=0`).
-`system_screen`-Pref-Default = `0x6`. **Patch 0005 erzwang Byte2 = 10 →
-keine Wirkung.** (`02/26` ist der zugehörige Read, u. a. in
-`UniversalSettingsActivity:1124` und `ReminderSettingsActivity:2009`.)
+**`W()` Byte-Layout (Z456):**
 
-`02/2F`-Key `screen` = **抬手亮屏 (Raise-to-Wake)**, *nicht* Bildschirmzeit.
+| Byte | Feld | Bedeutung |
+|---|---|---|
+| 0 | `e3.a` | `luminance` (Helligkeit), Default `0x19` = 25 |
+| 1 | `e3.d` | **`lightUpTime` – nach `0006` SEKUNDEN** (`0x0A` = 10 s) |
+| 2 | `e3.b` | `theDashboard` (AOD), `0xff` = nicht unterstützt |
+| 3 | `e3.c` | `isRaiseTheWrist` |
+| 4–5 | `e3.f` | `startTime` (hi, lo) |
+| 6–7 | `e3.g` | `endTime` (hi, lo) |
+
+→ `ni/b.z(0x02, -0x12, bytes)` = `02/EE`, dann `p5.P()`.
+
+**Kein Reboot-/Reset-Befehl existiert in der App:** Suche nach
+`重启`/`关机`/`恢复出厂` ohne Treffer. Vorhanden sind nur OTA/Jieli/
+`SifliDFUService`/`sendRebootSignal` (OTA-only, `com.sxr.sdk`, anderer Pfad).
 
 ---
 
@@ -318,45 +468,63 @@ keine Wirkung.** (`02/26` ist der zugehörige Read, u. a. in
 1. **App-PID ändert sich bei jedem `am force-stop`.** Logcat-Filter
    (`grep <pid>`, `--pid=`) müssen nach jedem Neustart neu geholt werden.
    Mehrere „0 Treffer"-Irrtümer in dieser Session kamen daher.
-2. **`命令发送 nextCommand 发SendData` vs. `sendInstruction`.**
+2. **`命令发送 nextCommand 发送数据` vs. `sendInstruction`.**
    Die Warteschlange loggt `命令发送 nextCommand 发送数据 …`, direkte Sends
    (wie `02/EE`) laufen über `sendInstruction 发送数据 …`. **Beides greppen.**
 3. **Logcat-Buffer wird von Audio-Logs geflutet.** Nutzen:
    - `adb logcat -b all -d -v time > f.log` (dump reicht meist)
    - gefiltert: `adb logcat -v time -s Slog:D SlogLib_Tag:D Oplayer:W OplayerErrorLog:E`
+   - lückenlos: `nohup adb logcat -b all -v time > capture.log 2>&1 &`
    - `adb logcat -b all -c` zum Resetten, `adb logcat -g` zur Kontrolle.
 4. **Die Befehlswarteschlange serialisiert.** Nach einem Timeout
-   (`超时 无数据返回`, `nextCommand 停止计时er`) kann sie stillstehen – dann
+   (`超时 无数据返回`, `nextCommand 停止计时器`) kann sie stillstehen – dann
    gehen Tipps verloren. **Fix: App neu starten** (`am force-stop` +
-   `am start`), danach ~15–25 s auf den Connect warten.
+   `monkey -p com.badazz.fit -c android.intent.category.LAUNCHER 1`),
+   danach ~15–45 s auf den Connect warten.
 5. **Sichtbare „0 Sends" ist fast immer eine Mess-Falle** (falsches Zeitfenster,
    falsche PID, Queue steht). Erst dann Schlussfolgern, wenn
-   `命令发送` *und* `sendInstruction` *und* `write TXchar` alle leer sind.
-6. **Screencap-Skalierung:** Anzeige-Bilder sind 900×2000, Display ist
+   `命令发送` *und* `sendInstruction` *und* `write TXchar` alle leer sind –
+   und die Verbindung (`onConnectState: 连接成功`) nachgewiesen ist.
+6. **`dumpsys bluetooth_manager` zeigt „Connected: 0"**, selbst wenn die App
+   verbunden ist – das Profil-Panel misst nicht die App-GATT-Verbindung.
+   Besser: `连接成功`-Logzeile oder das Vorkommen von BA-Frames prüfen.
+7. **Screencap-Skalierung:** Anzeige-Bilder sind 900×2000, Display ist
    1080×2400 → Faktor **1.2**. Besser: `adb shell uiautomator dump` und die
-   `bounds` nehmen. Row-Mitte „10s" = `(540, 867)`.
-7. **Capability-UI versteckt:** Das Watch-Settings-Menü zeigt die Display-Zeile
+   `bounds` nehmen. Tap-Koordinaten bei x=540: 5 s y=768, 10 s y=911,
+   15 s y=1032, 25 s y=1153, 30 s y=1274, 45 s y=1395, 60 s y=1516;
+   seekbar y=393 (Bereich 366–421), x=91–989.
+8. **Capability-UI versteckt:** Das Watch-Settings-Menü zeigt die Display-Zeile
    nur bei gesetztem Bit – vorher per
    `adb shell am start -n com.badazz.fit/com.oplayer.orunningplus.function.main.icTodaySpecific.icCustomSetting.DeviceDisplayActivity`
    starten (geht auch direkt).
-8. **Nicht anfassen:** `com/google/protobuf`, `gson`, `material`, `common`,
+9. **Nicht anfassen:** `com/google/protobuf`, `gson`, `material`, `common`,
    `crypto/tink` (BLE-Protokoll hängt daran) und alles unter
    `com/oplayer/orunningplus/**` außer den explizit gepatchten Methoden
    (Java-Package bleibt erhalten, nur Application-ID ist `com.badazz.fit`).
-9. **`VerifyError` / `NullPointerException` durch eigene Patches.** ART-
-   verifiziert methodenweit: alle Pfade, die sich bei einem Label treffen,
-   brauchen **identische Registertypen**. In `onResume()` muss `v0` danach
-   wieder `String "location"` und `v2` ein `int` sein – sonst crasht die App
-   beim Starten (`java.lang.VerifyError: register v0 has type Conflict`).
-   Vor jedem Build: App einmal starten und
-   `adb logcat -d | grep -E "VerifyError|FATAL EXCEPTION"` prüfen.
-10. **Standortdienste prüfen, bevor man an Wetter-Syncs feilt:**
+10. **`VerifyError` / `NullPointerException` durch eigene Patches.** ART-
+    verifiziert methodenweit: alle Pfade, die sich bei einem Label treffen,
+    brauchen **identische Registertypen**. In `onResume()` muss `v0` danach
+    wieder `String "location"` und `v2` ein `int` sein – sonst crasht die App
+    beim Starten (`java.lang.VerifyError: register v0 has type Conflict`).
+    Vor jedem Build: App einmal starten und
+    `adb logcat -d | grep -E "VerifyError|FATAL EXCEPTION"` prüfen.
+11. **Standortdienste prüfen, bevor man an Wetter-Syncs feilt:**
     `adb shell cmd location is-location-enabled` → muss `true` sein.
     `settings put secure location_mode 3` reicht auf Android 16 **nicht**;
     korrekt ist `adb shell cmd location set-location-enabled true`.
-11. **`oi/a.d` (Mode-Byte) ändert sich dynamisch** aus empfangenen Frames.
+12. **`oi/a.d` (Mode-Byte) ändert sich dynamisch** aus empfangenen Frames.
     Header `0x21` statt `0x20` und `idx9 != 0` sind **kein** Fehler und
     bedeuten keinen anderen Befehl – nicht als „Frame kaputt" missdeuten.
+13. **Ein ACK ist kein Erfolg.** Diese Firmware quittiert Befehle generisch,
+    ignoriert sie aber. **Zwei** unabhängige Nachweise nötig: Readback **oder**
+    physische Wirkung. `02/27` hatte sogar beides (Readback) und wirkte
+    trotzdem nicht – nur der physische Test zählt am Ende.
+14. **Ein Feld, das eine App in einem Read-Payload dokumentiert, kann etwas
+    völlig anderes sein.** `02/2F` Payload[25..32] sah nach Helligkeit aus,
+    war aber der Sitz-Reminder. Immer die `const-string`-Keys im Parser
+    suchen, nicht raten.
+15. **Nebenläufige Sessions:** `apktool_out/` gehört einer zweiten
+    opencode-Session (nur Wetter-Patch) – **nicht anfassen**.
 
 ---
 
@@ -366,34 +534,54 @@ keine Wirkung.** (`02/26` ist der zugehörige Read, u. a. in
   App ist nicht vorinstalliert → Neupinstallation mit neuem Signaturschlüssel
   ist unkritisch.
 - **Stage 2 offen:** `com/huawei`, `com/google/gms`, `com/google/firebase`.
-  ⚠️ **Firebase liefert Remote Config (Wetter-API-URL)** → erst lokale
-  Default-URL hinterlegen, dann entfernen.
+  ⚠️ **Firebase liefert Remote Config (Wetter-API-URL + API-Key
+  `8b76a3bcb5fab0478dabf8811f1d7d5c`)** → erst lokale Default-URL/Key
+  hinterlegen, dann entfernen. Sonst bricht Wetter wieder.
 - Fat-APK-Strategie: alle 3 XAPK-Splits in eine APK zusammengefügt.
 
 ---
 
 ## 8. Offene Aufgaben
 
-1. **Bildschirmzeit-Test auswerten** (siehe Abschnitt 4): Build `BadazzFit_ee8.apk`
-   trägt `0006` (Byte1 = Sekunden). „10 s" antippen und die Einschaltzeit des
-   Armbands stoppen. Im Zweifel auch `02/27` nach einem Watch-Neustart prüfen
-   (Wert wird gespeichert, aber nicht angewandt).
-2. **Wetter-Test auswerten** (Abschnitt 4b): Zifferblatt sollte Hamburg
-   (9.6 °C, 7 Tage) zeigen. Wenn nicht: Standortdienste prüfen (Fallstricke
-   10) und nach einem App-Neustart noch einmal nach `03/30`/`03/37` suchen.
-3. Ggf. Capability-Flag auch in `UniversalSettingsActivity` (Zeile ~392,
+1. **Bildschirmzeit:** Ziele §4.6 abarbeiten (Diff-Test, vollständige
+   Menüliste, letzte `02/xx`-Kandidaten). Wenn nichts trägt → als
+   „firmwareseitig nicht erreichbar" abschließen.
+2. **Eigenes Zifferblatt (Watchface)** – jetzt das Hauptziel.
+3. **Stage-2-Debloat** (nach Firebase-Ersatz, siehe §7).
+4. Ggf. Capability-Flag auch in `UniversalSettingsActivity` (Zeile ~392,
    `xi/d.p`) erzwingen, falls die Zeile dort gebraucht wird.
-4. `0004` + `0005` vor jedem Release zurückbauen.
-5. Eigenes Zifferblatt (Watchface).
-6. Stage-2-Debloat (nach Firebase-Ersatz).
-7. Langfristig: eigene App auf den extrahierten Sifli/CRP/KCT-Bibliotheken.
+5. Langfristig: eigene App auf den extrahierten Sifli/CRP/KCT-Bibliotheken.
 
 ---
 
-## 9. Reproduzierbarkeit
+## 9. Reproduzierbarkeit & Release
 
-- Patches liegen in `patches/`, Build-Skripte in `scripts/`.
-- Roh-Evidenz (BLE-Captures) in `logs/`.
-- Decode-Bäume `work/` und `apktool_out/` sind **nicht** im Repo (je ~630 MB,
+- Patches in `patches/`, Skripte in `scripts/`, Roh-Evidenz in `logs/`.
+- Decode-Bäume `work/` (Diagnose), `work_release/` (Release-Basis) und
+  `apktool_out/` (andere Session) sind **nicht** im Repo (je ~630 MB,
   46 000 Dateien) – sie lassen sich aus `~/Downloads/BadazzFit.apk` neu
-  erzeugen; die Patches sind gegen `apktool_out/` verifiziert.
+  erzeugen; die Patches applyen sauber gegen einen frischen Decode.
+- `.gitignore` deckt Decode-Bäume, APKs, *.idsig, rohe `*.log`/`*.txt`/
+  `*.png` und `ui*.xml` am Repo-Wurzelverzeichnis ab (selektierte Evidenz
+  lebt in `logs/`).
+
+### Release-Build (die einzige sichere Variante)
+
+```bash
+cd ~/badazzfit-work
+APK=~/Downloads/BadazzFit.apk TREE=work_release scripts/apply-patches.sh
+scripts/build.sh work_release BadazzFit_vX.Y.Z.apk
+```
+
+`work/` enthält die Diagnose-Marker `0004`/`0009`/`0010`/`0011` und darf
+**nicht** direkt als Release gebaut werden.
+
+### Veröffentlichung
+
+```bash
+git push origin main
+gh release create vX.Y.Z BadazzFit_vX.Y.Z.apk \
+    --title "BadazzFit vX.Y.Z" --notes-file RELEASE_NOTES.md
+```
+
+Git-Zugang über `gh`: `git config --local credential.helper "!gh auth git-credential"`.

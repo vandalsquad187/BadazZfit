@@ -1,0 +1,52 @@
+# BadazZFit – Patch 0009: A7/1B (ring display config) zum ersten Mal gesendet
+# Build: BadazzFit_ee9.apk   Datum: 2026-12-26 17:56   Gerät: f0f11b0f0013
+#
+# Hintergrund
+# -----------
+# Beide bisherigen Display-Write-Pfade sind von dieser Firmware quittiert,
+# aber IMPLIZIT IGNORIERT (physisch verifiziert):
+#
+#   02/27 byte2 = "亮屏时间"   Original 0x06 (6)  -> Bildschirm ~5 s
+#                                gepatcht 0x0A (10) -> Bildschirm ~5 s
+#   02/EE byte0 = Helligkeit  25 <-> 100          -> keine sichtbare Aenderung
+#            byte1 = lightUpTime  Index 0/1/6 UND Sekunden 10/60 -> immer ~5 s
+#
+# A7/1B ist der einzige Display-Write, den wir vorher nie abgesetzt haben.
+# Er gehoert zur "ring display"-Familie:
+#   Capabilities: 02/41 liefert nur 4 Bytes (00 00 00 71) -> long1 = 0x71.
+#                 p5.u() dekodiert device_set_screen_duration_display aber aus
+#                 long2 bit0 (nur bei 8-Byte-Payload vorhanden) BZW. long1
+#                 bit32 -> bei 4-Byte-Maske STRUKTURELL immer false.
+#                 Deshalb war die Menuezeile urspruengl. versteckt (Patch 0003).
+#   Read:         A7/19 wird ACKed, liefert aber KEIN Payload ->
+#                 "获取显示配置响应返回" taucht in keinem Log auf ->
+#                 ScreenRingDisplayActivity.d bleibt null -> W() wuerde
+#                 vor Patch 0009 nie etwas senden (genau wie e3 bei 02/F0).
+#
+# Patch 0009 (DeviceDisplayActivity.W(), direkt nach dem 02/EE-Send):
+#   - liest e3 erneut, bricht bei null ab (Sprung zu :cond_0, gleicher
+#     Registertyp wie der bestehende Oben-Sprung -> kein VerifyError)
+#   - brightness = e3.a, auf 100 angehoben wenn 0 (kein schwarzer Bildschirm)
+#   - curIndex   = e3.d (ROH-Index, nicht Sekunden - die Ring-Familie
+#                  erwartet laut ScreenRingDisplayActivity.W() einen Index)
+#   - allDay     = 1 erzwungen (00:00-00:00-Schedule darf den Screen nie
+#                  deaktivieren)
+#   - open/close = 0
+#   - eigene return-void, damit :cond_0 keinen neuen Registertyp bekommt
+#
+# Gesendet und quittiert (17:56:23, Tap auf "10s"):
+#
+#   发送数据 BA 20 00 0D 00 90 00 60 02 00 EE 00 08  19 0A 00 01 00 00 00 00
+#   Receive  BA 30 00 05 00 4D 00 60 02 00 EE 00 00                    <- ACK
+#   发送数据 BA 20 00 0C 00 45 00 61 A7 00 1B 00 07  19 01 01 00 00 00 00
+#   Receive  BA 30 00 05 00 9F 00 61 A7 00 1B 00 00                    <- ACK
+#
+# Dekodierung A7/1B-Payload (7 Bytes, Reihenfolge wie ScreenRingDisplayActivity.W()):
+#   [0]=0x19 brightness=25   [1]=0x01 curIndex=1 (=10 s)
+#   [2]=0x01 allDay=1        [3..6]=00 openTime/closeTime
+#
+# Erwartete Beobachtung:
+#   - Falls die Firmware A7/1B auswertet: Bildschirm DIMMER als vorher
+#     (Helligkeit 25 statt max) UND Screen-on-Zeit = 10 s.
+#   - Falls unveraendert: Firmware ignoriert auch A7/1B -> Setzung der
+#     Screen-on-Zeit in dieser Firmware nicht vorgesehen.
