@@ -63,7 +63,7 @@ Decode von vorn (falls `work/` verloren geht):
 
 ```bash
 java -jar tools/apktool.jar d -f -o work ~/Downloads/BadazzFit.apk
-# dann patches/0001..0003 anwenden (siehe scripts/apply-patches.sh)
+# dann patches/0001..0008 anwenden (siehe scripts/apply-patches.sh)
 ```
 
 ---
@@ -79,6 +79,13 @@ Alle Patches applyen sauber gegen `apktool_out/` (`patch --dry-run -p1`).
 | `0003-show-display-menu-row.patch` | `.../icCustomSetting/WatchSettingsActivity.smali` | erzwingt Capability-Bit `device_set_screen_duration_display` → Menüeintrag „Display & Helligkeit" erscheint | **ja** |
 | `0004-DEBUG-force-logging.patch` | `.../init/LogInitializer.smali` | erzwingt `Loi/c.a = true` → dauerhaftes BLE-Logging | **NEIN – Debug only, vor Release zurückbauen** |
 | `0005-DEBUG-force-02-27-screen-time.patch` | `.../manager/p5.smali` (`n0()`) | erzwingt Byte2 von `02/27` auf `10` – **wirkungslos**, Watch quittiert, wendet aber nicht an | **NEIN – vor Release zurückbauen** |
+| `0006-screen-duration-seconds.patch` | `.../icCustomSetting/DeviceDisplayActivity.smali` (`W()`) | mappt den Dauer-Index `0..6` auf **Sekunden** `[5,10,15,25,30,45,60]` in Byte1 | **ja** |
+| `0007-location-provider-fallback.patch` | `.../function/main/MainActivity.smali` (`onResume()`) | ohne „network"-Provider → `P = "gps"`, sonst `"passive"`; verhindert den Sprung über **beide** `requestLocationUpdates()` | **ja** |
+| `0008-seed-current-location.patch` | `.../function/main/MainActivity.smali` (`onResume()`) | setzt `OSportApplication.j` aus `getLastKnownLocation(P)` → der1. Wetter-Sync rastet nicht mehr gegen den 1. GPS-Fix | **ja** |
+
+Alle Patches applyen sauber gegen einen frischen Decode
+(`patch --dry-run -p1 -N`, verifiziert am 2026-12-26). `0001` steckt bereits
+in der Baseline-APK `~/Downloads/BadazzFit.apk` und wird daher übersprungen.
 
 Alle Patches sind im Smali mit `# BADAZZFIX` / `# BADAZZPROBE` markiert:
 
@@ -110,7 +117,7 @@ grep -rn "BADAZZFIX\|BADAZZPROBE" work/smali*/ --include=*.smali
 | Byte | Feld (`e3`) | Bedeutung |
 |---|---|---|
 | 0 | `a` | `luminance` (Helligkeit), Default `0x19` = 25 |
-| 1 | `d` | **`lightUpTime` – Index in die Dauerliste, 1 = 10 s** |
+| 1 | `d` | **`lightUpTime` – nach Patch `0006` SEKUNDEN** (`0x0A` = 10 s); appseitig ein Index, Firmware ignoriert Index-Werte |
 | 2 | `b` | `theDashboard` → schaltet „Anheben zum aktivieren" (`0xff` = nicht unterstützt) |
 | 3 | `c` | `isRaiseTheWrist` |
 | 4–5 | `f` | `startTime` (lo, hi) |
@@ -120,12 +127,18 @@ Feldnamen stammen aus `e3.toString()`:
 `DeviceDisplayConfig(luminance=, dashboard=, isRaiseTheWrist=, lightUpTime=,
 brightScaleList=, startTime=, endTime=)`.
 
-**Vorschau des tatsächlich gesendeten Frames (10 s):**
+**Vorschau des tatsächlich gesendeten Frames (10 s, nach `0006`):**
 
 ```
-Sende: BA 20 00 0D 00 32 00 50 02 00 EE 00 08  19 01 01 00 00 00 00 00
+Sende: BA 20 00 0D 00 90 00 50 02 00 EE 00 08  19 0A 00 01 00 00 00 00
 Antw:  BA 30 00 05 00 4D 00 50 02 00 EE 00 00        (ACK, leeres Payload)
 ```
+
+Vor `0006` stand in Byte1 der **Index** (`01` = 10 s-Row). Beobachtung:
+Index 1 **und** Index 6 ließen das Display beide ~5 s an – ein Indextabelle
+hätte Index 6 = 45/60 s ergeben, nie beobachtet. Byte1 als **Sekunden**
+(`0A` = 10, `3C` = 60) erklärt beide Messungen, weil 1 s und 6 s an der
+5-s-Untergrenze des Firmwares clammen.
 
 ### Warum vorher nie etwas ankam (die eigentliche Ursache)
 
@@ -157,15 +170,89 @@ UI-Werten (`a=25`, `b=1`) und übernimmt den Dauer-Index aus dem Adapter
   **„Display & Helligkeit"** erscheint (geklickt via `lm/n`, Index →
   `:pswitch_18` → `DeviceDisplayActivity`).
 
-### Nächster Schritt
+### Stand / Nächster Schritt
 
-**Physischer Test steht aus:** Handy-UI steht auf 10 s, Frame wurde gesendet
-und quittiert. Nun prüfen, ob das Watch-Display tatsächlich ~10 s anbleibt.
+- ✅ `02/EE` wird gesendet und quittiert (nach `0002`).
+- ✅ Byte1 ist jetzt **Sekunden** (nach `0006`), Captures in
+  `logs/02-EE-round2-frames.txt`: `64 3C` (60 s) und `64 0A` (10 s), beide ACK.
+- ⏳ **Physischer Test offen:** bleibt das Watch-Display nach „10 s" ~10 s an?
+  - Ja → `0004`/`0005` zurückbauen, Release bauen.
+  - Nein → `02/EE` wird von der Firmware ignoriert → `A7/1B`
+    (`ScreenRingDisplayActivity.W()`, 7-Byte-Payload, gleiche Semantik)
+    bzw. andere Main-Commands (`04`, `16`) und ein Watch-Neustart zum
+    Testen, ob der gespeicherte `02/27`-Wert beim Einschalten greift.
 
-- ✅ Ja → `0004`/`0005` zurückbauen, sauberes Release bauen.
-- ❌ Nein → `lightUpTime` evtl. **Sekundenwert statt Index**: Byte1 `0x0A`
-  statt `0x01` testen. Danach alternative Main-Commands ausprobieren
-  (`04`, `16`, `A7`-Varianten, Sifli/CRP/KCT-SDK-Befehle).
+---
+
+## 4b. Wetter im Zifferblatt (Session-Erkenntnis Nr. 2)
+
+### Symptom
+
+Zifferblatt zeigte nur „App verbinden"; App loggte
+`当天天气请求失败` + `未获取到定位，并且本地没有天气数据，请求天气失败！！`.
+
+### Ursachenkette (drei unabhängige Probleme)
+
+1. **Standortdienste des Telefons waren AUS.**
+   `Location Setting: false`, `settings secure location_mode = 0`,
+   ausgelöst am 15:20:15 (`location [u0] disabled`). Alle Provider
+   `enabled=false` → kein einziger Fix.
+   Einschalten: `adb shell cmd location set-location-enabled true`
+   (`settings put secure location_mode 3` allein reicht NICHT).
+
+2. **`network`-Provider existiert/ist deaktiviert** (GMS-Netzwerk-Standort aus).
+   `MainActivity.onResume()` prüfte `getProviders(true).contains("network")`
+   und sprang bei Misserfolg mit `goto/16 :goto_1` **über beide**
+   `requestLocationUpdates()`-Aufrufe → es wurde nie ein Listener registriert.
+   → Patch `0007`: Rückfall auf `"passive"`, sonst `"gps"`.
+   ⚠️ **Register-Falle:** Nach dem Patch muss `v0` wieder `"location"` sein
+   (die Originalcode-Stelle macht später
+   `qm.a.e(OSportApplication.d, v0, v3)` → `getSystemService(v0)`), sonst
+   `NullPointerException` in `onResume()`. Und `v0`/`v2` müssen zum Merge bei
+   `:cond_2` typkompatibel bleiben – sonst **`VerifyError`** und die App
+   stürzt beim Starten ab (zweimal passiert, siehe Commits).
+
+3. **Race: Wetter-Sync läuft vor dem ersten GPS-Fix.**
+   Der Sync hängt am Firmware-Info-Event (`固件信息返回` → `x0()`), das auf
+   diesem Handy ~25 s nach Start kommt – und ~0,5 s **vor** dem ersten
+   `onLocationChanged` (gemessen: Sync 16:47:54.147, Fix 16:47:54.697).
+   `bo/x.i()` braucht `OSportApplication.j != null` und scheitert sonst.
+   → Patch `0008`: `onResume()` setzt `OSportApplication.j` aus
+   `getLastKnownLocation(P)`.
+
+### Erfolgreicher Ablauf (Build `BadazzFit_ee8.apk`, 16:57)
+
+```
+天气Api Key：8b76a3bcb5fab0478dabf8811f1d7d5c
+今天天气请求成功 → cityName='Hamburg', currTemp=9.6
+请求未来天气成功！！ (api.open-meteo.com)
+发送天气，未来天气 … 天气发送详情：maxTemp=10.6 minTemp=8.2
+```
+
+und die tatsächlich ins Armband übertragenen Frames:
+
+| Frame | Payload | Bedeutung | ACK |
+|---|---|---|---|
+| `03/30` | `08 0A 01 09` | min 8, max 10, code 1, temp 9 | `BA 30 … 03 0F 30 00 00` ✓ |
+| `03/37` | `… 48 00 61 00 6D 00 62 00 75 00 72 00 67 00 …` = „Hamburg" (UTF-16LE) + 7× (min,max,code,temp) | 7-Tage-Prognose | `BA 30 … 03 0F 37 00 00` ✓ |
+
+Bau: `b1.SendWeather2Device()` → `ni/b.z(0x03, 0x30, [low, high, code, temp])`
+bzw. `z(0x03, 0x37, …)` → `p5.W(frame)`.
+
+### Rahmenformat – Mode-Byte
+
+`oi/a.d` (statisch) erscheint **zweimal** im Rahmen:
+
+```
+oi/a.b():  payloadFrame = [main][oi/a.d][sub][lenHi][lenLo][payload]
+oi/a.a():  header        = [BA][d==0 ? 0x20 : 0x21][len][CRC(t|u)][seq] + payloadFrame
+```
+
+NormalFrames haben `d = 0` (`0x20`). `d` wird aus **empfangenen** GATT-
+Notifications gesetzt (`ki/c.onCharacteristicChanged`: `value[1] & 0x0F`);
+Wetter-Frames laufen mit `d = 0x0F` → Header-Byte `0x21`. `idx4/5` = CRC
+(`oi/f.t` bei `d==0`, sonst `oi/f.u`), `idx6/7` = inkrementierte Seq-Nummer,
+in ACKs zurückgespiegelt. **`0x21` ist also kein Fehler.**
 
 ---
 
@@ -256,6 +343,20 @@ keine Wirkung.** (`02/26` ist der zugehörige Read, u. a. in
    `crypto/tink` (BLE-Protokoll hängt daran) und alles unter
    `com/oplayer/orunningplus/**` außer den explizit gepatchten Methoden
    (Java-Package bleibt erhalten, nur Application-ID ist `com.badazz.fit`).
+9. **`VerifyError` / `NullPointerException` durch eigene Patches.** ART-
+   verifiziert methodenweit: alle Pfade, die sich bei einem Label treffen,
+   brauchen **identische Registertypen**. In `onResume()` muss `v0` danach
+   wieder `String "location"` und `v2` ein `int` sein – sonst crasht die App
+   beim Starten (`java.lang.VerifyError: register v0 has type Conflict`).
+   Vor jedem Build: App einmal starten und
+   `adb logcat -d | grep -E "VerifyError|FATAL EXCEPTION"` prüfen.
+10. **Standortdienste prüfen, bevor man an Wetter-Syncs feilt:**
+    `adb shell cmd location is-location-enabled` → muss `true` sein.
+    `settings put secure location_mode 3` reicht auf Android 16 **nicht**;
+    korrekt ist `adb shell cmd location set-location-enabled true`.
+11. **`oi/a.d` (Mode-Byte) ändert sich dynamisch** aus empfangenen Frames.
+    Header `0x21` statt `0x20` und `idx9 != 0` sind **kein** Fehler und
+    bedeuten keinen anderen Befehl – nicht als „Frame kaputt" missdeuten.
 
 ---
 
@@ -273,14 +374,19 @@ keine Wirkung.** (`02/26` ist der zugehörige Read, u. a. in
 
 ## 8. Offene Aufgaben
 
-1. **Bildschirmzeit-Test auswerten** (siehe Abschnitt 4) → ggf. Byte1 als
-   Sekundenwert (`0x0A`) testen.
-2. Ggf. Capability-Flag auch in `UniversalSettingsActivity` (Zeile ~392,
+1. **Bildschirmzeit-Test auswerten** (siehe Abschnitt 4): Build `BadazzFit_ee8.apk`
+   trägt `0006` (Byte1 = Sekunden). „10 s" antippen und die Einschaltzeit des
+   Armbands stoppen. Im Zweifel auch `02/27` nach einem Watch-Neustart prüfen
+   (Wert wird gespeichert, aber nicht angewandt).
+2. **Wetter-Test auswerten** (Abschnitt 4b): Zifferblatt sollte Hamburg
+   (9.6 °C, 7 Tage) zeigen. Wenn nicht: Standortdienste prüfen (Fallstricke
+   10) und nach einem App-Neustart noch einmal nach `03/30`/`03/37` suchen.
+3. Ggf. Capability-Flag auch in `UniversalSettingsActivity` (Zeile ~392,
    `xi/d.p`) erzwingen, falls die Zeile dort gebraucht wird.
-3. `0004` + `0005` vor jedem Release zurückbauen.
-4. Eigenes Zifferblatt (Watchface).
-5. Stage-2-Debloat (nach Firebase-Ersatz).
-6. Langfristig: eigene App auf den extrahierten Sifli/CRP/KCT-Bibliotheken.
+4. `0004` + `0005` vor jedem Release zurückbauen.
+5. Eigenes Zifferblatt (Watchface).
+6. Stage-2-Debloat (nach Firebase-Ersatz).
+7. Langfristig: eigene App auf den extrahierten Sifli/CRP/KCT-Bibliotheken.
 
 ---
 

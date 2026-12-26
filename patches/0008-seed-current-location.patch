@@ -1,0 +1,25 @@
+--- /tmp/opencode/fresh/smali_classes4/com/oplayer/orunningplus/function/main/MainActivity.smali	2026-12-26 17:07:18.952309276 +0100
++++ work/smali_classes4/com/oplayer/orunningplus/function/main/MainActivity.smali	2026-12-26 16:52:53.855610653 +0100
+@@ -8221,6 +8286,22 @@
+     move-object v2, v6
+ 
+     :goto_0
++    # BADAZZFIX 0008: seed the global "current location" with the cached fix.
++    #
++    # The weather sync runs off the firmware-info BLE event, which on this
++    # phone consistently beats the first GPS callback by a few hundred ms
++    # (observed: syncWeather 16:47:54.147, first fix 16:47:54.697).  bo/x.i()
++    # requires OSportApplication.j != null and bails out with
++    # "未获取到定位，并且本地没有天气数据" when it is still null, so the very
++    # first sync after every app start was guaranteed to fail.  Seeding the
++    # field from getLastKnownLocation(P) here costs nothing: the listener
++    # overwrites it moments later with a fresher fix anyway, and no register
++    # other than v2 (already dead after this block) is touched.
++    if-eqz v2, :badazzfix_seedj
++
++    sput-object v2, Lcom/oplayer/orunningplus/OSportApplication;->j:Landroid/location/Location;
++
++    :badazzfix_seedj
+     if-eqz v2, :cond_5
+ 
+     sget-object v7, Lcom/oplayer/orunningplus/utils/b0;->a:Ljava/lang/String;

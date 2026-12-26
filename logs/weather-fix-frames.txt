@@ -1,0 +1,86 @@
+# BadazZFit – Wetter-Fix, Ende-zu-Ende-Beweis
+# Build: BadazzFit_ee8.apk  (Patches 0006 + 0007 + 0008 aktiv)
+# Datum: 2026-12-26  Gerät: Xiaomi 2209116AG (sweet), Watch MU-SW-12A
+#
+# ============================================================================
+# Ursachenkette (drei unabhängige Probleme)
+# ============================================================================
+#
+# 1) Standortdienste des Telefons waren AUS
+#      $ adb shell dumpsys location | grep "Location Setting:"
+#        Location Setting: false
+#      $ adb shell settings get secure location_mode
+#        0
+#      Dump-Eintrag:  12-26 15:20:15.635: location [u0] disabled
+#                     12-26 15:20:15.654: gps provider [u0] disabled
+#      => alle Provider enabled=false, kein einziger Fix
+#      Einschalten:
+#        $ adb shell cmd location set-location-enabled true
+#        (settings put secure location_mode 3 allein reicht NICHT auf Android 16)
+#
+# 2) "network"-Provider existiert nicht / ist deaktiviert (GMS-Netzwerk-Standort aus)
+#      MainActivity.onResume() prueft getProviders(true).contains("network")
+#      und sprang bei Misserfolg mit goto/16 :goto_1 ueber BEIDE
+#      requestLocationUpdates()-Aufrufe -> nie ein Listener registriert.
+#      => Patch 0007: P = "gps" wenn vorhanden, sonst "passive".
+#      Fehler beim ersten Versuch: v0 musste danach wieder String "location"
+#      sein (qm.a.e(d, v0, v3) -> getSystemService(v0)); sonst NPE.
+#      Zweiter Fehler: Registertypen mussten bei :cond_2 mergen, sonst VerifyError.
+#
+# 3) Race: Wetter-Sync laeuft VOR dem ersten GPS-Fix
+#      Sync haengt am Firmware-Info-Event (固件信息返回 -> x0()).
+#        16:47:54.147  MainActivity syncWeather！！
+#        16:47:54.697  MainActivity 当前定位：Location[gps ...]   <-- 0.5 s zu spaet
+#      bo/x.i() braucht OSportApplication.j != null -> sonst
+#      "未获取到定位，并且本地没有天气数据".
+#      => Patch 0008: onResume() setzt OSportApplication.j aus
+#         getLastKnownLocation(P).
+#
+# ============================================================================
+# Erfolgreicher Ablauf (ee8.log / ee8b.log)
+# ============================================================================
+#
+# 12-26 16:57:07.827 D/Slog: MainActivity syncWeather！！ 1798300627 1798300074
+# 12-26 16:57:07.829 D/Slog: 天气Api Key：8b76a3bcb5fab0478dabf8811f1d7d5c
+# 12-26 16:57:08.079 D/Slog: 今天天气请求成功 -》 NewWeatherDataModel(
+#                            ... cityName='Hamburg', currTemp=9.6 ...)
+# 12-26 16:57:08.100 D/Slog: 拼接未来天气Url：https://api.open-meteo.com/v1/forecast?...
+# 12-26 16:57:08.326 D/Slog: 请求未来天气成功！！
+# 12-26 16:57:08.380 D/Slog: 未来天气的个数：7
+# 12-26 16:57:08.410 D/Slog: 发送天气，未来天气 -[...]
+# 12-26 16:57:08.424 D/Slog: 天气发送详情：maxTemp=10.6 minTemp=8.2
+#
+# (Befehlswarteschlange war mit 0A/A0-Syncs beschaeftigt, daher Sendung erst
+#  bei 16:59:22 – beide Frames wurden ACKed.)
+#
+# 12-26 16:59:22.834 D/Slog: 命令发送 nextCommand 发送数据
+#     BA 21 00 09 DC 65 00 5D 03 0F 30 00 04 08 0A 01 09
+# 12-26 16:59:22.929 W/Oplayer: Receive
+#     BA 30 00 05 00 E9 00 5D 03 0F 30 00 00                 <- ACK
+# 12-26 16:59:22.934 D/Slog: 命令发送 nextCommand 发送数据
+#     BA 21 00 34 F5 6F 00 5E 03 0F 37 00 2F
+#     1A 0C 1A 10 0E 48 00 61 00 6D 00 62 00 75 00 72 00 67 00
+#     08 0A 01 09 05 08 02 09 05 08 02 09 05 07 01 09
+#     06 08 02 09 03 06 01 09 02 05 02 09
+# 12-26 16:59:23.018 W/Oplayer: Receive
+#     BA 30 00 05 00 E0 00 5E 03 0F 37 00 00                 <- ACK
+#
+# Dekodierung:
+#   03/30  heutiges Wetter :  low=08  high=0A  code=01  temp=09
+#                             => 8 / 10 / 9 Grad, passt zu Hamburg 8.2/10.6/9.6
+#   03/37  7-Tage-Prognose :  "Hamburg" als UTF-16LE
+#                             (48 00 61 00 6D 00 62 00 75 00 72 00 67 00)
+#                             + 7 x (low, high, code, temp)
+#
+# Rahmenformat-Erkenntnis:
+#   oi/a.b():  payloadFrame = [main][oi/a.d][sub][lenHi][lenLo][payload]
+#   oi/a.a():  header        = [BA][d==0 ? 0x20 : 0x21][len][CRC][seq] + payloadFrame
+#   oi/a.d wird aus EMPFANGENEN Notifications gesetzt (ki/c.onCharacteristicChanged:
+#   value[1] & 0x0F). Wetter-Frames laufen mit d=0x0F -> Header-Byte 0x21.
+#   idx4/5 = CRC (oi/f.t bei d==0, sonst oi/f.u), idx6/7 = Seq, in ACKs gespiegelt.
+#   => 0x21 und idx9 != 0 sind KEIN Fehler und bedeuten keinen anderen Befehl.
+#
+# Baukette:
+#   bo/h.smali:3077  -> t.e.SendWeather2Device(...)
+#   b1.smali:772     -> ni/b.z(0x03, 0x30, [low,high,code,temp]) -> p5.W(frame)
+#                      ni/b.z(0x03, 0x37, forecastBytes)         -> p5.W(frame)

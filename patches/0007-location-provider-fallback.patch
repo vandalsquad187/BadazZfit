@@ -1,0 +1,76 @@
+--- /tmp/opencode/fresh/smali_classes4/com/oplayer/orunningplus/function/main/MainActivity.smali	2026-12-26 17:07:18.952309276 +0100
++++ work/smali_classes4/com/oplayer/orunningplus/function/main/MainActivity.smali	2026-12-26 16:52:53.855610653 +0100
+@@ -8183,7 +8183,72 @@
+ 
+     invoke-static {v0}, Lcom/oplayer/orunningplus/utils/p;->e(Ljava/io/Serializable;)V
+ 
+-    goto/16 :goto_1
++    # BADAZZFIX 0007: this phone has no enabled "network" location provider
++    # (GMS network location is off), so P stayed "" and the code jumped straight
++    # to :goto_1 - past BOTH requestLocationUpdates() calls.  Result: no
++    # listener was ever registered, no fix arrived, and the weather sync died
++    # with "未获取到定位，并且本地没有天气数据".  Fall back to GPS when it is
++    # available, otherwise to passive (always available, returns the aggregated
++    # cached location).  The original "network" preference is untouched.
++    #
++    # NOTE ON TYPES: the ART verifier joins this block with the original code
++    # at :cond_2, where v0 must be a String and v2 an int.  The first version
++    # of this patch left v0 as LocationManager/List/boolean and crashed the
++    # app with VerifyError.  Every branch below therefore leaves v0 = String
++    # and v2 = int, and each label has a single type-consistent predecessor.
++    iget-object v0, p0, Lcom/oplayer/orunningplus/function/main/MainActivity;->O:Landroid/location/LocationManager;
++
++    if-nez v0, :badazzfix_loc_hasmgr
++
++    const-string v0, "passive"
++
++    iput-object v0, p0, Lcom/oplayer/orunningplus/function/main/MainActivity;->P:Ljava/lang/String;
++
++    goto :badazzfix_loc_done
++
++    :badazzfix_loc_hasmgr
++    const/4 v2, 0x1
++
++    invoke-virtual {v0, v2}, Landroid/location/LocationManager;->getProviders(Z)Ljava/util/List;
++
++    move-result-object v0
++
++    const-string v2, "gps"
++
++    invoke-interface {v0, v2}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :badazzfix_loc_gps
++
++    const-string v0, "passive"
++
++    iput-object v0, p0, Lcom/oplayer/orunningplus/function/main/MainActivity;->P:Ljava/lang/String;
++
++    const/4 v2, 0x0
++
++    goto :badazzfix_loc_done
++
++    :badazzfix_loc_gps
++    const-string v0, "gps"
++
++    iput-object v0, p0, Lcom/oplayer/orunningplus/function/main/MainActivity;->P:Ljava/lang/String;
++
++    const/4 v2, 0x0
++
++    :badazzfix_loc_done
++    # CRITICAL: v0 must be restored to "location" here.  The original code
++    # keeps v0 = "location" (set at the getSystemService() call) alive all the
++    # way to Z8331, where it is passed as the SERVICE NAME:
++    #     qm.a.e(OSportApplication.d, v0, v3) -> getSystemService(v0)
++    # Leaving the log string in v0 made getSystemService() return null and
++    # crashed onResume() with NullPointerException.  v2 must be an int again
++    # so it merges cleanly with the other path at :cond_2.  v3 (the cast
++    # message) and v4 ("network", used by getAllProviders().contains(v4)) are
++    # deliberately NOT touched by this patch.
++    const-string v0, "location"
++
++    const/4 v2, 0x0
+ 
+     :cond_2
+     const-string v2, "android.permission.ACCESS_FINE_LOCATION"

@@ -1,0 +1,78 @@
+--- /tmp/opencode/fresh/smali_classes4/com/oplayer/orunningplus/function/main/icTodaySpecific/icCustomSetting/DeviceDisplayActivity.smali	2026-12-26 17:07:19.026691004 +0100
++++ work/smali_classes4/com/oplayer/orunningplus/function/main/icTodaySpecific/icCustomSetting/DeviceDisplayActivity.smali	2026-12-26 12:50:25.867669195 +0100
+@@ -494,6 +494,75 @@
+ 
+     aput-byte v2, v8, v9
+ 
++    # BADAZZFIX 0006: send lightUpTime as SECONDS, not as an adapter index.
++    #
++    # The app-side semantics are index (onGetEvent -> DurationAdapter.c(e3.d)),
++    # but the watch ignored every index we sent: index 1 (10 s) AND index 6
++    # (60 s) both left the screen on for ~5 s.  An index table would have made
++    # index 6 = 45/60 s, which was never observed.  Interpreting byte1 as
++    # seconds explains both results exactly: 1 s and 6 s both clamp to the
++    # firmware's 5 s floor.
++    #
++    # v3 = duration index 0..6 -> [5,10,15,25,30,45,60] seconds.
++    # v2 and v3 are both dead at this point; v0/v1/v4..v9 must survive.
++    const/4 v2, 0x6
++
++    if-ne v3, v2, :badazzfix_sec_50
++
++    const/16 v3, 0x3c
++
++    goto :badazzfix_sec_done
++
++    :badazzfix_sec_50
++    const/4 v2, 0x5
++
++    if-ne v3, v2, :badazzfix_sec_45
++
++    const/16 v3, 0x2d
++
++    goto :badazzfix_sec_done
++
++    :badazzfix_sec_45
++    const/4 v2, 0x4
++
++    if-ne v3, v2, :badazzfix_sec_30
++
++    const/16 v3, 0x1e
++
++    goto :badazzfix_sec_done
++
++    :badazzfix_sec_30
++    const/4 v2, 0x3
++
++    if-ne v3, v2, :badazzfix_sec_25
++
++    const/16 v3, 0x19
++
++    goto :badazzfix_sec_done
++
++    :badazzfix_sec_25
++    const/4 v2, 0x2
++
++    if-ne v3, v2, :badazzfix_sec_15
++
++    const/16 v3, 0xf
++
++    goto :badazzfix_sec_done
++
++    :badazzfix_sec_15
++    const/4 v2, 0x1
++
++    if-ne v3, v2, :badazzfix_sec_05
++
++    const/16 v3, 0xa
++
++    goto :badazzfix_sec_done
++
++    :badazzfix_sec_05
++    const/4 v3, 0x5
++
++    :badazzfix_sec_done
++
+     const/4 v2, 0x1
+ 
+     int-to-byte v3, v3

@@ -1,0 +1,30 @@
+BadazzFit – 02/EE Runde 2 (nach Korrektur der synthetischen Config)
+====================================================================
+Aufnahme 2026-12-26, App-PID 29532, APK BadazzFit_ee2.apk
+Gefiltert: adb logcat -d -b all -v time | grep sendInstruction
+
+Alle 3 Frames wurden vom Watch mit leerem ACK quittiert (BA 30 00 05 ... 02 00 EE 00 00).
+
+1) Seekbar auf Maximum (Helligkeit)
+   BA 20 00 0D 00 9E 00 4F 02 00 EE 00 08  64 00 00 01 00 00 00 00
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   byte0 = 0x64 = 100  luminance      (Helligkeit, vorher 25)
+   byte1 = 0x00        lightUpTime    Index 0 = 5 s  (Adapter-Default)
+   byte2 = 0x00        theDashboard   AOD aus   (vorher fälschlich 1 = AOD an)
+   byte3 = 0x01        isRaiseTheWrist  "Anheben zum aktivieren" an
+
+2) Zeile "60s" angetippt
+   BA 20 00 0D 00 13 00 50 02 00 EE 00 08  64 06 00 01 00 00 00 00
+   byte1 = 0x06 = Index 6 = 60 s
+
+3) Zeile "10s" angetippt
+   BA 20 00 0D 00 1B 00 51 02 00 EE 00 08  64 01 00 01 00 00 00 00
+   byte1 = 0x01 = Index 1 = 10 s
+
+Semantik von byte1 = INDEX (nicht Sekunden) ist im Code bewiesen:
+  DeviceDisplayActivity.onGetEvent() -> DurationAdapter.c(e3.d)
+  und c(I) setzt das Feld b = Position + notifyItemChanged(I).
+
+Vorheriger Fehler: byte2 wurde auf 1 gesetzt in der Annahme, das sei
+"Anheben zum aktivieren". Es ist aber theDashboard = ALWAYS-ON-DISPLAY
+(binding.j = sb_always_on_display). binding.k = sb_wake_up -> e3.c = byte3.
