@@ -525,6 +525,30 @@ App dekodiert aus einer **64-Bit**-Maske → die Prüfung ist strukturell immer
     suchen, nicht raten.
 15. **Nebenläufige Sessions:** `apktool_out/` gehört einer zweiten
     opencode-Session (nur Wetter-Patch) – **nicht anfassen**.
+16. **Bluetooth aus → kein Connect, und es sieht nach einem App-Bug aus.**
+    Prüfen mit `adb shell settings get global bluetooth_on` (muss `1` sein),
+    einschalten mit `adb shell svc bluetooth enable`. Symptom: GATT-Handshake
+    kommt nie (`onClientRegistered`/`onConfigureMTU` fehlen), die App bleibt
+    stumm. Am 2026-12-27 genau das passiert – erst nach dem Einschalten
+    lief die Verbindung.
+17. **⚠️ Der Release-Build hat keinerlei App-Logging – „0 Sends" ist dann
+    KEIN Beweis.** Patch `0004` steckt bewusst nicht im Release, und
+    `SlogLib_Tag`/`Slog` bleiben deshalb komplett leer. Zusätzlich loggt
+    das **System** `onCharacteristicWrite()` und `onCharacteristicChanged()`
+    in dieser Umgebung **gar nicht** (geprüft: `eeb` schrieb 30 Frames, der
+    Log enthielt trotzdem **0** `BluetoothGatt`-Zeilen). Wer im Release nur
+    System-Logs auswertet, sieht „keine Sendeaktivität", obwohl alles läuft.
+    **Nicht falsch schlussfolgern!** Verlässliche Connect-Nachweise im
+    Release sind ausschließlich die System-Zeilen
+    `onClientRegistered`, `onConfigureMTU`, `discoverServices`,
+    `setCharacteristicNotification`.
+    Zum echten Beobachten: Patch `0004` temporär anwenden, bauen, testen,
+    wieder entfernen (Rezept §9). Der so gebaute „Shipping + Logging"-Build
+    ist funktional **identisch** zum Release – nur sichtbar.
+    *(So verifiziert: `v1.0.0` sendet 39 Frames, empfängt 33, 0 Crashes.)*
+18. **`patch -q` existiert hier nicht.** GNU patch 2.8.1 auf diesem Host
+    kennt `-q` nicht → `scripts/apply-patches.sh` bricht bei Patch `0002`
+    ab (stilles `set -e`-Exit!). Patches ohne `-q` anwenden, siehe §9.
 
 ---
 
@@ -569,12 +593,53 @@ App dekodiert aus einer **64-Bit**-Maske → die Prüfung ist strukturell immer
 
 ```bash
 cd ~/badazzfit-work
-APK=~/Downloads/BadazzFit.apk TREE=work_release scripts/apply-patches.sh
+# frischer Decode, dann NUR die Shipping-Patches (0001 ist schon eingebaut)
+java -jar tools/apktool.jar d -f -o work_release ~/Downloads/BadazzFit.apk
+for p in patches/0001-*.patch patches/0002-*.patch patches/0003-*.patch \
+         patches/0006-*.patch patches/0007-*.patch patches/0008-*.patch; do
+  patch --dry-run -p1 -N -d work_release -i "$PWD/$p" >/dev/null 2>&1 \
+    && patch -p1 -N -d work_release -i "$PWD/$p" >/dev/null \
+    && echo "→ $p" || echo "→ übersprungen: $p"
+done
 scripts/build.sh work_release BadazzFit_vX.Y.Z.apk
 ```
 
+> ⚠️ `scripts/apply-patches.sh` ist auf diesem Host **nicht lauffähig** –
+> GNU patch 2.8.1 kennt `-q` nicht, das Skript bricht bei `0002` ab (siehe
+> Fallstricke 18). Der obige Loop ohne `-q` ist der Ersatz.
+
 `work/` enthält die Diagnose-Marker `0004`/`0009`/`0010`/`0011` und darf
-**nicht** direkt als Release gebaut werden.
+**nicht** direkt als Release gebaut werden. Kontrolle nach dem Apply:
+
+```bash
+grep -rn "BADAZZFIX\|BADAZZPROBE" work_release/smali*/ --include=*.smali
+# erwartet: genau 5 Treffer (0002, 0003, 0006, 0007, 0008), kein BADAZZPROBE
+find work_release -name '*.orig' -o -name '*.rej'   # muss leer sein
+```
+
+### Diagnose-Build (Release + sichtbares BLE-Logging)
+
+Nur für Tests, **nie** veröffentlichen:
+
+```bash
+cd ~/badazzfit-work
+patch -p1 -N  -d work_release -i "$PWD/patches/0004-DEBUG-force-logging.patch"
+scripts/build.sh work_release BadazzFit_logtest.apk
+# … testen …
+patch -p1 -R -d work_release -i "$PWD/patches/0004-DEBUG-force-logging.patch"
+```
+
+Danach unbedingt die Marker-Kontrolle oben wiederholen.
+
+### Verifizierung von `v1.0.0` (2026-12-27)
+
+| Prüfung | Ergebnis |
+|---|---|
+| Marker im Release-Baum | genau 5 Shipping-Marker, kein `BADAZZPROBE`, keine `.orig` |
+| Signatur | `CN=BadazzFit`, SHA-256 `216e0a9e…39de14` == GitHub-Digest |
+| Install + Start | 0 Crashes / 0 `VerifyError` |
+| GATT | `onClientRegistered`, MTU 185, `discoverServices`, `setCharacteristicNotification` ✓ |
+| Sende/Empfang (mit `0004` erzeugt) | **39 gesendet / 33 empfangen**, `02/27` = `04 00 06 00` (Original-Default, Debug-Force korrekt rückgebaut) |
 
 ### Veröffentlichung
 
