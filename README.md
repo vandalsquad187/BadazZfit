@@ -5,8 +5,9 @@ Umbau der Fitness-App **MSmartfit 2.2.0** (Fitipower/Sifli-Armband
 entbloateten, umgebrandeten App **BadazzFit** (`com.badazz.fit`).
 
 > **Alle technischen Erkenntnisse dieser Session stehen in [`AGENTS.md`](AGENTS.md).**
-> Lies zuerst dort – insbesondere Abschnitt 4 („Bildschirmzeit") und
-> Abschnitt 6 (Fallstricke beim Debuggen).
+> Lies zuerst dort – insbesondere Abschnitt 4 („Bildschirmzeit"),
+> Abschnitt 4c („Eigener Zifferblatt-Designer") und Abschnitt 6
+> (Fallstricke beim Debuggen).
 
 ## Status
 
@@ -14,8 +15,8 @@ entbloateten, umgebrandeten App **BadazzFit** (`com.badazz.fit`).
 |---|---|
 | Entbloat + Rename Stage 1 | ✅ |
 | Wetter-Sync-Hang | ✅ (`patches/0001`) |
-| Bildschirmzeit 10 s einstellbar | 🧪 Patch drin, physikalischer Test ausstehend |
-| Eigenes Zifferblatt | ⏳ |
+| Bildschirmzeit 10 s einstellbar | ❌ **firmwareseitig nicht erreichbar** – alle drei Kanäle geprüft (`AGENTS.md` §4) |
+| Eigenes Zifferblatt | ✅ **Designer funktioniert** (`patches/0012`–`0015`) – Push auf die Uhr noch zu testen |
 | Debloat Stage 2 (Huawei/GMS/Firebase) | ⏳ |
 | Eigene App auf extrahierten BLE-Libs | ⏳ |
 
@@ -28,13 +29,21 @@ scripts/               Build-, Install- und Patch-Skripte
 logs/                  Roh-Evidenz der BLE-Captures
 ```
 
-Decode-Bäume (`work/`, `apktool_out/`, ~630 MB je) und APKs sind bewusst
-**nicht** enthalten – sie lassen sich wie in `AGENTS.md` §2 beschrieben neu
-erzeugen; die Patches applyen sauber gegen einen frischen Decode.
+Decode-Bäume (`work/`, `work_release/`, `apktool_out/`, ~630 MB je) und APKs
+sind bewusst **nicht** enthalten – sie lassen sich wie in `AGENTS.md` §2
+beschrieben neu erzeugen; die Patches applyen sauber gegen einen frischen
+Decode (nachgewiesen: frischer Decode + alle Shipping-Patches ergibt den
+Release-Baum byte-identisch).
 
 ## Quickstart
 
 ```bash
-scripts/apply-patches.sh   # decode + patches 0001..0003
-scripts/build.sh           # build + zipalign + sign + install
+cd ~/badazzfit-work
+java -jar tools/apktool.jar d -f -o work_release ~/Downloads/BadazzFit.apk
+# Shipping-Patches 0002,0003,0006,0007,0008,0012,0013,0014,0015 anwenden
+# (Rezept inkl. Marker-Kontrolle: AGENTS.md §9)
+scripts/build.sh work_release BadazzFit.apk   # build + zipalign + sign + install
 ```
+
+> ⚠️ `scripts/apply-patches.sh` läuft auf diesem Host nicht (GNU patch ohne
+> `-q`) – die Patch-Schleife aus `AGENTS.md` §9 nutzen.

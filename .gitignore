@@ -1,10 +1,11 @@
 # apktool decode trees – regenerate with scripts/apply-patches.sh
+# (/work/ diagnose, /work_release/ release, plus temporary work_* copies)
+/work*/
 /apktool_out/
-/work/
-/work_release/
 /split_extract/
 /jadx_code/
 /jadx.log
+/c4chk/
 
 # toolchain (apktool.jar, ~25 MB – nachinstallieren)
 /tools/

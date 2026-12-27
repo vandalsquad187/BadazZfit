@@ -1,0 +1,72 @@
+--- /dev/null
++++ b/smali_classes4/com/oplayer/orunningplus/function/main/clockface/BadazzDialEntry.smali
+@@ -0,0 +1,38 @@
++# BADAZZFIX 0015 (part 1): tap target that opens the watchface designer
++# hub. Needed because the Zifferblatt gallery is permanently empty for this
++# watch: checkClockDial.php answers data:[] and i.e() has no local catalog
++# for this model (only 7NG2 / WM62 have bundled crpDial assets).
++.class public final Lcom/oplayer/orunningplus/function/main/clockface/BadazzDialEntry;
++.super Ljava/lang/Object;
++.implements Landroid/view/View$OnClickListener;
++
++# direct constructor
++.method public constructor <init>()V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++# View.OnClickListener.onClick(View)
++# NOTE: use the view's own context - d.b() returns the Application, and
++# startActivity() from a non-Activity context throws
++# AndroidRuntimeException (needs FLAG_ACTIVITY_NEW_TASK).
++.method public onClick(Landroid/view/View;)V
++    .locals 3
++
++    invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
++
++    move-result-object v0
++
++    new-instance v1, Landroid/content/Intent;
++
++    const-class v2, Lcom/oplayer/orunningplus/function/dialSelect/DialCustomActivity;
++
++    invoke-direct {v1, v0, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
++
++    invoke-virtual {v0, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
++
++    return-void
++.end method
+--- a/smali_classes4/com/oplayer/orunningplus/function/main/clockface/ClockFaceFragmentIC.smali
++++ b/smali_classes4/com/oplayer/orunningplus/function/main/clockface/ClockFaceFragmentIC.smali
+@@ -369,6 +369,28 @@
+ 
+     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+ 
++    # BADAZZFIX 0015 (part 2): turn the static help text into the entry
++    # point for the watchface designer hub. The gallery above it can never
++    # fill up on this watch (server returns data:[] and there is no bundled
++    # catalog for this model), so without this the tab is a dead end.
++    invoke-virtual {p0}, Lcom/oplayer/orunningplus/base/BaseFragment;->getMBind()Landroidx/databinding/ViewDataBinding;
++
++    move-result-object v0
++
++    check-cast v0, Lcom/oplayer/orunningplus/databinding/ActivityDialSelectBinding;
++
++    iget-object v0, v0, Lcom/oplayer/orunningplus/databinding/ActivityDialSelectBinding;->g:Lcom/oplayer/orunningplus/view/them/ThemeTextView;
++
++    const-string v1, "Mein Design erstellen \u2013 Zifferblatt antippen"
++
++    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++
++    new-instance v1, Lcom/oplayer/orunningplus/function/main/clockface/BadazzDialEntry;
++
++    invoke-direct {v1}, Lcom/oplayer/orunningplus/function/main/clockface/BadazzDialEntry;-><init>()V
++
++    invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
+     iget-object v0, p0, Lcom/oplayer/orunningplus/function/main/clockface/ClockFaceFragmentIC;->e:Lcom/oplayer/db/model/DeviceInfoModel;
+ 
+     invoke-virtual {v0}, Lcom/oplayer/db/model/DeviceInfoModel;->f()Ljava/lang/String;

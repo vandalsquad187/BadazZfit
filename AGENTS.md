@@ -17,7 +17,7 @@ Fitness-Armband **MU-SW-12A / 12C / 12F / 12G** gehört.
 | 1 | App entbloaten, umbenennen zu BadazzFit (`com.badazz.fit`) | **erledigt** (Stage 1) |
 | 2 | Wetter-Sync-Hang beheben | **erledigt** (Patch `0001` + `0007`/`0008`), vom Nutzer bestätigt |
 | 3 | **Bildschirmzeit des Watches auf 10 s einstellbar machen** | **erschöpft – firmwareseitig nicht erreichbar** (siehe §4) |
-| 4 | Eigenes Zifferblatt (Watchface) designt bekommen | offen |
+| 4 | Eigenes Zifferblatt (Watchface) designt bekommen | **Designer läuft** (Patches `0012`–`0015`, siehe §4c); **Push an die Uhr offen** – physischer Test nötig |
 | 5 | Stage 2 Debloat (`com/huawei`, `com/google/gms`, `com/google/firebase`) | offen, riskant |
 | 6 | Eigene Android-Studio-App auf den extrahierten BLE-Libs (Sifli/CRP/KCT) | langfristig |
 
@@ -53,8 +53,8 @@ Gerät/Watch:
 
 ```bash
 cd ~/badazzfit-work
-scripts/apply-patches.sh              # decode (falls nötig) + Shipping-Patches
-scripts/build.sh work BadazzFit.apk   # build + zipalign + sign + install
+scripts/apply-patches.sh                    # decode (falls nötig) + Shipping-Patches
+scripts/build.sh work_release BadazzFit.apk # build + zipalign + sign + install
 ```
 
 Manuell (entspricht `scripts/build.sh`):
@@ -68,11 +68,13 @@ java -jar tools/apktool.jar b -a /home/x/android-sdk/build-tools/34.0.0/aapt2 wo
 adb install -r BadazzFit.apk
 ```
 
-Decode von vorn (falls `work/` verloren geht):
+Decode von vorn (falls der Baum verloren geht):
 
 ```bash
-java -jar tools/apktool.jar d -f -o work ~/Downloads/BadazzFit.apk
-# dann patches/0002,0003,0006,0007,0008 anwenden (scripts/apply-patches.sh)
+scripts/apply-patches.sh                    # = decode + alle Shipping-Patches
+# oder manuell:
+java -jar tools/apktool.jar d -f -o work_release ~/Downloads/BadazzFit.apk
+# dann patches/0002,0003,0006,0007,0008,0012,0013,0014,0015 anwenden
 ```
 
 ---
@@ -80,7 +82,9 @@ java -jar tools/apktool.jar d -f -o work ~/Downloads/BadazzFit.apk
 ## 3. Patch-Inventar (`patches/`)
 
 Alle Patches applyen sauber gegen einen frischen Decode
-(`patch --dry-run -p1 -N`, verifiziert am 2026-12-26).
+(`patch --dry-run -p1 -N`, verifiziert am 2026-12-26; die Patches
+`0012`–`0015` zusätzlich am 2026-12-27 inkl. byte-identischer
+Reproduktion des Release-Baums, siehe §9).
 
 | Patch | Datei | Wirkung | Im Release? |
 |---|---|---|---|
@@ -92,6 +96,10 @@ Alle Patches applyen sauber gegen einen frischen Decode
 | `0006-screen-duration-seconds.patch` | `.../icCustomSetting/DeviceDisplayActivity.smali` (`W()`) | mappt den Dauer-Index `0..6` auf **Sekunden** `[5,10,15,25,30,45,60]` in Byte1 | **ja** |
 | `0007-location-provider-fallback.patch` | `.../function/main/MainActivity.smali` (`onResume()`) | ohne „network"-Provider → `P = "gps"`, sonst `"passive"`; verhindert den Sprung über **beide** `requestLocationUpdates()` | **ja** |
 | `0008-seed-current-location.patch` | `.../function/main/MainActivity.smali` (`onResume()`) | setzt `OSportApplication.j` aus `getLastKnownLocation(P)` → der 1. Wetter-Sync rastet nicht mehr gegen den 1. GPS-Fix | **ja** |
+| `0012-enable-watchface-tab.patch` | `.../function/main/MainActivity.smali` (`q0()`) | gibt den Gate für den 5. Tab „Zifferblatt" immer `true` zurück – sonst bleibt die Seite wegen `device_support_dial = FALSE` verborgen | **ja** |
+| `0013-dial-resolution-fallback.patch` | `smali_classes4/com/oplayer/db/model/ZdDialInfoModel.smali` | `i()` (dialWidth) / `d()` (dialHeight) liefern bei `<= 0` die echte Zifferblatt-Auflösung **390 × 450** – sonst misst der Designer 0 px und crasht (§4c) | **ja** |
+| `0014-force-clockface-fragment.patch` | `.../main/clockface/DialContainerFragment.smali` (`y()`) | erzwingt `ClockFaceFragmentIC`; die Watch meldet `oplayer_device_dial_version = 0` → sonst landet man im leeren `MassiveDialFragment` | **ja** |
+| `0015-designer-entry-point.patch` | `.../main/clockface/BadazzDialEntry.smali` (**neue Datei**) + `ClockFaceFragmentIC.smali` | macht `tv_describe` anklickbar und startet über `View.getContext()` den Hub `DialCustomActivity` → Designer `CustomDialActivity` | **ja** |
 
 ### Nur im Diagnose-Baum (`work/`), nicht als Patch-Datei abgelegt
 
@@ -287,6 +295,118 @@ bzw. `z(0x03, 0x37, …)` → `p5.W(frame)`.
 `MainActivity.x0()`. API-Key stammt aus Firebase Remote Config
 (`openweather_keys_array`) – **deshalb darf Stage-2-Debloat Firebase nicht
 entfernen, bevor der Key lokal hinterlegt ist.**
+
+---
+
+## 4c. Eigener Zifferblatt-Designer (Session-Erkenntnis Nr. 4)
+
+**Status: der Designer läuft crashfrei, die Vorschau wird gerendert, der
+Speicher-/Sende-Dialog erscheint. Offen ist nur noch der tatsächliche Push
+auf die Uhr (physischer Test) und die Foto-Auswahl unter „Hintergrund".**
+
+### Einstiegspfad (Patches 0012 → 0014 → 0015)
+
+```
+Tab „Zifferblatt" (0012)  →  ClockFaceFragmentIC (0014)
+      →  tv_describe antippen (0015, neuer Click-Listener BadazzDialEntry)
+      →  DialCustomActivity  (Hub, „Mein Design" / „Anpassen des Zifferblatts")
+      →  ll_dial_custom_design antippen
+      →  CustomDialActivity  (eigentlicher Designer, Layout activity_new_custom_dial.xml)
+```
+
+Ohne `0014` rendert der Tab `MassiveDialFragment` (leer), weil die Watch
+`oplayer_device_dial_version = 0` meldet. Ohne `0015` ist `tv_describe`
+überhaupt nicht klickbar.
+
+### Die Ursachenkette des Absturzes
+
+Absturz ohne Patches:
+
+```
+java.lang.IllegalArgumentException: width and height must be > 0
+  at Bitmap.createBitmap
+  at utils.g.y(View)                     ← erzeugt ein Bitmap in View-Größe
+  at dialNewDesign.CustomDialView2.d(II)
+  at dialNewDesign.CustomDialActivity.X()  ← Coroutine, feuert beim Werkzeug-Tap
+```
+
+Kette im Detail:
+
+1. `ZdDialInfoModel.dialWidth`/`dialHeight` werden **von keiner Stelle der
+   App geschrieben** (nur `weight/c.smali` kopiert Modell→Modell, die
+   Setter in `ii/mu`/`ii/nu`/`ii/lu` haben keine Aufrufer) → Wert **0**.
+   Der Serverkatalog `checkClockDial.php` liefert `data:[]`, es gibt also
+   auch keine Server-Seite, die sie befüllt.
+2. `CustomDialView2.<init>(Context,AttributeSet)` rechnet:
+   `a = (int)(b / dialHeight * dialWidth)`, wobei `b` von der **Handy-Höhe**
+   kommt (`<=1700 → 260`, `<=2000 → 300`, sonst `360`; Xiaomi 2400 → **360**).
+   Mit `dialWidth = dialHeight = 0` ergibt das `0/0 = NaN` → `(int) → a = 0`.
+3. `onMeasure()` liefert bei `MeasureSpec.AT_MOST` die Breite **`a × 2`** und
+   die Höhe **`b × 2`** → `0 × 2 = 0`, `360 × 2 = 720`.
+4. `g.y(View)` macht für kein `ImageView` `Bitmap.createBitmap(
+   view.getWidth(), view.getHeight())` → `createBitmap(0, 720)` → Absturz.
+
+### Messergebnis (Sonde `Log.w`, nur zum Ermitteln, danach wieder entfernt)
+
+```
+BADAZZ init a=0   b=360 w=0   h=0     ← dialWidth/dialHeight = 0
+BADAZZ gy   w=0   h=720                ← Breite 0, Höhe ok
+→ nach dem Fix:
+BADAZZ init a=312 b=360 w=390 h=450
+BADAZZ gy   w=624 h=720                ← 0 Crashes
+```
+
+### Auflösung des Watches = **390 × 450**
+
+Belegt durch drei unabhängige Quellen:
+
+- `assets/sifli/A501FF0010001/img_zdy_bg.png` und `img_effect.png` = 390 × 450
+  (DIY-Vorlage des Herstellers; `img_thumbnail.png` 262 × 303 ≈ ⅔-Skalierung),
+  Bundle `XC1_A06001_IMG_BG.png` = 390 × 450.
+- Die eigenen Auflösungstabellen der App enthalten `(0x186, 0x1c2)` = (390, 450)
+  mit Thumbnail `(250, 0x120)` in `CustomDialActivity.initView()` (`:cond_36`/
+  `:cond_37`) und `ln/l.smali:4063/4078`.
+- `CustomDialView2`-Vorschau-Frame im Designer maß nach dem Fix 624 × 720 px
+  = `2 × (390·360/450)` × `2 × 360`.
+
+### Der Fix (Patch `0013`)
+
+Guard in **beiden** Return-Pfaden von `ZdDialInfoModel.i()` und `.d()`
+(Unmanaged-Feld **und** Realm-Zweig):
+
+```smali
+if-gtz v0, :badazz_dw_a     # > 0 → Wert übernehmen
+const/16 v0, 0x186          # sonst 390  (bzw. 0x1c2 = 450 bei d())
+:badazz_dw_a
+return v0
+```
+
+> ⚠️ **`if-lez` ist „less **or equal** zero" – die erste Version war
+> damit invertiert** und hat genau den 0er-Fall durchgereicht. Siehe
+> Fallstricke 19.
+
+Nicht gewählt: die Werte in die Realm-DB zu schreiben. Dazu braucht es eine
+Write-Transaction, und `i()`/`d()` haben über 150 Aufrufstellen
+(`PointerFragment`, `ScaleFragment`, `WallpaperFragment`,
+`CustomClockFaceActivity`, `DialSelectAdapter`, …).
+
+### Verifiziert (Release-Build `v1.1.0`, 2026-12-27)
+
+| Schritt | Ergebnis |
+|---|---|
+| Tab „Zifferblatt" sichtbar | ✅ |
+| `tv_describe` → Hub | ✅ |
+| Hub → Designer | ✅ `custom_dial_view` im UI-Dump, Bounds `[216,267][864,1011]` |
+| Werkzeug „Hintergrund" | ✅ Page öffnet, 0 Crashes |
+| Werkzeug „Zeiger" | ✅ Page „Zeiger" öffnet, 0 Crashes |
+| „Speichern und senden" | ✅ Dialog „Ersetzen Sie das aktuelle Zifferblatt …?" mit `Abbrechen`/`OK` |
+| Crashes / VerifyError insgesamt | **0** |
+
+**Noch nicht verifiziert:** ob „OK" ein Zifferblatt wirklich auf die Uhr
+schreibt (dazu braucht es die physisch verbundene Uhr – im Test lief kein
+GATT-Handshake). Außerdem reagiert das Schließen-Icon
+`img_dial_design_page_close` auf Tap nicht; der Werkzeug-Rücksprung gelingt
+nur über die Werkzeugleiste **bevor** eine Page geöffnet wurde.
 
 ---
 
@@ -547,8 +667,54 @@ App dekodiert aus einer **64-Bit**-Maske → die Prüfung ist strukturell immer
     ist funktional **identisch** zum Release – nur sichtbar.
     *(So verifiziert: `v1.0.0` sendet 39 Frames, empfängt 33, 0 Crashes.)*
 18. **`patch -q` existiert hier nicht.** GNU patch 2.8.1 auf diesem Host
-    kennt `-q` nicht → `scripts/apply-patches.sh` bricht bei Patch `0002`
-    ab (stilles `set -e`-Exit!). Patches ohne `-q` anwenden, siehe §9.
+    kennt `-q` nicht – `scripts/apply-patches.sh` brach dadurch bei Patch
+    `0002` ab (stilles `set -e`-Exit!). **Das Skript ist inzwischen
+    repariert** (kein `-q`, dafür `--no-backup-if-mismatch`, alle
+    Shipping-Patches bis `0015`, Default-Baum `work_release`) und wurde am
+    2026-12-27 gegen einen frischen Decode getestet → byte-identisch zum
+    Release-Baum. Wer von Hand patcht: niemals `-q` mitgeben und
+    `--no-backup-if-mismatch` nicht vergessen, sonst landet ein `*.orig`
+    im Baum (Marker-Kontrolle §9 wäre dann rot).
+19. **⚠️ `if-lez` heißt „less **or equal** zero", nicht „greater".** Wer
+    einen Fallback baut und `if-lez v0, :ok` schreibt, überschreibt
+    stattdessen den **gültigen** Wert und gibt den defekten (0) durch –
+    der Patch wirkt exakt umgekehrt. Richtig für „nur positiv übernehmen"
+    ist **`if-gtz`**. Genau so ist Patch `0013` zweimal falsch gebaut und
+    getestet worden; Symptom war, dass der Wert weiterhin `0` zurückkam,
+    obwohl `dexdump` den Guard einwandfrei im APK zeigte.
+20. **Patch in den falschen Baum geschrieben.** Es gibt `work/` (Diagnose)
+    und `work_release/` (Release). Ein Tippfehler im `cd` hat eine Stunde
+    gekostet: der Patch saß in `work/`, gebaut wurde `work_release/` – und
+    die App lief weiter wie vorher. **Immer am gebauten APK prüfen, nicht
+    an der Smali-Datei:**
+    ```bash
+    unzip -p BadazzFit.apk classes4.dex > /tmp/c4.dex
+    /home/x/android-sdk/build-tools/34.0.0/dexdump -d /tmp/c4.dex | grep -A6 'ZdDialInfoModel.i:()I'
+    ```
+21. **Eigener Messcode braucht frische Register.** Wer in eine bestehende
+    Methode `new-instance`/`const-string` einfügt, kollidiert mit Registern,
+    die dort schon einen anderen Typ tragen →
+    `VerifyError: register v2 has type Reference: java.lang.String but
+    expected Integer`. Lösung: `.locals` um 3–4 erhöhen und **neue**
+    (bisher unbenutzte) Register verwenden – dann sind sie für den Verifier
+    „unbekannt" und es gibt keinen Merge-Konflikt. Siehe Fallstricke 10.
+22. **Wie man überhaupt Werte misst.** Der App-eigene Logger (`gu/a` →
+    `p.c`) filtert auf `Slog*`/`XLogUtils` im Stacktrace und schweigt für
+    alles andere. Wirksamer ist roher `Log.w`:
+    ```smali
+    new-instance v6, Ljava/lang/StringBuilder;
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v7, "BADAZZ a="
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v6
+    invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move-result-object v6
+    …
+    invoke-static {v7, v6}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    ```
+    Danach unbedingt wieder entfernen (Marker `BADAZZPROBE`), sonst landet
+    Messcode im Release. `Log.w` erscheint in jedem Build, auch ohne
+    `android:debuggable`.
 
 ---
 
@@ -567,14 +733,20 @@ App dekodiert aus einer **64-Bit**-Maske → die Prüfung ist strukturell immer
 
 ## 8. Offene Aufgaben
 
-1. **Bildschirmzeit:** Ziele §4.6 abarbeiten (Diff-Test, vollständige
-   Menüliste, letzte `02/xx`-Kandidaten). Wenn nichts trägt → als
-   „firmwareseitig nicht erreichbar" abschließen.
-2. **Eigenes Zifferblatt (Watchface)** – jetzt das Hauptziel.
-3. **Stage-2-Debloat** (nach Firebase-Ersatz, siehe §7).
-4. Ggf. Capability-Flag auch in `UniversalSettingsActivity` (Zeile ~392,
+1. ~~**Bildschirmzeit**~~ → **abgeschlossen als „firmwareseitig nicht
+   erreichbar"** (§4). Falls doch noch Interesse: §4.6 (Diff-Test,
+   vollständige Menüliste, letzte `02/xx`-Kandidaten).
+2. **Eigenes Zifferblatt – Restschritt:** physischer Test, ob
+   „Speichern und senden" → `OK` ein Zifferblatt wirklich auf die Uhr
+   schreibt (§4c). Dazu braucht es die verbundene Uhr; im Test lief kein
+   GATT-Handshake. Danach ggf. „Hintergrund" → Foto-Auswahl durchtesten.
+3. **`img_dial_design_page_close` reagiert nicht** (§4c) – nervig, aber
+   kein Blocker: die Werkzeugleiste ist erreichbar, solange keine Page
+   offen ist.
+4. **Stage-2-Debloat** (nach Firebase-Ersatz, siehe §7).
+5. Ggf. Capability-Flag auch in `UniversalSettingsActivity` (Zeile ~392,
    `xi/d.p`) erzwingen, falls die Zeile dort gebraucht wird.
-5. Langfristig: eigene App auf den extrahierten Sifli/CRP/KCT-Bibliotheken.
+6. Langfristig: eigene App auf den extrahierten Sifli/CRP/KCT-Bibliotheken.
 
 ---
 
@@ -595,27 +767,41 @@ App dekodiert aus einer **64-Bit**-Maske → die Prüfung ist strukturell immer
 cd ~/badazzfit-work
 # frischer Decode, dann NUR die Shipping-Patches (0001 ist schon eingebaut)
 java -jar tools/apktool.jar d -f -o work_release ~/Downloads/BadazzFit.apk
-for p in patches/0001-*.patch patches/0002-*.patch patches/0003-*.patch \
-         patches/0006-*.patch patches/0007-*.patch patches/0008-*.patch; do
-  patch --dry-run -p1 -N -d work_release -i "$PWD/$p" >/dev/null 2>&1 \
-    && patch -p1 -N -d work_release -i "$PWD/$p" >/dev/null \
-    && echo "→ $p" || echo "→ übersprungen: $p"
+for p in patches/0002-*.patch patches/0003-*.patch patches/0006-*.patch \
+         patches/0007-*.patch patches/0008-*.patch patches/0012-*.patch \
+         patches/0013-*.patch patches/0014-*.patch patches/0015-*.patch; do
+  patch --no-backup-if-mismatch -p1 -N -d work_release -i "$PWD/$p" >/dev/null \
+    && echo "→ $p" || echo "→ FEHLER: $p"
 done
 scripts/build.sh work_release BadazzFit_vX.Y.Z.apk
 ```
 
-> ⚠️ `scripts/apply-patches.sh` ist auf diesem Host **nicht lauffähig** –
-> GNU patch 2.8.1 kennt `-q` nicht, das Skript bricht bei `0002` ab (siehe
-> Fallstricke 18). Der obige Loop ohne `-q` ist der Ersatz.
+> ℹ️ `scripts/apply-patches.sh` macht dasselbe wie die Schleife oben
+> (`TREE=work_release` ist der Default, `TREE=work` für den Diagnose-Baum)
+> und ist seit 2026-12-27 lauffähig – getestet gegen einen frischen
+> Decode, Ergebnis byte-identisch zum Release-Baum. Die Schleife oben
+> bleibt als Referenz, falls man nur einen Teil der Patches will.
+> `--no-backup-if-mismatch` ist nötig, weil `0007`/`0008` mit Offset
+> applyen und sonst ein `MainActivity.smali.orig` zurücklassen.
 
 `work/` enthält die Diagnose-Marker `0004`/`0009`/`0010`/`0011` und darf
 **nicht** direkt als Release gebaut werden. Kontrolle nach dem Apply:
 
 ```bash
-grep -rn "BADAZZFIX\|BADAZZPROBE" work_release/smali*/ --include=*.smali
-# erwartet: genau 5 Treffer (0002, 0003, 0006, 0007, 0008), kein BADAZZPROBE
+grep -rho "BADAZZFIX[^ ]* *[0-9]*\|BADAZZPROBE" work_release/smali*/ --include=*.smali | sort | uniq -c
+# erwartet (Stand v1.1.0):
+#   2 × BADAZZFIX:            (0002, 0003 – ohne Nummer markiert)
+#   1 × BADAZZFIX 0006 / 0007 / 0008 / 0012 / 0014
+#   4 × BADAZZFIX 0013        (je Guard in i() und d(), 2 Return-Pfade)
+#   2 × BADAZZFIX 0015        (BadazzDialEntry + ClockFaceFragmentIC)
+#   KEIN BADAZZPROBE
 find work_release -name '*.orig' -o -name '*.rej'   # muss leer sein
 ```
+
+**Reproduktions-Nachweis (2026-12-27 erledigt):** frischer Decode + die
+9 Shipping-Patches ergab `work_release/` **byte-identisch** (alle `smali*`
+plus `AndroidManifest.xml`, `diff -rq` ohne Befund). Damit ist der
+Patch-Satz vollständig – es steckt nichts nur-Hand-ediertes im Baum.
 
 ### Diagnose-Build (Release + sichtbares BLE-Logging)
 
@@ -640,6 +826,23 @@ Danach unbedingt die Marker-Kontrolle oben wiederholen.
 | Install + Start | 0 Crashes / 0 `VerifyError` |
 | GATT | `onClientRegistered`, MTU 185, `discoverServices`, `setCharacteristicNotification` ✓ |
 | Sende/Empfang (mit `0004` erzeugt) | **39 gesendet / 33 empfangen**, `02/27` = `04 00 06 00` (Original-Default, Debug-Force korrekt rückgebaut) |
+
+### Verifizierung von `v1.1.0` (2026-12-27)
+
+Build: `BadazzFit_v1.1.0.apk`, SHA-256
+`96e6ab08407e192d9d7b41efa649e7cce102f94b1ae022e4b55bfd9a79aa6e40`,
+Signatur `CN=BadazzFit`.
+
+| Prüfung | Ergebnis |
+|---|---|
+| Marker im Release-Baum | 2×`BADAZZFIX:`, je 1×`0006/0007/0008/0012/0014`, 4×`0013`, 2×`0015`, **0×`BADAZZPROBE`**, keine `.orig` |
+| Reproduktion aus Patch-Satz | frischer Decode + 9 Patches = `work_release` byte-identisch |
+| Manifest zurückgesetzt | `android:debuggable` entfernt, 6 Dial-Activities wieder `exported="false"` |
+| Install + Start | 0 Crashes / 0 `VerifyError` |
+| Zifferblatt-Tab → Hub → Designer | ✅ `custom_dial_view` sichtbar, Vorschau gerendert |
+| Werkzeuge „Hintergrund" / „Zeiger" | ✅ Pages öffnen, 0 Crashes |
+| „Speichern und senden" | ✅ Bestätigungs-Dialog erscheint |
+| Push auf die Uhr | ⏳ nicht getestet (kein GATT-Handshake im Testlauf) |
 
 ### Veröffentlichung
 

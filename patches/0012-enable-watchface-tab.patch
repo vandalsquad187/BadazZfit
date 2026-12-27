@@ -1,0 +1,16 @@
+--- a/smali_classes4/com/oplayer/orunningplus/function/main/MainActivity.smali
++++ b/smali_classes4/com/oplayer/orunningplus/function/main/MainActivity.smali
+@@ -831,6 +831,13 @@
+     return v5
+ 
+     :cond_2
++    # BADAZZFIX 0012: show the watchface tab. This watch reports
++    # oplayer_device_function_long = 0x71 (bit 7 clear), so the original
++    # "isDeviceSupportDial" returned false here and hid the whole dial tab.
++    # The watch does have a dial: it already displays one, and the dial
++    # push commands are present in the code. Return true unconditionally.
++    const/4 v6, 0x1
++
+     return v6
+ .end method
+ 

@@ -1,0 +1,14 @@
+--- a/smali_classes4/com/oplayer/orunningplus/function/main/clockface/DialContainerFragment.smali
++++ b/smali_classes4/com/oplayer/orunningplus/function/main/clockface/DialContainerFragment.smali
+@@ -688,6 +688,11 @@
+ 
+     move-result v0
+ 
++    # BADAZZFIX 0014: force ClockFaceFragmentIC instead of the empty
++    # MassiveDialFragment. The watch reports dial_version 0, so y() picked
++    # MassiveDialFragment -> empty GridView (test only, NOT for shipping).
++    const/4 v0, 0x1
++
+     invoke-virtual {p0}, Lcom/oplayer/orunningplus/base/BaseFragment;->getMBind()Landroidx/databinding/ViewDataBinding;
+ 
+     move-result-object v2

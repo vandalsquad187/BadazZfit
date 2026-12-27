@@ -1,4 +1,48 @@
-# BadazzFit v1.0.0
+# BadazzFit v1.1.0
+
+Enthält alle Fixes von v1.0.0 **plus den eigenen Zifferblatt-Designer**.
+
+> Die vollständige technische Dokumentation steht in [`AGENTS.md`](AGENTS.md)
+> (Abschnitt 4c „Eigener Zifferblatt-Designer").
+
+## Neu in v1.1.0
+
+| Patch | Wirkung |
+|---|---|
+| `0012` | Tab **„Zifferblatt"** erscheint überhaupt (Gate `q0()` war durch `device_support_dial = FALSE` geschlossen) |
+| `0014` | Rendert `ClockFaceFragmentIC` statt des leeren `MassiveDialFragment` (die Watch meldet `oplayer_device_dial_version = 0`) |
+| `0015` | Macht „Mein Design"/`tv_describe` anklickbar und öffnet den Hub → **eigentlichen Designer** |
+| `0013` | **Crash-Fix:** `ZdDialInfoModel.dialWidth/dialHeight` werden von keiner Stelle der App geschrieben (Serverkatalog ist leer) → der Designer maß 0 px und stürzte mit `Bitmap.createBitmap()` ab. Fallback auf die echte Zifferblatt-Auflösung **390 × 450** |
+
+### Was jetzt funktioniert
+
+- Tab „Zifferblatt" → „Mein Design" → Hub → **Designer**
+- Vorschau wird gerendert (624 × 720 px)
+- Werkzeuge: Hintergrund, Zifferblatt ansehen, Zeiger, Digital, Datum,
+  Schritte, Herzfrequenz, Distanz, Kalorien, Wetter, Batterie, Woche
+- „Speichern und senden" öffnet den Bestätigungsdialog
+
+**Getestet:** 0 Crashes, 0 VerifyError über den kompletten Durchlauf.
+
+**Noch offen:** ob der Push die Uhr tatsächlich erreicht (physischer Test
+mit verbundener Uhr nötig) sowie die Foto-Auswahl unter „Hintergrund".
+
+### Bekannte Einschränkung
+
+Das Schließen-Icon der Unterseite (`img_dial_design_page_close`) reagiert
+derzeit nicht auf Tipps. Workaround: die Werkzeugleiste nutzen, solange
+keine Unterseite offen ist.
+
+### Reduktion gegenüber dem Original
+
+- `android:debuggable` entfernt
+- 6 Zifferblatt-Activities wieder `android:exported="false"`
+  (waren nur für `adb am start`-Tests gesetzt)
+- Kein Debug-/Messcode enthalten (Marker-Kontrolle: 0 × `BADAZZPROBE`)
+
+---
+
+## Archiv: BadazzFit v1.0.0
 
 Entbloatete und umgebrandete Version der Fitness-App **MSmartfit 2.2.0**
 für das Armband **MU-SW-12A / 12C / 12F / 12G** (Fitipower/Sifli,

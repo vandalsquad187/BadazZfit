@@ -1,0 +1,66 @@
+--- a/smali_classes4/com/oplayer/db/model/ZdDialInfoModel.smali
++++ b/smali_classes4/com/oplayer/db/model/ZdDialInfoModel.smali
+@@ -737,6 +737,15 @@
+ 
+     iget v0, p0, Lcom/oplayer/db/model/ZdDialInfoModel;->m:I
+ 
++    # BADAZZFIX 0013: dialWidth/dialHeight are never written by app code for
++    # this watch (server catalog is empty), so the custom dial designer
++    # measured 0 px and crashed in Bitmap.createBitmap(). Fall back to the
++    # real dial resolution 390x450.
++    if-gtz v0, :badazz_dh_a
++
++    const/16 v0, 0x1c2
++
++    :badazz_dh_a
+     return v0
+ 
+     :cond_0
+@@ -837,6 +846,15 @@
+ 
+     move-result v0
+ 
++    # BADAZZFIX 0013: dialWidth/dialHeight are never written by app code for
++    # this watch (server catalog is empty), so the custom dial designer
++    # measured 0 px and crashed in Bitmap.createBitmap(). Fall back to the
++    # real dial resolution 390x450.
++    if-gtz v0, :badazz_dh_b
++
++    const/16 v0, 0x1c2
++
++    :badazz_dh_b
+     return v0
+ 
+     :cond_5
+@@ -1324,6 +1342,15 @@
+ 
+     iget v0, p0, Lcom/oplayer/db/model/ZdDialInfoModel;->l:I
+ 
++    # BADAZZFIX 0013: dialWidth/dialHeight are never written by app code for
++    # this watch (server catalog is empty), so the custom dial designer
++    # measured 0 px and crashed in Bitmap.createBitmap(). Fall back to the
++    # real dial resolution 390x450.
++    if-gtz v0, :badazz_dw_a
++
++    const/16 v0, 0x186
++
++    :badazz_dw_a
+     return v0
+ 
+     :cond_0
+@@ -1424,6 +1451,15 @@
+ 
+     move-result v0
+ 
++    # BADAZZFIX 0013: dialWidth/dialHeight are never written by app code for
++    # this watch (server catalog is empty), so the custom dial designer
++    # measured 0 px and crashed in Bitmap.createBitmap(). Fall back to the
++    # real dial resolution 390x450.
++    if-gtz v0, :badazz_dw_b
++
++    const/16 v0, 0x186
++
++    :badazz_dw_b
+     return v0
+ 
+     :cond_5
