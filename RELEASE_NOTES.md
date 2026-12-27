@@ -24,14 +24,25 @@ Enthält alle Fixes von v1.0.0 **plus den eigenen Zifferblatt-Designer**.
 
 **Getestet:** 0 Crashes, 0 VerifyError über den kompletten Durchlauf.
 
-**Noch offen:** ob der Push die Uhr tatsächlich erreicht (physischer Test
-mit verbundener Uhr nötig) sowie die Foto-Auswahl unter „Hintergrund".
+**Ergebnis des Push-Tests (2026-12-27):** Der Rahmen geht byte-richtig auf
+den Wire (`BA 20 … 16 00 03 …`, identisch zum Standard-Push in
+`clockface/f.java`), `dial.bin` (535 338 B) wird erzeugt, der BLE-Write
+wird quittiert – **aber die Firmware des SB1366HF antwortet nie auf
+Hauptbefehl `0x16`** (0 empfangene `16`-Frames über alle Logs; die
+Capability-Maske `02/41` = `0x71` meldet Bit 7 = 0 = kein Zifferblatt-
+Support). Das ist eine Firmware-Einschränkung, kein App-Bug – ein Patch
+kann das nicht beheben. Details: `AGENTS.md` §4c.1, Roh-Evidenz
+`logs/dial-push-0x16-evidence.txt`.
+
+**Noch offen:** die Foto-Auswahl unter „Hintergrund" (UI-Seite,
+unabhängig vom Push).
 
 ### Bekannte Einschränkung
 
-Das Schließen-Icon der Unterseite (`img_dial_design_page_close`) reagiert
-derzeit nicht auf Tipps. Workaround: die Werkzeugleiste nutzen, solange
-keine Unterseite offen ist.
+- Das Schließen-Icon der Unterseite (`img_dial_design_page_close`) reagiert
+  derzeit nicht auf Tipps. Workaround: die Werkzeugleiste nutzen, solange
+  keine Unterseite offen ist.
+- Der **Push auf die Uhr** ist firmwareseitig nicht möglich (siehe oben).
 
 ### Reduktion gegenüber dem Original
 

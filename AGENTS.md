@@ -17,7 +17,7 @@ Fitness-Armband **MU-SW-12A / 12C / 12F / 12G** gehört.
 | 1 | App entbloaten, umbenennen zu BadazzFit (`com.badazz.fit`) | **erledigt** (Stage 1) |
 | 2 | Wetter-Sync-Hang beheben | **erledigt** (Patch `0001` + `0007`/`0008`), vom Nutzer bestätigt |
 | 3 | **Bildschirmzeit des Watches auf 10 s einstellbar machen** | **erschöpft – firmwareseitig nicht erreichbar** (siehe §4) |
-| 4 | Eigenes Zifferblatt (Watchface) designt bekommen | **Designer läuft** (Patches `0012`–`0015`, siehe §4c); **Push an die Uhr offen** – physischer Test nötig |
+| 4 | Eigenes Zifferblatt (Watchface) designt bekommen | **Designer läuft** (Patches `0012`–`0015`, §4c); **Push scheitert an der Firmware** – die Uhr antwortet nie auf Hauptbefehl `0x16` (§4c.1). Kein App-Fix möglich. |
 | 5 | Stage 2 Debloat (`com/huawei`, `com/google/gms`, `com/google/firebase`) | offen, riskant |
 | 6 | Eigene Android-Studio-App auf den extrahierten BLE-Libs (Sifli/CRP/KCT) | langfristig |
 
@@ -301,8 +301,9 @@ entfernen, bevor der Key lokal hinterlegt ist.**
 ## 4c. Eigener Zifferblatt-Designer (Session-Erkenntnis Nr. 4)
 
 **Status: der Designer läuft crashfrei, die Vorschau wird gerendert, der
-Speicher-/Sende-Dialog erscheint. Offen ist nur noch der tatsächliche Push
-auf die Uhr (physischer Test) und die Foto-Auswahl unter „Hintergrund".**
+Speicher-/Sende-Dialog erscheint und der Push geht bis auf den Wire.**
+Ob die Uhr das Zifferblatt annimmt, ist **untersucht und negativ beantwortet**
+→ siehe **§4c.1**.
 
 ### Einstiegspfad (Patches 0012 → 0014 → 0015)
 
@@ -402,11 +403,157 @@ Write-Transaction, und `i()`/`d()` haben über 150 Aufrufstellen
 | „Speichern und senden" | ✅ Dialog „Ersetzen Sie das aktuelle Zifferblatt …?" mit `Abbrechen`/`OK` |
 | Crashes / VerifyError insgesamt | **0** |
 
-**Noch nicht verifiziert:** ob „OK" ein Zifferblatt wirklich auf die Uhr
-schreibt (dazu braucht es die physisch verbundene Uhr – im Test lief kein
-GATT-Handshake). Außerdem reagiert das Schließen-Icon
-`img_dial_design_page_close` auf Tap nicht; der Werkzeug-Rücksprung gelingt
-nur über die Werkzeugleiste **bevor** eine Page geöffnet wurde.
+**Noch nicht verifiziert:** nur noch die Foto-Auswahl unter „Hintergrund".
+Das Schließen-Icon `img_dial_design_page_close` reagiert auf Tap nicht; der
+Werkzeug-Rücksprung gelingt nur über die Werkzeugleiste **bevor** eine Page
+geöffnet wurde. Der eigentliche Push ist geprüft → §4c.1.
+
+---
+
+## 4c.1 Der Push-Test – und warum er scheitert (Session-Erkenntnis Nr. 5)
+
+**Status: abgeschlossen. Die App ist schuldlos; die Firmware des SB1366HF
+kennt Hauptbefehl `0x16` nicht. Ein App-Fix ist nicht möglich.**
+
+Roh-Evidenz: **`logs/dial-push-0x16-evidence.txt`** (13 Abschnitte, alle
+Rohframes, Timeouts, RX-Verteilung).
+
+### Testaufbau
+
+Diagnose-Build `BadazzFit_logtest.apk` (Patch `0004` erzwungene Logs),
+Design in der App bereits angelegt (Zeiger, Stil 1 → Tap `154,1542`, Schließen
+`42,1185`). Dann: Tab „Zifferblatt" → Design-Einstieg `540,355` →
+**Speichern und senden** `540,1074` → Dialog **OK** `765,1353`.
+
+### Ablauf – alles bis auf die Antwort funktioniert
+
+```
+自定义表盘数据: dialId 2259883658
+自定义表盘数据: setDialBG 144064
+自定义表盘数据: makefile fileHeadBytes 64, 98 B1 1E 96 4A 4B 44 5A 2A 2B 08 00 40 00 01 00 …
+输出dialPosition==0
+write TXchar - status=true
+onCharacteristicWrite: 写入成功
+命令发送 nextCommand 发送数据 BA 20 00 0C 00 D0 00 50 16 00 03 00 07 01 03 00 2A 2B 08 00
+→ 5 s: 超时 无数据返回 → Retry → wieder Timeout → Abbruch, UI „0 %"
+```
+
+`dial.bin` liegt unter
+`/data/user/0/com.badazz.fit/files/DialDesign/2259883658/dial.bin`,
+535 338 B = `0x00082B2A`. Dateikopf: `98 B1 1E 96 | 4A 4B 44 5A ("JKDZ") |
+2A 2B 08 00 | 40 00 | 01 00 …`.
+
+### Der Rahmen ist korrekt – byte-für-byte
+
+| Bytes | Feld | Wert |
+|---|---|---|
+| 0–2 | Magic | `BA 20 00` (`20` = Senden, `30` = Empfangen) |
+| 3–4 | Rahmenlänge ab Index 8 (BE) | `00 0C` = 12 → 20 Bytes gesamt |
+| 5–6 | Transaktions-Seq (LE) | `D0 00` |
+| 7 | Befehlszähler | `50` |
+| 8–9 | Hauptbefehl | `16 00` |
+| 10 | Nebenbefehl | `03` |
+| 11–12 | Payload-Länge (BE) | `00 07` = 7 |
+| 13–19 | Payload | `01 03 00 2A 2B 08 00` = `{1, 3, dialPosition=0, filesize LE}` |
+
+Identisch zum Standard-Zifferblatt-Push in `clockface/f.java:81`
+(`{1, 3, (byte) i, …len…}`). Es gibt **kein Checksummenfeld** – der Rahmen
+kann nicht „falsch berechnet" sein. Layout-Bestätigung über alle Kommandos:
+`BA 20 00 05 00 B4 00 0A 04 00 40 00 00` (13 B, len 5 ✓),
+`BA 20 00 07 00 AB 00 17 16 00 01 00 02 00 00` (15 B, len 7 ✓).
+
+### Die Uhr antwortet auf alles außer `0x16`
+
+Antwortmuster: **Echo** `BA 30 …` mit gleichem main/sub (`04/60` → `04/60`,
+identische Bytes außer `dir` `20`→`30`) bzw. **Nebenbefehl+1**
+(`02/40`→`02/41`, `01/12`→`01/13`, `12/08`→`12/09`, `02/2E`→`02/2F`,
+`04/40`→`04/41`, `12/01`→`02` …).
+
+Bilanz über **alle** Logs der Session:
+
+| gesendet | Antworten |
+|---|---|
+| `0A` ×299, `02` ×113, `04` ×24, `12` ×21, `0E` ×7, `01` ×7, `83` ×4 | ✓ alle |
+| **`16/01` ×12, `16/05` ×11, `16/03` ×2** | **0 – nie, in keinem Log** |
+
+- Empfangene Frames mit `主命令：16`: **0** (alle Logs, alle Tage).
+- In den 5-s-Wartefenstern kamen **0 Bytes** an. `接收到数据` loggt jedes
+  empfangene Notification-Byte – das Fenster war lückenlos leer.
+  Timeouts: `16/05` 21:00:22.750 (gesendet 21:00:17.747),
+  `16/01` 21:00:27.835 (gesendet 21:00:22.831),
+  `16/03` 20:36:09.805 (gesendet 20:36:04.802).
+
+Damit ist ausgeschlossen, dass die App eine Antwort verwirft oder der
+Parser sie zerlegt: **die Uhr sendet buchstäblich nichts.** Ein zusätzlicher
+RX-Byte-Sonde ist überflüssig – die bestehende `接收到数据`-Zeile ist
+lückenlos.
+
+### Zweiter, unabhängiger Beweis: die Capability-Maske der Uhr
+
+```
+设备功能返回：02 00 41 00 04 00 00 00 71
+```
+
+`oi/f.n()` ist **big-endian** → `oplayer_device_function_long = 0x71`
+(Bits 0,4,5,6) → **Bit 7 = 0**. Genau dieses Bit wertet
+`MainActivity.q0()` („isDeviceSupportDial") aus. Die Uhr sagt selbst:
+**kein Zifferblatt-Support.**
+
+> ✅ **Warum der Tab trotzdem sichtbar ist:** Patch `0012` gibt `q0()`
+> bedingungslos `true` zurück – das ist die einzige Quelle; die App selbst
+> würde den Tab verstecken. Damit ist auch `device_support_dial = FALSE`
+> bestätigt (geschrieben wird dieser Pref **nur** in `p5.q()` aus einer
+> `16/xx`-ReturnDial, die nie kommt; `t.smali` setzt ihn zusätzlich auf
+> `FALSE` zurück).
+
+### Weitere Befunde
+
+- Der Reiter „Zifferblatt" ist **komplett leer** (Screenshot 21:30): kein
+  Katalog, keine Dials, nur „Mein Design erstellen – Zifferblatt antippen".
+  Damit gibt es auch **kein Standard-Zifferblatt als Vergleichstest**.
+- `oplayer_device_dial_version` bleibt `0` → `DialContainerFragment.y()`
+  wählt `MassiveDialFragment` (leer); nur Patch `0014` erzwingt
+  `ClockFaceFragmentIC`.
+- **Zweiter, KCT-basieter Push existiert, ist aber toter Code:**
+  `KCTBluetoothManager.customClockDialPushDial(...)` → `ClockDialPushController`
+  hat **keine einzige Aufruferstelle** im APK. Auch das Event
+  `DIAL_KCT_SUPPORT` wird nur in `p5.q()` nach einer erfolgreichen ReturnDial
+  gepostet → feuert nie. Ein Umstieg auf den KCT-Weg ist daher nicht
+  „geschaltet", er müsste erst neu verdrahtet werden – und es ist unklar,
+  ob diese Uhr ihn überhaupt spricht.
+- `手表平台号：10` wird in `CustomDialActivity` geloggt und nur an
+  `m0(Bitmap, w, h, platform)` übergeben (Bau des `dial.bin`), **nicht** als
+  Protokoll-Gate. Kein Einfluss auf den Rahmen.
+
+### Fazit
+
+Die Firmware (`version 0.0.8`, `braceletType 10`, `platformCode 38010`)
+implementiert den Hauptbefehl `0x16` des MSmartfit-Zifferblatt-Protokolls
+nicht – obwohl sie alle anderen Hauptbefehle beantwortet. Ein Patch in der
+App kann das nicht beheben; es gibt nichts, worauf die Uhr antworten könnte.
+**Ziel 4 damit abgeschlossen als „Designer funktioniert, Push
+firmwareseitig nicht verfügbar".**
+
+### Nur noch offen (physisch, Uhrenschirm)
+
+1. Hat die Uhr in ihrer eigenen Zifferblatt-Auswahl ein eigenes/DIY-Feld
+   („DIY", QR-Code, leerer Platz)? Ist gerade eines davon ausgewählt?
+2. Hat die App jemals – auch nur ein Standard-Zifferblatt – auf die Uhr
+   geschickt? (Bisher nein; Katalog leer.)
+3. Optional: Vergleich mit dem Original-MSmartfit auf derselben Uhr.
+
+### Verworfen als Erklärung
+
+- **`dial_position` (Slot-Index).** Die reine Abfrage `16/01` und der
+  Handshake `16/05` hängen nicht vom Slot ab und bleiben ebenso ohne
+  Antwort – ein falscher Slot kann die Ursache nicht sein.
+- **Frame kaputt / Checksumme.** Kein Checksummenfeld vorhanden, Layout
+  über alle Kommandos konsistent, Write wird vom BLE quittiert.
+- **Antwort wird von der App verworfen.** `接收到数据` ist lückenlos,
+  0 Bytes im Wartefenster.
+- **Falsche Characteristic.** Genau eine Notification-Characteristic
+  (`4cdabaa2-2cea-c0c1-b38d-a0481ae60a97`), `writeDescriptor -> true`,
+  alles andere kommt darüber an.
 
 ---
 
@@ -581,6 +728,57 @@ App dekodiert aus einer **64-Bit**-Maske → die Prüfung ist strukturell immer
 `重启`/`关机`/`恢复出厂` ohne Treffer. Vorhanden sind nur OTA/Jieli/
 `SifliDFUService`/`sendRebootSignal` (OTA-only, `com.sxr.sdk`, anderer Pfad).
 
+### 5.7 Rahmenformat, entschlüsselt (Session-Erkenntnis Nr. 5)
+
+Das oben (§5) notierte Format war **teilweise falsch**. Verifiziert über
+alle Kommandos inkl. Echo-Antworten:
+
+```
+[0]    BA            Magic
+[1]    20 | 30       dir: 20 = Senden (Host), 30 = Empfangen (Watch)
+[2]    00            reserviert
+[3..4] lenL lenH     Rahmenlänge ab Index 8, **big-endian** (Payload+5)
+[5..6] seqL seqH     Transaktions-Seq, **little-endian**, pro Transaktion neu
+[7]    cnt           Befehlszähler
+[8]    main          Hauptbefehl
+[9]    00            reserviert
+[10]   sub           Nebenbefehl
+[11..12] lenHi lenLo Payload-Länge, **big-endian**
+[13…]  payload
+```
+
+- **Es gibt kein Checksummenfeld** – `oi/a.t()`/`u()` existieren, werden in
+  diesem Pfad aber nicht verwendet. Ein Rahmen kann also nicht „falsch
+  berechnet" sein.
+- **`oi/f.n([B)` ist big-endian** (Capability-Maske `02/41`),
+  **`oi/f.z(int)` ist little-endian** (Dateigröße in `16/03`).
+- Beispiel Verifizierung: `BA 20 00 05 00 B4 00 0A 04 00 40 00 00`
+  (13 B, len 5 ✓); `BA 20 00 07 00 AB 00 17 16 00 01 00 02 00 00`
+  (15 B, len 7 ✓, Payload `{0,0}`); Push-Rahmen 20 B, len `00 0C` ✓.
+- **Antwort der Watch:** Echo `BA 30 …` mit gleichem main/sub (Payload kann
+  sich ändern, z. B. Capability) **oder** Nebenbefehl+1 bei Reads.
+  `0x16` bekommt **weder** das eine **noch** das andere (§4c.1).
+
+### 5.8 Hauptbefehl-Matrix – was die Firmware beantwortet
+
+| Hauptbefehl | Inhalt | Antwort |
+|---|---|---|
+| `0x01` | Version/Info | ✓ sub+1 |
+| `0x02` | Config/Capability/Set | ✓ (Echo bzw. sub+1) |
+| `0x03` | Wetter | ✓ Echo `03/30`, `03/37` |
+| `0x04` | Uhrzeit/Set | ✓ Echo |
+| `0x0A` | Sync/Health | ✓ (teils Timeout bei Einzelreads) |
+| `0x0E` | Notify | ✓ |
+| `0x12` | Notice/OTA | ✓ sub+1 |
+| `0x83` | OTA | ✓ |
+| **`0x16`** | **Zifferblatt (Dial)** | **✗ nie – Firmware kennt es nicht** |
+
+`0x16`-Subcommands in der App: `16/01` (Read ReturnDial), `16/05`
+(Connect-Handshake), `16/03` (Push-Start) – alle drei ohne Antwort.
+Damit ist **`device_support_dial` strukturell immer `FALSE`** (nur
+`p5.q()` aus einer `16/xx`-ReturnDial schreibt es) und
+`oplayer_device_dial_version` bleibt `0`.
+
 ---
 
 ## 6. Fallstricke beim Debuggen (unbedingt beachten)
@@ -736,10 +934,13 @@ App dekodiert aus einer **64-Bit**-Maske → die Prüfung ist strukturell immer
 1. ~~**Bildschirmzeit**~~ → **abgeschlossen als „firmwareseitig nicht
    erreichbar"** (§4). Falls doch noch Interesse: §4.6 (Diff-Test,
    vollständige Menüliste, letzte `02/xx`-Kandidaten).
-2. **Eigenes Zifferblatt – Restschritt:** physischer Test, ob
-   „Speichern und senden" → `OK` ein Zifferblatt wirklich auf die Uhr
-   schreibt (§4c). Dazu braucht es die verbundene Uhr; im Test lief kein
-   GATT-Handshake. Danach ggf. „Hintergrund" → Foto-Auswahl durchtesten.
+2. ~~**Eigenes Zifferblatt – Push**~~ → **abgeschlossen als „firmwareseitig
+   nicht verfügbar"** (§4c.1): der Rahmen ist byte-richtig, die Uhr
+   antwortet nie auf Hauptbefehl `0x16` (0 empfangene `16`-Frames über alle
+   Logs; Capability-Bit 7 = 0). **Kein App-Fix möglich.** Offen bleiben nur
+   die drei physischen Fragen am Uhrenschirm (§4c.1 „Nur noch offen") und
+   ggf. ein Vergleich mit Original-MSmartfit. Danach ggf. „Hintergrund" →
+   Foto-Auswahl durchtesten (UI-Seite, unabhängig vom Push).
 3. **`img_dial_design_page_close` reagiert nicht** (§4c) – nervig, aber
    kein Blocker: die Werkzeugleiste ist erreichbar, solange keine Page
    offen ist.
@@ -786,6 +987,13 @@ scripts/build.sh work_release BadazzFit_vX.Y.Z.apk
 
 `work/` enthält die Diagnose-Marker `0004`/`0009`/`0010`/`0011` und darf
 **nicht** direkt als Release gebaut werden. Kontrolle nach dem Apply:
+
+> ⚠️ **Aktueller Stand (2026-12-27, spät):** `work_release/` enthält
+> **noch den Diagnose-Patch `0004`** (Force-Logging, gebaut als
+> `BadazzFit_logtest.apk` für den Push-Test §4c.1). Vor einem Release
+> zwingend `patch -p1 -R -d work_release -i patches/0004-*.patch`
+> rückgängig machen **oder** `work_release/` neu aus frischem Decode +
+> `scripts/apply-patches.sh` erzeugen – danach Marker-Kontrolle!
 
 ```bash
 grep -rho "BADAZZFIX[^ ]* *[0-9]*\|BADAZZPROBE" work_release/smali*/ --include=*.smali | sort | uniq -c
@@ -842,7 +1050,7 @@ Signatur `CN=BadazzFit`.
 | Zifferblatt-Tab → Hub → Designer | ✅ `custom_dial_view` sichtbar, Vorschau gerendert |
 | Werkzeuge „Hintergrund" / „Zeiger" | ✅ Pages öffnen, 0 Crashes |
 | „Speichern und senden" | ✅ Bestätigungs-Dialog erscheint |
-| Push auf die Uhr | ⏳ nicht getestet (kein GATT-Handshake im Testlauf) |
+| Push auf die Uhr | ⚠️ getestet (2026-12-27, Diagnose-Build): Rahmen korrekt auf dem Wire, **Firmware antwortet nicht auf `0x16`** → §4c.1 |
 
 ### Veröffentlichung
 

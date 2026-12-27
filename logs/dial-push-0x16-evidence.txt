@@ -1,0 +1,98 @@
+================================================================
+ BadazzFit – Zifferblatt-Push (Hauptbefehl 0x16): Roh-Evidenz
+ Erfasst: 2026-12-27, Uhr SB1366HF / C1:6E:E4:48:06:00
+ Firmware 0.0.8, braceletType 10, platformCode 38010
+ Quellen: push4.log, push4b.log, reconn.log (+ fruehere Laeufe)
+================================================================
+
+--- 1. Der gesendete 16/03-Push-Rahmen (push4.log) ---------------
+12-27 20:36:04.802 D/Slog    (28553): 	命令发送 nextCommand 发送数据 BA  20  00  0C  00  D0  00  50  16  00  03  00  07  01  03  00  2A  2B  08  00  
+
+--- 2. Timeout nach 5 s (keine Antwort) -------------------------
+12-27 20:36:09.218 D/BLE     (28553): 连接超时：400 (4000ms)
+12-27 20:36:09.805 E/Slog    (28553): 	超时 无数据返回 下一条 BA  20  00  0C  00  D0  00  50  16  00  03  00  07  01  03  00  2A  2B  08  00  
+12-27 20:36:09.218 D/BLE     (28553): 连接超时：400 (4000ms)
+12-27 20:36:09.805 E/Slog    (28553): 	超时 无数据返回 下一条 BA  20  00  0C  00  D0  00  50  16  00  03  00  07  01  03  00  2A  2B  08  00  
+12-27 20:36:26.790 D/BLE     (28553): 连接超时：400 (4000ms)
+
+--- 3. davor: dial.bin wurde erzeugt ----------------------------
+12-27 20:36:04.218 D/Slog    (28553): 	自定义表盘数据: dialId 2259883658
+12-27 20:36:04.764 D/Slog    (28553): 	自定义表盘数据: setDialBG 144064
+12-27 20:36:04.777 D/Slog    (28553): 	自定义表盘数据: makefile fileHeadBytes 64, 98  B1  1E  96  4A  4B  44  5A  2A  2B  08  00  40  00  01  00  86  01  C2  01  8A  16  B3  86  FA  00  20  01  40  00  00  0
+12-27 20:36:04.797 D/Slog    (28553): 	输出dialPosition==0
+
+--- 4. BLE-Write wurde quittiert --------------------------------
+12-27 20:36:04.801 D/SlogLib_Tag(28553): 	   write TXchar - status=true
+12-27 20:36:04.802 D/SlogLib_Tag(28553): 	   onCharacteristicWrite: 写入成功 
+
+--- 5. Alle gesendeten 0x16-Frames (alle Logs) ------------------
+BA  20  00  05  00  6C  00  07  16  00  05  00  00  
+BA  20  00  05  00  6C  00  14  16  00  05  00  00  
+BA  20  00  05  00  6C  00  15  16  00  05  00  00  
+BA  20  00  05  00  6C  00  16  16  00  05  00  00  
+BA  20  00  07  00  AB  00  09  16  00  01  00  02  00  00  
+BA  20  00  07  00  AB  00  16  16  00  01  00  02  00  00  
+BA  20  00  07  00  AB  00  17  16  00  01  00  02  00  00  
+BA  20  00  07  00  AB  00  18  16  00  01  00  02  00  00  
+BA  20  00  0C  00  D0  00  50  16  00  03  00  07  01  03  00  2A  2B  08  00  
+
+--- 6. Zeitliche Timeouts in der Verbindungssequenz (reconn.log) -
+12-27 21:00:22.750  timeout: BA  20  00  05  00  6C  00  15  16  00  05  00  00  
+12-27 21:00:27.835  timeout: BA  20  00  07  00  AB  00  17  16  00  01  00  02  00  00  
+12-27 21:00:35.795  timeout: BA  20  00  0D  00  E5  00  26  0A  00  A0  00  08  05  1A  0C  1B  15  00  10  01  
+12-27 21:00:40.883  timeout: BA  20  00  0D  00  B5  00  28  0A  00  A0  00  08  08  1A  0C  1B  15  00  10  01  
+12-27 21:00:46.419  timeout: BA  20  00  0D  00  E8  00  2F  0A  00  A0  00  08  05  1A  0C  15  15  00  10  01  
+
+--- 7. BEWEIS: empfangene Frames mit Hauptbefehl 16 = 0 ---------
+  Treffer '主命令：16' ueber alle Logs: 0
+
+--- 8. Verteilung ALLER empfangenen Haupt-/Nebenbefehle ---------
+     57 0A/A4
+     53 0A/A2
+     43 0A/AE
+     41 0A/A3
+     24 0A/AC
+     15 04/41
+     15 02/20
+     12 12/09
+     12 12/02
+     12 04/60
+     12 02/48
+     12 02/34
+     12 02/2A
+     12 02/27
+     12 02/23
+     12 02/22
+     12 02/04
+     12 02/01
+     11 02/2F
+      8 0E/F1
+      8 02/41
+      8 01/13
+      4 83/01
+      4 0A/AB
+      4 0A/A5
+      1 A7/1B
+      1 02/EE
+
+--- 9. Wartezeit 16/01 (21:00:22.831 -> 21:00:27.835): RX-Bytes -
+  '接收到 Daten'-Events im Fenster: 0
+
+--- 10. Antwortmuster der Uhr auf ANDERE Befehle (zum Vergleich) -
+12-27 21:00:22.757 D/Slog    (15027): 	命令发送 nextCommand 发送数据 BA  20  00  05  00  D4  00  16  04  00  60  00  00  
+12-27 21:00:22.824 W/Oplayer (15027): 	 Receive BA  30  00  05  00  D4  00  16  04  00  60  00  00  
+12-27 21:00:22.824 D/Slog    (15027): 	主命令：04 副命令：60 此条数据的长度：13
+
+--- 11. Capability-Maske 02/41 (Fähigkeiten der Uhr) ------------
+设备功能返回：02  00  41  00  04  00  00  00  71  
+  -> oi/f.n() ist BIG-ENDIAN => long1 = 0x71 => Bit 7 (Dial-Support) = 0
+     (siehe MainActivity.q0() / 'isDeviceSupportDial')
+
+--- 12. Zifferblatt-Reiter: komplett leer (Screenshot 21:30) ----
+  Kein Katalog, keine Dials; nur 'Mein Design erstellen -
+  Zifferblatt antippen'. Dadurch auch kein Standard-Zifferblatt
+  als Vergleichstest moeglich.
+
+--- 13. Gesamtueberblick gesendete vs. beantwortete Hauptbefehle -
+  gesendet : 0A  02  04  0E  01  12  16  83
+  empfangen: 0A  02  04  0E  01  12  83 (+ A7, 83)  --  0x16 FEHLT

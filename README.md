@@ -6,7 +6,8 @@ entbloateten, umgebrandeten App **BadazzFit** (`com.badazz.fit`).
 
 > **Alle technischen Erkenntnisse dieser Session stehen in [`AGENTS.md`](AGENTS.md).**
 > Lies zuerst dort – insbesondere Abschnitt 4 („Bildschirmzeit"),
-> Abschnitt 4c („Eigener Zifferblatt-Designer") und Abschnitt 6
+> Abschnitt 4c („Eigener Zifferblatt-Designer"), Abschnitt 4c.1
+> („Warum der Push scheitert") und Abschnitt 6
 > (Fallstricke beim Debuggen).
 
 ## Status
@@ -16,7 +17,7 @@ entbloateten, umgebrandeten App **BadazzFit** (`com.badazz.fit`).
 | Entbloat + Rename Stage 1 | ✅ |
 | Wetter-Sync-Hang | ✅ (`patches/0001`) |
 | Bildschirmzeit 10 s einstellbar | ❌ **firmwareseitig nicht erreichbar** – alle drei Kanäle geprüft (`AGENTS.md` §4) |
-| Eigenes Zifferblatt | ✅ **Designer funktioniert** (`patches/0012`–`0015`) – Push auf die Uhr noch zu testen |
+| Eigenes Zifferblatt | ⚠️ **Designer funktioniert** (`patches/0012`–`0015`), **Push firmwareseitig nicht möglich** – die Uhr antwortet nie auf Hauptbefehl `0x16` (`AGENTS.md` §4c.1) |
 | Debloat Stage 2 (Huawei/GMS/Firebase) | ⏳ |
 | Eigene App auf extrahierten BLE-Libs | ⏳ |
 
@@ -45,5 +46,7 @@ java -jar tools/apktool.jar d -f -o work_release ~/Downloads/BadazzFit.apk
 scripts/build.sh work_release BadazzFit.apk   # build + zipalign + sign + install
 ```
 
-> ⚠️ `scripts/apply-patches.sh` läuft auf diesem Host nicht (GNU patch ohne
-> `-q`) – die Patch-Schleife aus `AGENTS.md` §9 nutzen.
+> ℹ️ `scripts/apply-patches.sh` ist seit 2026-12-27 lauffähig (kein `-q`,
+> `--no-backup-if-mismatch`, Default-Baum `work_release`) und wurde gegen
+> einen frischen Decode getestet → byte-identisch zum Release-Baum.
+> Details: `AGENTS.md` §9.
