@@ -948,6 +948,9 @@ Damit ist **`device_support_dial` strukturell immer `FALSE`** (nur
 5. Ggf. Capability-Flag auch in `UniversalSettingsActivity` (Zeile ~392,
    `xi/d.p`) erzwingen, falls die Zeile dort gebraucht wird.
 6. Langfristig: eigene App auf den extrahierten Sifli/CRP/KCT-Bibliotheken.
+7. **BLE-OTA-Pipeline** (neu, ab 2026-12-28): OTA-Paket selbst bauen und
+   ohne App-Server auf die Uhr pushen → **§10** (Termux-Session; PC-Handoff
+   dort dokumentiert).
 
 ---
 
@@ -1061,3 +1064,1290 @@ gh release create vX.Y.Z BadazzFit_vX.Y.Z.apk \
 ```
 
 Git-Zugang über `gh`: `git config --local credential.helper "!gh auth git-credential"`.
+
+---
+
+## 10. BLE-OTA-Pipeline ohne App-Server (Termux-Session, ab 2026-12-28)
+
+> **Vertrag für beide Sessions:** Die schwere Analyse/Bauarbeit läuft in
+> dieser Session **auf Termux (Xiaomi sweet, rooted via KernelSU)**.
+> Alles, was zwingend den **Linux-PC** braucht, steht in **§10.7 PC-Handoff**
+> – der PC-Agent führt genau diese Schritte aus, keine anderen.
+
+### 10.1 Ziel (Scope dieser Phase)
+
+**Pipeline beweisen, keine eigene Firmware:**
+
+1. OTA-Pakete offline vorbereiten (T1-Ergebnis: für `braceletType 10` eine
+   **rohe `.bin` mit `_V<version>.bin`-Namen**; SiFli-`imgtoolv37.py` nur
+   als Fallback, falls T2 ein anderes Routing zeigt),
+2. über die App (10-Tap-Dateieinstieg, §10.3a) **ohne App-Server** auf die
+   Uhr pushen,
+3. erstes Flash **ausschließlich mit unverändertem Vendor-Image**
+   (Byte-Identität, Uhr muss danach normal laufen).
+
+Eigenständiger SiFli-SDK-Firmware-Build (Screen-Timeout-Hack etc.) ist
+ausdrücklich **nicht** Teil dieser Phase – s. §10.5 Risiken.
+
+### 10.2 Umgebungen & Pfade
+
+| | Termux (Handy, sweet) | Linux-PC (Arch) |
+|---|---|---|
+| Rolle | **Hauptarbeitsumgebung** dieser Phase | nur Handoff-Schritte §10.7 |
+| Werkzeuge | JDK 21, Python 3.14, git 2.98, **jadx 1.5.7**, **tshark 5.0.1**, aapt2 2.20, apksigner 0.9 (alle `pkg`) | wie §2 (jadx, apktool, build-tools 34, adb, gh) |
+| Repo-Clone | `~/badazzfit-ota/BadazZfit` | `~/badazzfit-work` (Decode-Bäume) |
+| SiFli-SDK | `~/badazzfit-ota/SiFli-SDK` (sparse, nur `tools/secureboot/`) | – |
+| Keystore | **nicht vorhanden** → §10.7 Schritt 1 | `~/Downloads/badazzfit.keystore` |
+| APK | `pm path com.badazz.fit` → `/data/app/~~oDSHiSGs_9sEgurTFGcDmw==/com.badazz.fit-MoDbuckousSo5NXFJmr3jw==/base.apk` (98 798 299 B, installiert 2026-12-27 20:08) | `~/Downloads/BadazzFit.apk` / XAPK |
+| jadx-Ausgabe | `~/badazzfit-ota/decompile/` (`classes{3,4}.dex` → `out3/`, `out4/`) | – |
+| BLE | App + HCI-Snoop (Root) | adb-Logs wie §6 |
+
+**Termux-Besonderheiten:**
+- `bluez`/`gatttool` **existieren nicht** in den Termux-Repos → keine
+  direkte GATT-CLI. BLE-Beobachtung läuft über **HCI-Snoop** (§10.6 T2)
+  oder über die App selbst.
+- `#!/usr/bin/env`-Shebangs von GitHub-Release-Zips brechen in Termux
+  (`/usr/bin/env` existiert nicht) → **immer die `pkg`-Variante** nehmen
+  (jadx ging so; jadx-1.5.1-Zip wurde verworfen).
+- apktool = JAR, läuft mit Termux-JDK; `aapt2`/`apksigner` sind als
+  Termux-Pakete vorhanden → **Release-Builds sind prinzipiell hier möglich**
+  (kein PC nötig), sofern das Keystore vorliegt (§10.7.1).
+
+### 10.3 Befunde (read-only, 2026-12-28, `strings` auf den DEXen der installierten APK)
+
+**A – Die App enthält den Standard-SiFli-DFU-Stack:**
+
+| Fund | Bedeutung |
+|---|---|
+| `ctrl_packet.bin` | App kennt das **SiFli-Standard-Paketformat** (ctrl_packet + `out*.bin`) |
+| `com.sifli.siflidfu.action.NOR_V1` / `NOR_V2` / `NAND` (+ `EXTRA_IMAGES`, `EXTRA_DFU_STATE`, …) | offizieller SiFli-DFU-SDK-Client |
+| `com.crrepa.ble.ota.sifli.SifliDfuController` | CRP/Moyoung-Wrapper (**crrepa = moyoung**, `com.crrepa.*` und `com.moyoung.*` existieren parallel) |
+| `com.sifli.ezipmy.sifliEzipUtil` | ezip/zlib-Decompression der Pakete |
+| `getOtaFile call startOta`, `setOtaFilePath`/`getOtaFilePath`, `OTAParam{otaFilePath='…` | **lokaler Datei-Pfad wird bereits im Code unterstützt** |
+| `ActivityResultContracts$OpenDocument` | Datei-Picker existiert in der App (Verdrahtung auf FirmwareUpdate noch zu prüfen, §10.6 T1) |
+
+**B – Gegenläufig der Server-Pfad (Quellen für `fwUrl`/`downloadUrl`):**
+
+```
+https://api.moyoung.com/v2/upgrade/factory      ← vermutlich Vendor-OTA
+https://api.moyoung.com/v2/upgrade/beta
+https://otaserver.sigl.com.cn/php/sdkstatus
+http://fitcloud.hetangsmart.com/public/checkVersion
+http://download.keeprapid.com/apps/smartband/keepfit/fwupdater/
+/location/v1/getFileDownloadUrl
+```
+
+**C – Die App enthält vier parallele DFU-Stacks** (unserer ist noch nicht
+live identifiziert – nur Sifli ist wegen §2/README plausibel):
+
+| Stack | Erkennungsmerkmale |
+|---|---|
+| **Sifli (CRP)** | `SifliDfuController`, `siflidfu`, `SiFli_DFU`, `com.sifli.ezip` |
+| Jieli | `JieliDfuController`, `com.jieli.jl_bt_ota`, `libjl_ota_auth.so` |
+| KCT | `com.kct.bluetooth.KCTDFUService`, `kctUndoneDFUFilePath` |
+| Realtek | `com.realsil.sdk.dfu`, `libRtkAesJni.so` |
+| (plus inaktiv:) HTS | `com.htsmart.wristband2.dfu.*` |
+
+**D – Einstiegs-UI:** `com.oplayer.orunningplus.function.firmware.FirmwareUpdateActivity`
+(`activity_firmware_update`).
+
+### 10.3a T1-Ergebnisse (jadx auf `classes3/4.dex`, 2026-12-28) – maßgeblich
+
+> **Korrigiert die bisherige Sifli-Annahme.** Der Live-OTA-Pfad für unseren
+> MU-SW-12 (`braceletType 10`) ist **PXI („原相平台"), nicht SiFli-DFU**.
+
+**1 – Lokaler Datei-Einstieg: JA, versteckt – ABER zweistufig (Korrektur T2)**
+
+Die Geste ist **nicht** „10× auf den Check-Button". Es gibt **mehrere
+verschmolzene Click-Listener** (jadx-`firmware.d`, synthetischer Switch):
+
+| View (Binding) | Was passiert | Synthet. Case |
+|---|---|---|
+| `b.a` = `iv_back` | Zurück | case 0 |
+| **`o` = `tv_tip`** (Text unten) | **4× Tippen in <1 s** (Ringpuffer w=4, Fenster x=1000 ms) → **`iv_right` (`add_photo`) wird eingeblendet** | case 1 |
+| `a` = `bt_firmware_check` (Button) | normaler Versions-Check | case 2 |
+| **`b.f` = `toolbar_title`** | **nur wenn `TEST_KEY_VALUE` gesetzt:** Listener registriert; **10× Tippen** (Zähler `s`, Reset bei Abstand >1500 ms) → `GET_CONTENT "*/*"` | **default** |
+
+**Ohne `TEST_KEY_VALUE` gibt es KEINEN Pfad zu `GET_CONTENT`** (die
+default-Zweige der anderen Listener sind mit their synthetischen Index
+unerreichbar). Das „Datei-Picker-Symbol, das nicht öffnet" war der
+**`add_photo`-Icon-Blend aus case 1** – der hat **keinen Click-Listener**
+(reenable only).
+
+`TEST_KEY_VALUE`:
+- normal über `KeyCheckActivity` (Server-Validierung, `type=="0"`),
+  erreichbar über **About-Seite** (mehrfaches Schnelltippen → KeyCheck);
+- **Root-Weg (genutzt 2026-12-28):** App force-stop →
+  `shared_prefs/OSport_config.xml` → `<string name="TEST_KEY_VALUE">…`
+  einfügen → App neu starten. (Pref-File = `OSport_config`, unverschlüsselt
+  für Package `com.badazz.fit`, siehe `z3` case 15.)
+
+Danach: Firmware-Seite → **10× schnell auf den Toolbar-Titel**
+(oberer Seitenmitte-Text) → Datei-Picker.
+
+Ablauf `T(path, true)` → Bestätigungsdialog (`firmware_find_new_version`)
+→ `o.onOkClick()`: lokal vorhanden → `V(path)` direkt (kein Download); sonst
+`DownloadUtil.download(str, ...)`.
+`V` → Coroutine → `t.N(context, filePath, …)` → Log
+`updateFirmware <typ> <path>` → `tVar.updateFirmware(context, str, …)`.
+
+**2 – Manager-Routing (`t.o()`, t.java ~1798)**
+
+| `deviceType` (Realm `f()`) | Manager |
+|---|---|
+| `DEVICE_OPLAYER` ← unsere App-Familie | **`p5`** (`a3.h()`) |
+| `DEVICE_CRP` | `b1` (Jieli-DFU!) |
+| `DEVICE_FUNDO`/`YC`/`FITCLOUD`/… | `i4`/`x5`/`x3`/… |
+
+**3 – `p5.updateFirmware` (p5.java:6418) schaltet auf `braceletType`
+(`DeviceInfoModel.d()`, Realm-Feld `braceletType`):**
+
+| `braceletType` | Log | Implementierung |
+|---|---|---|
+| `"0"` | nordic | `i0()` (Nordic OplayerDfuService) |
+| `"6"` | 原相平台6 | `k0()` → `wl.a(1)` / `xl.*`, Service **FF00**, Char **FF01+FF02**, objektbasiert, auf 128 B gepadded |
+| **`"10"`** ← **unser Wert** | **原相平台** | **`j0()` → `wl.a(0)` / `hu.p.c()`, Service `0000FF00-…`, Char `0000FF01-…` (write+notify), Legacy-Fast-Write** |
+| `"20/21/22"` | 锐域 (RTK) | `l0()` |
+| `"100/101"` | 杰理 (Jieli) | `e()` + `FileInputStream` |
+| sonst | `未知主板类型` | – |
+
+**4 – `j0()` im Detail (Paketanforderung)**
+
+- `wl.e.h`: `c="FF00"`, `d="FF01"`, `f=20`, `a=10` (Sleep ms/Chunk), `b=10`.
+- **Dateiname muss `_V<version>.bin` enthalten** → Version = Text zwischen
+  `_V` und `.bin` (max. 10 Zeichen, sonst Kürzung); fehlt → Version `"A.N.D"`.
+- Ganze Datei wird als roher `byte[]` gelesen (`r0.s0`, **kein Entpacken**,
+  **kein Signing, kein ctrl_packet**).
+- CRC = **16-bit additiver Checksum** über alle Bytes (`wl.e.b()`, Log
+  `CRC ==> PxiBleOTAhelper`).
+- Eigene GATT-Verbindung: `connectGatt(ctx, false, wl.a, 2)` nach 2 s Delay
+  (`a4`), `wl.b.A=true` (OTA-Modus-Flag), Main-Connection wird vermutlich
+  vorher runtergefahren (`a3.a().b(false)`).
+- Ablauf: Connect → Discover → Service/Char suchen → `requestMtu(512)` →
+  `onMtuChanged` → `hu.p` (synthetischer Runnable, `case 25`) → `c()`.
+
+**5 – PXI-Protokoll (Legacy-Pfad `hu.p.c()`, braceletsType 10)**
+
+| # | Befehl (Byte0) | Payload | Erwartete Antwort |
+|---|---|---|---|
+| 1 | `0x27` (39) | `{39, filelen_le32, 0, "Ver.NCheck"}` (16 B, write WITH response) | `[2]==39`; `[3]==0 && [4]==1` → neuer Pfad (`wl.b.l=true`), sonst **Legacy**; `[17]`=Status (1=OK, 2=OOB, 3=illegal, 4/5=…) |
+| 2 | `0x10` (16) | `{16, 0}` | `[2]==16, [3]==0` |
+| 3a | `0x24` (36) | `{36, 0}` (write WR) | `[2]==36, [5]==0`; `[3..4]`=u16 (MTU/Flashbasis → `wl.d.g`) |
+| 3b | `0x19` (25) | `{25, 0, addr…, sectorcount_le16}` **oder** | `[2]==25` |
+| 3c | `0x16` (22) | `{22, 0}` Full-Erase + 4 s Sleep, wenn Basis==0 | `[2]==22` |
+| 4 | `0x21` (33) | `{33, 9, 0,6, 0,100, 0,44, 1}` ConnectionUpdate (write WR) | `[2]==33` |
+| 5 | `0x11` (17) | `{17, 4, flashaddr_le32}` Set FW info | `[2]==17` |
+| 6 | `0x20` (32) | `{32, remaining_le32}` Fast-Write-Set | `[2]==32` |
+| 7 | – | **Rohdaten-Chunks** (write NO-RESP), Chunk = `min(((MTU-3)/4)*4, 504)`, Sleep `wl.e.a`=10 ms, Progress `what=8` | – |
+| 8 | Read | – | `[2]==0x17` (23) = FW_WRITE-ACK |
+| 9 | `0x18` (24) | `{24, filelen_le32, crc16_le}` | `[2]==24` |
+| 10 | `0x22` (34) | `{34, 0}` MCU-Reset (write NO-RESP) + 3 s | – |
+
+- Acks: `wl.d.a(cmd, resp)` prüft `resp[2]==cmd && resp[3]==0`
+  (bei Cmd 36 stattdessen `resp[5]==0`); Fehler → `disconnect()` +
+  UI-Error (`PXI OTA … Fail`).
+- Notifications auf FF01: `0x17`/`0x18`/`0x25` (prn/upgrade/obj_create).
+- Retransmit-Timer `wl.c` alle 1000 ms nach Ver.NCheck.
+- Neuer Pfad (nur wenn Antwort `[4]==1`): Objekt-Model
+  `{0x25, index_le32, size_le32}` create → Write → `{0x24, len, crc,
+  version}` → `{0x29, 2}` upgrade (siehe `xl/a.java`).
+
+**6 – Sifli-Stack: tot / nicht für uns**
+
+- `com.crrepa.ble.ota.sifli.SifliDfuController` ist in **keinem** der 5
+  DEXe als Klasse definiert (nur ein toter Type-Descriptor in `classes2`).
+- Kein `com.sifli.siflidfu.*`-Service im Manifest; `NOR_V2`-Strings nur
+  in toten Konstanten.
+- `SiFli_DFU`-String lebt nur im **KCT**-Stack (`BluetoothLeDevice` –
+  Device-Name-Filter für KCT-DFU-Modus), nicht in unserem Pfad.
+- `imgtoolv37.py`/ctrl_packet bleiben für **T3 nur relevant, falls**
+  `braceletType`/`deviceType` im Live-Test anders ausfallen (§10.5 T2).
+
+**7 – Bereits verifiziert (Prefs `shared_prefs/OSport_config.xml`, Root, 2026-12-28)**
+
+| Prefs-Key | Wert | Bedeutung |
+|---|---|---|
+| `sport_model_device` | **`DEVICE_OPLAYER`** | Manager-Routing → **`p5`** bestätigt |
+| `sport_mode_last_platform_code` | **`38010`** | `platformCode` (passt §2) |
+| `reported_device_mac` / `firm_forced_update_flagC1:6E:E4:48:06:00` | `C1:6E:E4:48:06:00` | Watch-MAC |
+| `oplayer_device_pair` | `false` | Pairing-Flag separat (Realm hält Bind-Status) |
+
+**8 – Offen / zu verifizieren in T2 (Live)**
+
+- `braceletType` aus Realm (`oplayerKotlin.realm` ist **verschlüsselt**,
+  nicht per `strings` lesbar) → via App-Log
+  (`手表平台号`/`updateFirmware`) oder HCI-Capture bestätigen; Annahme `"10"`
+  aus §2.
+- Welche Views genau den 10-Tap tragen (Layout `activity_firmware_update`,
+  Binding-Felder `a`/`b.f`) – praktisch: Hauptbutton der Firmware-Seite.
+- Ob Ver.NCheck bei Stock-Firmware `[4]==1` (neuer Pfad) liefert – bestimmt
+  Legacy vs. Objekt-Modus.
+- Ob die App vor `j0()` die Main-Connection wirklich trennt (OTA =
+  zweite Verbindung zur gleichen MAC).
+- HCI-Snoop: `persist.bluetooth.btsnooplogmode=full` gesetzt; Logfile
+  erscheint nach Bluetooth-Restart unter
+  `/data/misc/bluetooth/logs/btsnoop_hci.log` (aktuell leer).
+
+### 10.4 Paket-Format & Werkzeuge (bereitgestellt 2026-12-28)
+
+> **Achtung (T1):** Für `braceletType 10` ist das SiFli-Format
+> (`imgtoolv37` → `ctrl_packet.bin`+`out*.bin`+zip) **nicht** der
+> Live-Pfad. PXI erwartet eine **rohe `.bin`** mit `_V<version>.bin` im
+> Namen. SiFli-Befehle unten bleiben als Fallback dokumentiert, falls T2
+> ein abweichendes Routing zeigt.
+
+```bash
+# Paket bauen (läuft auf Termux):
+cd ~/badazzfit-ota/SiFli-SDK/tools/secureboot
+python imgtoolv37.py gen_dfu \
+  --img_para app 16 0 \
+  --key=s01 --sigkey=sig --dfu_id=1 \
+  --hw_ver=51 --sdk_ver=7001 --fw_ver=1001001 --com_type=0
+# → ctrl_packet.bin + outapp.bin  →  in ota/ legen → zip (ota_*.zip)
+# Keys: ./sifli02/{s01.bin,sig_hash.bin,sig_pri.pem}  (Default; greifen nur,
+# wenn der Hersteller keinen eigenen Efuse-Key programmiert hat)
+# Weitere Referenz: dfu_bin_generate37.py, download_ble.py (BLE-Transfer
+# ohne App), ble_serial.py, ftab/ (Flash-Tabellen)
+```
+
+SiFli-Regeln (aus Doku, maßgeblich):
+- OTA kann **`ftab`/`bootloader`/`ota_manager` nicht updaten** (nur app/res/font/root).
+- Paket ist signiert+verschlüsselt; falscher Key → Gerät antwortet
+  **error 09 `DFU_ERR_CONTROL_PACKET_INVALID`** (kein Brick).
+- laufende OTA → error 10 `DFU_ERR_OTA_ONGOING`.
+- `img_para`-Flags: `16` = compress, `0` = plain; Image-IDs: hcpu/app=0,
+  res=3, font=4, root=5, ota_manager=6.
+
+### 10.5 Phasenplan und Status
+
+| Phase | Inhalt | Status |
+|---|---|---|
+| **T0** | Termux-Tooling, Repo-Clone, SiFli-SDK-sparse, jadx | ✅ 2026-12-28 |
+| **T1** | OTA-Pfad in der App sezieren: `FirmwareUpdateActivity`, `SifliDfuController`, wer ruft `setOtaFilePath` auf, gibt es einen sichtbaren Datei-Einstieg? Ggf. Patch `0016-ota-local-file` | ✅ 2026-12-28 → Ergebnisse **§10.3a**: 10-Tap-Dateieinstieg gefunden (**kein Patch nötig**), Pfad = PXI `FF00/FF01`, Paket = rohe `_V….bin`, Sifli-Stack tot |
+| **T2** | Live-Sicht **ohne** App-Logging: HCI-Snoop erzwingen (Root, `persist.bluetooth.btsnooplogmode=full`), Firmware-Update-Seite öffnen, **nicht bestätigen**; aus dem Capture: DFU-Service-UUID, `dfuTy`, welche API die App fragt, ob ein Vendor-`downloadUrl` kommt (`tshark`) **+ 10-Tap mit Dummy-`.bin` testen, Realm-Werte (`deviceType`/`braceletType`) mit Root lesen, PXI-Handshake (`Ver.NCheck`) mitschneiden** | ✅ 2026-12-29 – **Handshake live ausgeführt und dekodiert** (eigene GATT-Brücke statt HCI-Snoop, §10.12); Realm-Werte aus §10.11 (`braceletType=10`, `platformCode=38010`); 10-Tap-Dummy noch offen |
+| **T3** | Ziel-Image besorgen: Vendor-OTA-URL aus T2 → Paket herunterladen → entpacken → **je nach T2-Ergebnis:** (a) PXI: Roh-`.bin` mit korrektem `_V…​.bin`-Namen versehen, CRC16 prüfen; (b) SiFli-Fallback: `imgtoolv37.py` neu packen. **Fallback:** kein Vendor-Paket → nichts flashen → UART-Dump (§10.7) | ⏳ – **Server/Netz erschöpft 2026-12-29, siehe §10.10** |
+| **T4** | Push ohne Server: **(a) 10-Tap → GET_CONTENT → `_V….bin`** (Hauptweg, in App schon vorhanden) → (b) ggf. `otaFilePath`-Patch → (c) `fwUrl`-Interception (Root) → (d) SDK `download_ble.py` (nur SiFli-Fallback). **Flash-Regel:** erstes Flash nur mit unverändertem Vendor-Image | ✅ **(a) bewiesen 2026-12-29, §10.13** – 10-Tap→SAF→Cache→`updateFirmware`→`j0` live gelaufen; GATT/Handshake separat in §10.12. Pipeline ohne Server **komplett**, nur T3-Image fehlt. (b)(c)(d) entfallen/nicht nötig |
+| **T5** | Ergebnisse hier nachtragen, Patches ins Repo, Commit | ⏳ |
+
+### 10.6 Reihenfolge-Aufrufe (Termux)
+
+```bash
+# T2 – HCI-Snoop an (Root nötig; KernelSU → tsu/su):
+su -c 'setprop persist.bluetooth.btsnooplogmode full'
+su -c 'settings put secure bluetooth_hci_log 1'   # falls vorhanden
+# Reboot, App verbinden, Firmware-Update öffnen, dann:
+# Snoop-Datei: /data/misc/bluetooth/logs/btsnoop_hci.log
+# (Root-Lesegang; nach /sdcard/Download kopieren und tshark auswerten)
+tshark -r btsnoop_hci.log -Y 'btatt' -T fields -e frame.number -e btatt.opcode -e btatt.handle 2>/dev/null | head
+
+# T1 – relevante Klassen einzeln dekompilieren (nicht die ganze 98 MB):
+APK=$(pm path com.badazz.fit | head -1 | cut -d: -f2)
+jadx -d ~/badazzfit-ota/decompile --single-class \
+  com.oplayer.orunningplus.function.firmware.FirmwareUpdateActivity "$APK"
+# … analog SifliDfuController etc. (Klassennamen aus §10.3)
+```
+
+### 10.7 ⚠️ PC-HANDOFF – nur für den Linux-PC-Agent
+
+> **Wann:** (1) wenn das Keystore für einen App-Patch gebraucht wird,
+> (2) wenn ein Termux-Build zu langsam/scheitert, (3) für den UART-Weg
+> (`sftool`, USB-Serielladapter am PC deutlich angenehmer), (4) wenn ein
+> Vendor-Image anderswoher besorgt werden muss (PC-Netz/XAPKs).
+> **Alles andere bleibt in Termux.** Der PC-Agent dokumentiert seine
+> Ergebnisse, indem er **§10.3–10.5 aktualisiert** – nicht eigene
+> Parallel-Abschnitte erfinden.
+
+**10.7.1 Keystore nach Termux kopieren (Voraussetzung für App-Patch/Build):**
+
+```bash
+# am PC:
+scp ~/Downloads/badazzfit.keystore sweet:/data/data/com.termux/files/home/badazzfit-ota/
+# oder: adb push ~/Downloads/badazzfit.keystore /sdcard/Download/
+# in Termux dann nach ~/badazzfit-ota/ holen; Passwort: badazz (§2)
+```
+
+**10.7.2 App-Patch `0016-ota-local-file` (falls T1 zeigt, dass kein
+Datei-Einstieg existiert) – am PC:**
+
+```bash
+cd ~/badazzfit-work
+# frischer Decode, Shipping-Patches 0002,0003,0006,0007,0008,0012..0015
+# (Rezept §9), DANN 0016 anwenden:
+patch --no-backup-if-mismatch -p1 -N -d work_release -i ~/badazzfit-work/patches/0016-ota-local-file.patch
+scripts/build.sh work_release BadazzFit_ota_local.apk
+# Marker-Kontrolle §9 beachten; 0016 trägt eigenen Marker BADAZZFIX 0016
+```
+
+**10.7.3 Vendor-Image vom PC besorgen (Fallback, falls Handy-Serverzugang
+scheitert):**
+
+```bash
+# 1) API-Endpunkt aus §10.3 B mit den Geräteparametern aus dem Snoop (T2)
+#    replayen (curl) und die downloadUrl extrahieren.
+# 2) Oder: OTA-Check der Original-MSmartfit am PC-Emulator/Handy mit
+#    Charles/mitmproxy mitschneiden.
+# 3) Ergebnis: Vendor-ota_*.zip → nach Termux:
+scp vendor_ota.zip sweet:/data/data/com.termux/files/home/badazzfit-ota/
+```
+
+**10.7.4 UART-Weg mit `sftool` (nur wenn BLE-OTA scheitert oder ein
+echtes Flash-Backup nötig ist):**
+
+```bash
+# am PC (Rust/Cargo):
+cargo install --git https://github.com/OpenSiFli/sftool
+# Verkabelung: DBG_TX0/DBG_RX0 → USB-Seriell, 3.3 V, shared GND
+# IMMER zuerst dumpen:
+sftool -c SF32LB52 -m nor -p /dev/ttyUSB0 read_flash dump.bin@0x10000000:0x00800000
+# Chip-Typ vorher raten/ermitteln (SF32LB52x ist die typische Band-Familie);
+# Adressen aus dem Dump/ftab bestätigen, NICHT blind schreiben.
+```
+
+**10.7.5 Schwerer Decode/Build am PC,** falls Termux an Grenzen läuft:
+identisch zu §2/§9 – aber **Patch `0016` (falls vorhanden) mit übernehmen**
+und das Ergebnis (APK-Pfad, SHA-256) in §10.5 nachtragen.
+
+### 10.8 Harte Grenzen / Risiken (unverändert, maßgeblich)
+
+| Risiko | Folge | Gegenmaßnahme |
+|---|---|---|
+| Vendor-Server liefert kein OTA mehr (Phase T3) | kein Ziel-Image → **nicht flashen** | UART-Dump (§10.7.4) oder Abbruch mit Doku |
+| Efuse mit proprietärem Key programmiert | error 09, Paket abgelehnt | kein Brick; nur UART-Weg bleibt |
+| Kein `ota_manager` im Watch-Flash | BLE-OTA prinzipiell unmöglich | UART |
+| Kein Flash-Backup ohne UART | Brick-Gefahr bei falschem Image | **Regel: erstes Flash nur mit unverändertem Vendor-Image; nie ein selbst „getestetes" Roh-Image** |
+| Vier DFU-Stacks in der App | falscher Stack gewählt → sinnlose Tests | T2 bestimmt live die UUID/das Protokoll |
+
+### 10.9 Ausschlussliste (bewusst NICHT in dieser Phase)
+
+- Eigener SiFli-SDK-Firmware-Build (braucht Board-Config, Flash-Map,
+  Display-Treiber 390×450) – erst nach bewiesener Pipeline.
+- Flashen von `ftab`/`bootloader`/`ota_manager` – von der OTA unmöglich.
+- Änderung der `sifli02`-Default-Keys – nur bei nachgewiesenem Efuse-Custom-Key.
+
+### 10.10 Server-/Netz-Analyse & negatives Suchergebnis (2026-12-29, Termux)
+
+**Ergebnis: Für `adapterID 38010` existiert auf keiner erreichbaren Quelle ein
+Firmware-Eintrag. Kein Vendor-`.bin` beschaffbar – T3 blockiert.**
+
+**10.10.1 Exakter Request-Replay** (aus `CommonServerParameter.getValueMap()` /
+`getCrcValueMap()` + `vl/a.java`; `ver`/`deviceType`/`platformCode`/`testKey` sind
+**nur Log-Labels**, keine Form-Felder):
+
+```
+POST https://dserver.sigl.com.cn/api/checkUpdate.php
+Content-Type: application/x-www-form-urlencoded
+UUID=654c69e02638f6bf&phoneModel=2209116AG&phoneOSVersion=16
+&btaddress=C16EE4480600&btdevice=SB1366HF&adapterID=38010&protoID=0
+&FIID=eU-RJlvITgC5gflGo1khF6&lang=de&clientType=1&apppkg=com.badazz.fit
+&appver=26080702&healthconnect=4&triggered_by=user
+&time=<unix>&crcKey=<crc32_hex(apppkg+time+"Fr13ND?y")>
+&curVersion=<version>&key=<TEST_KEY_VALUE|leer>
+```
+`otav2_url` (Remote-Config) = `https://dserver.sigl.com.cn/api/`.
+
+**10.10.2 Negativ-Beweise (alle 2026-12-29):**
+
+| Variante | Ergebnis |
+|---|---|
+| `curVersion` ∈ {0.0.0, 0.0.1, 0.0.8, 0.0.9, 1.0.0, 0, 9.9.9, ""} | `version` wird **immer echo't**, `needUpdate=false`, `errorMsg="FW up-to-date"`, `filePath=null`. `curVersion=""` → HTTP 500. |
+| **adapterID-Sweep 0–499 + 38000–38149 + {3147907, 65535, 99999}** (`curVersion=0.0.0`, 653 Probes) | **0 Treffer** (0× `needUpdate=true`, 0× `filePath`, 0× `version≠curVersion`) → kein Firmware-Record in diesem ID-Raum |
+| `apppkg` ∈ 16 Varianten (`com.badazz.fit`, `com.oplayer.orunningplus`, `com.sigl.msmartfit`, `com.krippl.msmartfit`, …) | immer 200 + Echo (früher „falsches apppkg → 204" galt für andere Routen) |
+| `key` ∈ {leer, `local_ota`, `SV01`, `test`, `admin`, `ota`, …} auf `checkUpdate` | kein Unterschied |
+| `checkKey`/`check-key` mit 11 Kandidaten | immer `{"type":"1","msg":"KEY is invalid"}` – **kein hartkodierter Test-Key in APK/Remote-Config** |
+| Hosts `otaserver`, `tserver`, `strava` (`/api/checkUpdate`, `/api/check-update`, `/checkUpdate.php`) | identisches Echo-Verhalten bzw. 204/404; **kein openapi/docs auf otaserver** |
+| Statische Pfade `/firmware/ /files/ /ota/ /download/ /static/firmware/` auf dserver + otaserver | überall 404 |
+| `docs.sigl.com.cn` FAQ/Usermanual | nur App-Bedienhinweise, **kein Firmware-Download-Link** |
+| Web/GitHub/APK-Asset-Suche (frühere Session) | ohne Treffer |
+
+**10.10.3 Infrastruktur-Befunde (brauchbar, auch ohne Firmware):**
+
+- `dserver.sigl.com.cn/openapi.json` → **„OTA Server APIs 1.0.0", 120 Pfade**
+  (lokal gesichert: `…/usr/tmp/opencode/dserver_openapi.json`). OTA-relevant:
+  `/api/checkUpdate`, `/api/check-update`, `/api/otaupdate` (→ 204),
+  `/api/checkKey`, `/api/check-key`, `/api/return-update-state`,
+  `/api/fwUpgradeFailures`, `/api/sdkstatus`, `/api/sport-mode-get-bin`,
+  `/api/v1/devices` (→ 401, JWT). Schemen: `FirmwareStatisticsResponse`,
+  `SdkStatusData`. **Keine Download-/Datei-Route.**
+- `synservers` (Remote-Config) = `otaserver, docs, dserver, tserver, strava .sigl.com.cn`.
+- **keeprapid-Firmwarepfad** (nur keepfit, `braceletType 4`, **nicht** OPLAYER):
+  `http://download.keeprapid.com/apps/smartband/keepfit/fwupdater/<zh|en>/<modell>/update.json`
+  (`com/sxr/sdk/ble/keepfit/service/Ota.java:87`). Server lebt (403 = Verzeichnis,
+  404 = fehlende Datei); `oplayer`/`orunningplus`-Pfade → 404. Braucht
+  **productCode**, das der OPLAYER-Pfad nie liefert.
+  Andere keeprapid-Hosts: `api.keeprapid.com:8081/ronaldo-gearcenter`,
+  `openapi.keeprapid.com/developer` (SDK-Validierung, kein Katalog).
+- `otaserver.sigl.com.cn/otav2/uploadsD/…` = statischer Asset-Baum
+  (z. B. `…/FAQ_LINKS/faq_menu_icons/oplayersmartlife/*.webp` → 200).
+  **Verzeichnis-Brute-Force unbrauchbar:** nginx liefert unter `/otav2/` fast
+  überall 403, also nicht discriminativ.
+- `AppNotificationModel.FaqLinksMessage` / `faq_links_url` → derselbe `uploadsD`-Baum.
+- Kein `.bin` im App-Dateisystem (nur `files/DialDesign/*/dial.bin`, Zifferblätter);
+  kein Firmware-Cache.
+- Realm `oplayerKotlin.realm` (2.6 MB) / `oplayer.realm` (69 KB) **verschlüsselt**;
+  Key-Ableitung `hi/a.java:120–134`: 64 B = `"com.oplayer.comm"`×4, Fallback
+  `"com.oplayer.comm"`+`"0"×48`. Enthält u. a. `FirmwareUpdateTimeModel`
+  (`firmwareId`, `filePath`, `version`, `whatsnew`) – wird aber bei jedem
+  `checkUpdate`-Echo mit `filePath=""` überschrieben (`function/trajectory/x.java`
+  case 8) → **niedriger Ertrag**, nur falls historisch ein Update kam.
+- `GET,0` / `MtkDeviceStatusInfo` = **KCT-Textprotokoll (MTK-Gerätefamilie)**,
+  nicht OPLAYER. `inquireFlashCommand`/`sendFlashData`/`setFlashCommand` in
+  `BLEBluetoothManager` haben **keine Caller** → toter SDK-Code, kein
+  Flash-Read-Befehl belegt.
+- Kein Werbe/Manufacturer-Data im HCI-Capture `btsnoop_t2a.log`
+  (1182 Frames, nur `btatt`/`bthci_*`, **0 `btle`-Reports**) → Live-Scan nötig.
+
+**10.10.4 Offene Entscheidung (Nächster Schritt, braucht Nutzer):**
+1. **UART-Dump am PC** (§10.7.4) → echtes Vendor-Backup = einzig belegbarer
+   „unverändertes Vendor-Image"-Weg.
+2. **Live-BLE-Flash-Sondierung** (`0x14/05`, `0x14/01`) aus Termux heraus –
+   undokumentiert, **Brick-Risiko**, erfordert GATT-Verbindung parallel zur App.
+3. **Realm entschlüsseln** (Key bekannt, AES fehlt in Termux → `pkg install openssl`
+   o. `pycryptodome`) – nur auf historischen `filePath` prüfen.
+4. **Abbruch** und T4/T5 ohne Vendor-Image dokumentieren.
+
+### 10.11 Realm-Entschlüsselung (2026-12-29, Termux) – erfolgreich, aber ohne Firmware
+
+**Beide Realms vollständig entschlüsselt (0 HMAC-Fehler), enthält aber
+keinerlei Firmware-Quelle.**
+
+**10.11.1 Schlüssel** (`hi/a.java:120–134`, empirisch per HMAC-Oracle bestätigt):
+
+| Datei | 64-B-Schlüssel |
+|---|---|
+| `files/oplayerKotlin.realm` (2 699 264 B) | `b"com.oplayer.comm" * 4` |
+| `files/oplayer.realm` (69 632 B) | `b"com.oplayer.comm" + b"0"*48` (Fallback, „alter Schlüssel") |
+
+**10.11.2 Format (realm-core `util/encrypted_file_mapping.cpp`)** – nachbaubar in ~80 Zeilen Python + `openssl`:
+
+- Block = 1 × 4096-B **Metadaten-Seite** (plaintext) + 64 × 4096-B Datenseiten (ciphertext).
+  `file_pos(data_pos) = data_pos + (block_index+1)*4096`, `pages_per_block = 4096/64 = 64`.
+- Metadaten-Seite = 64 × 64-B **IVTable**: `{u32 iv1; u8 hmac1[28]; u32 iv2; u8 hmac2[28]}` (packed).
+- **Oracle:** `HMAC-SHA224(key[32:64], ciphertext_page) == hmac1` → damit Schlüssel prüfen.
+- **IV:** `iv[0:4]=iv1 (LE) ‖ iv[4:12]=data_pos (LE u64) ‖ iv[12:16]=0`
+- **Cipher:** AES-256-CBC, `key[0:32]`, Zero-Padding, 4096 B/Seite. `key[32:64]` = HMAC-SHA224-Key.
+- Signature `T-DB` sitzt im Klartext bei **Offset 0x10** (nicht 0x00).
+- Skript: `…/usr/tmp/opencode/rdec.py` (8 Threads, `openssl enc -d -aes-256-cbc -nopad`).
+  Ergebnis-Dumps: `ok.realm.dec` (1 875 968 B, 455 Seiten), `o.realm.dec` (61 440 B, 15 Seiten).
+
+**10.11.3 Inhalt – KEINE Firmware-Quelle:**
+
+- **Einzigste URLs im Realm:** `https://dserver.sigl.com.cn/downloads/SPORT_MODE/ZD_ICON/<id>/<icon>.webp` (Sport-Icons) und
+  `https://docs.sigl.com.cn/faq/faq.php?section=deviceota` (FAQ-Text, **kein Download-Link**).
+  **Keine `…​.bin`/`.zip`/`/ota/`-URL, kein `firmwareId`-Wert, kein `filePath`-Wert.**
+- `DeviceInfoModel`-Zeile (Kotlin-Realm): `bleName=SB1366HF`, `platformCode=38010`, `version=0.0.8`,
+  `bleAddress=C1:6E:E4:48:06:00` – **Feld `dfuFilePath` vorhanden, aber leer/NULL**.
+  (Schema bestätigt 16 Felder inkl. `dfuMac`, `dfuFilePath`; weiterhin **kein `productCode`/`vendorCode`**.)
+- `FirmwareUpdateTimeModel`-Schema vorhanden (`bleAddress, lastVersionTime, isNewFirm, firmwareId, filePath, version, whatsnew`)
+  – **keine Zeile mit Wert**, passend zu §10.10 (Server liefert nie `filePath`).
+- `FirmwareUpdateInfoModel` nur Schema (`mac, forcedUpdate, popUps`), ohne Firmware-Daten.
+- Sonstige Funde: Zitate/„TodayQuoteText", Sportdaten, `de_DE`, Wetter-Städte, FAQ-Links – irrelevant.
+
+**→ T3 bleibt blockiert.** Realm-Weg damit **abgeschlossen und negativ**.
+
+### 10.12 Live-GATT-Brücke + PXI-OTA-Handshake (2026-12-29, Termux) – ✅ Kanal bewiesen
+
+**Ergebnis: Der OTA-Kanal `0000FF00/0000FF01` ist end-to-end funktionsfähig.
+Der sichere `Ver.NCheck`-Handshake (`0x27`) wird von der Uhr quittiert
+(`errCode=1 OK`). Es wurde NICHTS geflasht.**
+
+**10.12.1 Brücke (Termux hat kein `gatttool`/`bluez`, pyjnius unbrauchbar)**
+
+- Eigene `app_process`-Brücke: Android-Stubs → `jar` → `d8 --lib stubs.jar` →
+  `dex/classes.dex`, gestartet als
+  `su -c 'CLASSPATH=…/dex/classes.dex app_process /system/bin Probe <mode> …'`
+  (Achtung: `app_process` bekommt **genau ein** cmd-dir-Argument, sonst
+  `ClassNotFoundException: .system.bin` → SIGABRT).
+- Stubs bleiben als `--lib` außerhalb des Dex; `BluetoothGattCallback` ist eine
+  **Klasse** → echte Subklasse in `Probe$CB`.
+- Root-Lösung für `u:r:ksu:s0`: `BluetoothAdapter` mit **3-Arg-Ctor**
+  `(IBluetoothManager, Context, AttributionSource)` +
+  `new AttributionSource(10376, "com.badazz.fit", null)`, plus statisches
+  `BluetoothAdapter.sAdapter` per Reflection. Sonst NPE in
+  `GattService.logClientForegroundInfo()` (`getPackagesForUid(uid=0)[0]`).
+- Android 16: `writeCharacteristic(ch)` deprecated → Reflection
+  `writeCharacteristic(ch, byte[], int)`.
+- Quelle: `…/usr/tmp/opencode/bleprobe/src/Probe.java`.
+  Modi: `discover` | `sniff` | `test` | `inquire` | **`pxi`**
+  (Args `len=`, `ver=`, `seq=`). Log stdout + `/data/local/tmp/smoke/out_probe.txt`.
+
+**10.12.2 Framing validiert (byte-für-byte gegen `oi.a.b`/`f.t`)**
+
+- `[0]=0xba` | `[1]=0x20` Req / `0x30` Resp / `0x70` Resp-Start | `[2..3]=len_be16`
+  | `[4..5]=crc16_be` | `[6..7]=seq` | `[8..]=Payload`.
+  Inner: `[cmd][d=0][sub][len_hi][len_lo][data…]`, `y(cmd,sub)={cmd,0,sub,0,0}`.
+- CRC `f.t`: init 255, `i ^= b&0xFF; 8×: i = (i&1)!=0 ? (i>>1)^184 : i>>1`, BE.
+- **Seq-Quirk** `oi.a.a`: `f.y(Integer.toString(seq,16))` → len0 `[6]=0,[7]=(byte)seq`;
+  len1 `[6]=0,[7]=y[0]`; len2 `[6]=y[1],[7]=y[0]` (LE). len-Feld immer BE.
+- **End-to-End:** TX `ba20000500050001 0100120000` →
+  RX `ba30001000030001 010013000b 000008 0a 00947a 00000000`
+  = **Version 0.0.8, braceletType 10, platformCode 38010** (sub = Req-Sub+1).
+- GATT-Live (Korrekturen gegenüber Annahmen): `00001800`/`00001801`;
+  `0000ff00`: **ff01 inst=14 `[RWWnRN]`**, ff02 inst=17 `[RW]`, ff03 inst=19 `[RWWnR]`;
+  `4cdabaa0`: **a1 inst=23 `[WnR]` (Handle 0x17), a2 inst=25 `[RN]` (Handle 0x19)**;
+  `0000fee7`: fea1 inst=29 `[RN]`, fec9 inst=32 `[R]`. MTU nach Exchange = **185**.
+  Watch `C1:6E:E4:48:06:00` (PUBLIC), BT-Name `SB1366HF`/`2209116AG`.
+
+**10.12.3 Negativbefund: `inquireFlashCommand(0)` → keine Antwort**
+
+- `14 00 05 00 01 00` war korrekt gebaut (`g().a`/`d0.y` bestätigt,
+  `len<260` identisch), **die Uhr antwortet nicht**.
+- Methode hat **keinen externen Caller** = toter Code. Gleiches für
+  `sendFlashData`, `setFlashCommand`, `sendFirmwareUpdate`,
+  `sendEraseFlash…` (nur Definitionszeilen). `pushFlashData(3,1,…)` in
+  `i4.f()` ist **Tableau-/Watchface-Push, kein Firmware**.
+- `getFirmwareData_pack` = `d0.y(1,18)` = reine Version-Abfrage (bereits genutzt).
+
+**10.12.4 PXI-OTA-Protokoll vollständig rekonstruiert (braceletType 10)**
+
+Routing: `p5.updateFirmware` → `j0()` (bzw. `i4.g()`). Config `wl.e.h`:
+`c="FF00"` (Service), `d="FF01"` (Char), `f=20` (Chunk), `a=10` (Delay ms),
+`b=10` (Poll). Service = `0000FF00-0000-1000-8000-00805f9b34fb`,
+Char = `0000FF01-…` (ein Char für Write+Read+Notify).
+
+Ablauf (`wl.a.onServicesDiscovered` case 0): Char auflösen → `requestMtu(512)` →
+`onMtuChanged` → `p(this,25)` → `hu.p.c()` case 25:
+
+- **Handshake-Frame (16 Bytes, `setWriteType(2)` = DEFAULT/mit-Response):**
+  `[0]=39 (0x27 E0)` | `[1..4]=firmwareLen LE32` | `[5]=0` | `[6..15]=version`.
+  Version = `wl.e.a()`: null → `"A.N.D"`, >10 Zeichen → `substring(0,9)`.
+  Danach `Thread.sleep(500)` → `readCharacteristic(f)` → `wl.d.b(resp)` parsen.
+- **Response-Parser `wl.d.b`:** `z = bArr[2]==39`; bei `length>=5` und
+  `bArr[3]==0 && bArr[4]==1` → `wl.b.l=true`, `o=LE16@5`, `p=LE16@7`,
+  `n=LE32@9` (maxObjectSize), `m=LE16@13`, `s=LE16@15`, `t=bArr[17]` (Errorcode).
+  Sonst `l=false`. Erfolg aktiviert Notify + CCCD `0x2902`.
+- **Errorcodes `t`:** 1=OK; 2="OTA FW out of bounds" (disconnect);
+  3="OTA process illegal" (disconnect); 4/5 → Antwort `{0x29,1}` senden.
+- **Kommando-Set `com.moyoung.k.a`:** `E0=39 (0x27 InitNew/Ver.NCheck)`,
+  `16=0x10 Init`, `17=0x11`/`32=0x20` Set-Fw-Info, B0=33 (0x21 ConnUpdate)`,
+  `G0=36 (0x24 MTU)`, `22=0x16` Full-Erase, F0=25 (0x19 Sector-Erase)`,
+  `23=0x17` FwWrite-Ack, 24=0x18 Set-Fw-Upgrade, `D0=34 (0x22 MCU-Reset)`,
+  `37=0x25` Obj-Create, H0=41 (0x29)`, `C0=38 (0x26)`.
+- **Es gibt KEINEN Flash-Read:** `readCharacteristic` liefert ausschließlich
+  den Response des letzten Writes (alle Read-Kandidaten geprüft).
+
+**10.12.5 Handshake-Messung (live, 4 Läufe)**
+
+Request `27 00000000 00 412e4e2e44 00000000` (`len=0, ver=A.N.D`) →
+
+```
+0e 10 27 00 01 00 00 00 00 00 10 00 00 14 00 07 00 01
+        ^^ ^^                                  ^^
+      cmd  status=1(OK)                        t=1 OK
+```
+
+- `b[2]=0x27` ✓, `b[3]=0 && b[4]=1` ✓ → **Erfolg**.
+- `o/verIdx=0`, `prnThreshold=0`, **`maxObjectSize=4096`**,
+  **`chunk/m=20`** (== `wl.e.f`), `s=7`, **`errCode=1 (OK)`**.
+- **`len=` wird beim Handshake NICHT geprüft:** `len=0 / 4096 / 65536 / 1048576`
+  → jeweils **byte-identische** Antwort, immer `errCode=1`.
+  (Bound-Check passiert erst beim späteren `0x11/0x20 Set-Fw-Info`.)
+- Schreibpfad: `writeCharacteristic(ff01,16B,writeType=2)` →
+  `onCharacteristicWrite status=0` → `readCharacteristic` →
+  `onCharacteristicRead status=0 n=18`. **Kein Flash, kein Erase, kein Reset.**
+
+**10.12.6 Was fehlt (unverändert)**
+
+- **Ein Vendor-`.bin`-Image.** Server/Netz/Realm/APK-Assets/KCT-DFU-Server/
+  keeprapid-fwupdater sind erschöpft und negativ (§10.10, §10.11) →
+  **T3 blockiert**, Fallback = UART-Dump (§10.7).
+- `li.b.h(byte[], q4)` (Response-Dispatcher) nicht decompiliert.
+- productCode für OPLAYER unerreichbar (nur keepfit/JRing).
+- Keystore fehlt in Termux (nur App-Patch nötig); HCI-Capture ohne Advertising.
+
+### 10.13 10-Tap → lokaler `.bin`-Pfad, live getestet (2026-12-29, Termux) – ✅ bewiesen
+
+**Der in der App versteckte lokale-OTA-Einstieg funktioniert und speist
+unser PXI-Protokoll. Getestet mit Dummy-Image, BT durchgehend OFF →
+`j0` brach vor jedem GATT-Request ab. Null BLE-Traffic, nichts geflasht.**
+
+**10.13.1 Der Einstieg (vollständig verfolgt)**
+
+- Gate: Pref **`TEST_KEY_VALUE`** (in `OSport_config.xml`, bei uns bereits
+  `local_ota`). Ohne Wert `!= ""` wird der Listener gar nicht registriert.
+- View: **`getMBind().b.f` = `toolbar_title`** (`include_toolbar`, in der App
+  `clickable=true` genau deshalb). Zentrum Display 1080×2400: **(540, 161)**,
+  Bounds `[210,131][870,192]`.
+- `firmware.d.onClick` hat Discriminator-`int`; Zuordnung (via
+  `int iN = <captured>`):
+  `b.a`(0)=Zurück | `o`(1)=**4 Taps <1 s** → `b.b` (add_photo) einblenden |
+  `a`(2)=Normaler „Upgrade"-Button | **`b.f`(3) → `default`-Fall = 10-Tap**.
+- Zähler `FirmwareUpdateActivity.s`, Reset bei Abstand `> 1500 ms`
+  (`x=1000`-Varianten gibt es auch). Nach 10: `r=true` →
+  `z.launch(GET_CONTENT, "*/*", OPENABLE)` (`ActivityResultLauncher`, nicht
+  `startActivityForResult`).
+
+**10.13.2 Nach dem Picker (`firmware/c.onActivityResult`)**
+
+1. `query(uri)` → `_display_name` (Fallback: letzter Pfadteil).
+2. **Stream nach `getCacheDir()/<display_name>` kopieren.**
+3. `u.t(path, ".bin")` – sonst Toast „请选择 .bin 文件" → Stopp.
+4. `this.n = path`, `f0(0)` (Progress 0 %), Coroutine `j`.
+5. `j` → `t.N(ctx, path)` → `b1.G(...)` (DB) → `this.e.updateFirmware(ctx, path)`.
+
+**Wichtig: Es gibt KEINEN Bestätigungsdialog und KEINE Akku-/Berechtigungs-Prüfung**
+(die in `T()` – anderer Pfad – nur der Server-Flow hat).
+
+**10.13.3 `p5.updateFirmware` → `j0` (braceletType 10)**
+
+- `this.R = path`; `switch (d())` → `"10"` → `j0(str)` (Log `启动 原相平台 升级方法`).
+- `j0` (p5.java:2375) setzt `wl.e.h`: `c="FF00"`, `d="FF01"`, `f=20`, `a=10`, `b=10`.
+- **Dateiname ist Pflichtformat `_V<version>.bin`**: `P(name,"_V")` + `P(name,".bin")`
+  → `wl.e.e = version`. Ohne `_V…​.bin` bleibt `e == null` → Handshake-Version
+  wird `"A.N.D"` (=`wl.e.a()`).
+- `r0.s0(path)` = reines Einlesen + **Pad auf Vielfaches von 128**,
+  **keinerlei Inhaltsprüfung** (kein Magic, kein CRC).
+- `new wl.a(0)` + `postDelayed(new a4(device, wl.a, 1), 2000)` →
+  `a4` loggt `连接设备 …` und macht `connectGatt(..., transport=2)`.
+- **Harter Not-Halt:** `if (!isConnected()) { log "设备未连接"; return; }`
+  → bei BT OFF **vor** jedem GATT-Request.
+
+**10.13.4 ⚠️ Nach dem Handshake gibt es KEINEN sicheren Abbruch**
+
+`hu.p` (Runnable, „OTA Version Check") verzweigt über **statische** `wl.b.*`:
+
+```java
+if (!zB) Log "initOTAnew fail";
+if (wl.b.A) return;                 // nur errCode 4/5
+if (!wl.b.l) { /* ALT: 0x10 Init → G0/MTU → 0x16 Full-Erase → 0x11/0x20
+                  → Chunks → 0x17 → 0x18 Set-Fw-Upgrade → 0x22 MCU-RESET */ }
+if (wl.b.t == 1) { /* NEU: "OTA init New" → 0x25 Obj-Create → 0x20 Fast-Write
+                      → 0x18 mit Version → H0 2 */ }
+```
+
+- `wl.d.b()` setzt bei Erfolg `wl.b.l = true`, `wl.b.t = 1`.
+- Also: **Handshake OK (`l=true,t=1`) → NEUER Flash-Pfad;
+  Handshake-Misserfolg (`l=false`) → ALTER Erase-Pfad. Beide flashen.**
+- Empirisch bestätigt: Antwort ist **unabhängig von `len=` und `ver=`**
+  byte-identisch (`0e1027000100000000001000001400070001`), immer `t=1`.
+  → **Man kann die App nicht über die Handshake-Antwort stoppen.**
+- Einzige sicheren Stopps: (a) BT OFF → `j0` kehrt vor `a4` zurück,
+  (b) `am force-stop` innerhalb des **2000-ms-Fensters** nach `PXI 开始固件升级`,
+  (c) `wl.d.a(cmd,resp)`-Mismatch → Fehlertext + `disconnect()`.
+
+**10.13.5 Live-Messung (Ablauf)**
+
+1. `dd if=/dev/urandom of=/sdcard/Download/_V0.0.9.bin bs=1024 count=8` (8192 B = 64·128).
+2. `am force-stop com.badazz.fit` → Pref unangetastet (`TEST_KEY_VALUE=local_ota`).
+3. **`svc bluetooth disable`** (verifiziert `bluetooth_on=0`, `state: OFF`).
+4. `am start -n …/function.firmware.FirmwareUpdateActivity`.
+5. 10× `input tap 540 161` (250 ms Abstand) → `documentsui PickActivity`.
+6. Drawer (`Root-Verzeichnis anzeigen`, 79/170) → **Downloads** → Suche `_V0.0.9.bin`
+   → `input tap 231 536`.
+7. Logcat (`/data/local/tmp/smoke/ota.log`, 8965 Z.):
+
+```
+11:27:36.257 D/Slog: 选择的 BIN 文件路径：/data/user/0/com.badazz.fit/cache/_V0.0.9.bin
+11:27:36.273 D/Slog: updateFirmware   DeviceInfoModel(... braceletType='10' ...)  /data/user/0/com.badazz.fit/cache/_V0.0.9.bin
+11:27:36.274 D/Slog: 启动 原相平台 升级方法
+11:27:36.275 D/Slog: PXI 开始固件升级     /data/user/0/com.badazz.fit/cache/_V0.0.9.bin   mConnectionState   false
+```
+
+**8. Danach aufgeräumt:** `svc bluetooth enable` (`bluetooth_on=1`), Dummy-Datei
+gelöscht, UI-Dumps gelöscht, App neu gestartet, Pref **unverändert**
+(`local_ota` war bereits gesetzt – mein `sed` wurde durch `grep -q ||` verhindert).
+
+**10.13.6 Fazit**
+
+- **Pfad bewiesen:** 10-Tap → SAF → Cache-Kopie → `.bin`-Check → `updateFirmware`
+  → `j0` mit korrektem Pfad und `_V`-Versions-Extraktion.
+- **Verbleibende Lücke:** `j0` → `a4` → `connectGatt` → `wl.a` → Handshake –
+  dieser Teil ist **bereits separat bewiesen** (§10.12.5, identischer Codepfad).
+- Damit ist die Pipeline **ohne Vendor-Server komplett**: Datei → App → PXI → Uhr.
+  Es fehlt ausschließlich ein gültiges `_V<ver>.bin`-Image (T3, §10.10/§10.11).
+
+### 10.14 Nachbetrachtung 11:27-Test, Reboot, Neuaufbau der Brücke (2026-12-29)
+
+**10.14.1 Der 11:27:36-Test hat NICHT geflasht – vier unabhängige Belege**
+
+`/data/local/tmp/smoke/ota.log` (Fenster 11:27:36 → 11:28:10, 8965 Z.):
+
+| Suchmuster | Treffer |
+|---|---|
+| `PXI 开始固件升级` | 1 (mit `mConnectionState false`) |
+| `设备未连接` (Abbruch, `p5.java:2387`) | **1** |
+| `当前连接设备` (Erfolgs-Zeile, `p5.java:2419`) | **0** |
+| `File name` (Versions-Parse, `p5.java:2400`) | **0** |
+| `undoneFirmUpdate` (IsUnfinished-Start) | **0** |
+| `PxiBleOTAexecuter` | **0** |
+| `FIRMWARE_UPDATE_*` | **0** |
+
+- `j0()` (`p5.java:2375`) prüft `if (!isConnected())` **vor** `this.q=false` (Z. 2417)
+  und vor `postDelayed(a4,2000)` (Z. 2420) → bei uns **vorher Abbruch**, `q` blieb `true`.
+- `j0(` hat **genau einen** Aufrufer: `p5.updateFirmware` case `"10"` (Z. 6441).
+  `updateFirmware` wird nur aus dem Firmware-Coroutine von `firmware/c` gestartet (einmalig).
+- logcat-Puffer (ab 11:28:41 bis 12:40) enthält **keinen einzigen**
+  `updateFirmware`-/`undoneFirmUpdate`-/`FIRMWARE_UPDATE`-Eintrag.
+- **Offene Lücke: 11:28:10 → 11:28:41 (31 s)** – dort kam BT wieder hoch
+  (`打开蓝牙` 11:28:08) und die App verband sich (11:28:17/11:28:26).
+  Zusatzargument dagegen: `d4.deviceDFUStateConnect` loggt
+  `deviceDFUStateConnect: filePath = …` – **0 Treffer** in beiden Fenstern.
+
+**10.14.2 Die Auto-Fortsetzungs-Falle (war aktiv, ist jetzt neutralisiert)**
+
+- `d4.deviceDFUStateConnect` startet bei `braceletType=="10"` **ohne Rückfrage**
+  `FirmwareUpdateActivity` mit `IsUnfinished=true` (`d4.java:231`).
+- Gate ist `g.R1(filePath)` (`g.java:999`): `!isEmpty && file.isFile() && file.exists()`.
+- `FirmwareUpdateActivity.onCreate` Z. 722–733: `IsUnfinished` → `f0(0)` →
+  Coroutine `r(strG)` → **direkter OTA-Fortsetzung aus `dfuFilePath`**, ohne Dialog.
+- **`dfuFilePath` stand nach dem 11:27-Test auf unserem Dummy
+  `/data/user/0/com.badazz.fit/cache/_V0.0.9.bin`** (war um 11:27:36 noch `''`).
+- **Neutralisiert:** Die Dummy-Datei ist gelöscht → `g.R1()` liefert `false` →
+  der Pfad kann nicht starten. `dfuFilePath` zeigt weiterhin auf eine nicht
+  existierende Datei (unschädlich, aber beim nächsten sauberen OTA überschrieben).
+
+**10.14.3 Handy-Reboot 11:57:56 → Termux-tmp weg, Brücke an neuen Ort**
+
+- `up 10 min` ab 12:07, `btime`-Differenz 618 s → Reboot um **11:57:56**.
+- `/data/data/com.termux/files/usr/tmp/opencode/` wurde geleert:
+  `bleprobe/` (Probe.java, Stubs, `dex/classes.dex`), `fundo/`, `alldex/`,
+  `dserver_openapi.json`, `sweep.log`, `rdec.py`, `ok.realm.dec`, `o.realm.dec` **weg**.
+- **Überlebt:** `~/badazzfit-ota/` (AGENTS.md, `decompile/out4/`, `btsnoop_t2a.log`),
+  `/data/local/tmp/smoke/` (`ota.log`, `out_probe.txt`, `framework-bluetooth.jar`, `Bluetooth.apk`).
+- **Lehre: niemals mehr unter `$PREFIX/tmp/` arbeiten.**
+
+**10.14.4 Neuaufbau der Brücke – jetzt dauerhaft in `~/badazzfit-ota/bleprobe/`**
+
+```
+~/badazzfit-ota/bleprobe/
+  stubs/android/{content,os,bluetooth}/*.java   # 12 Stubs
+  src/Probe.java                                # Modi: check | discover | version | adinfo
+  stubs.jar  classes/  dex/classes.dex
+```
+
+Build (Reihenfolge zwingend):
+```sh
+cd ~/badazzfit-ota/bleprobe
+rm -rf classes dex stubs.jar && mkdir -p classes dex
+javac -d classes $(find stubs -name '*.java') && jar cf stubs.jar -C classes android
+javac -cp stubs.jar -d classes src/Probe.java
+d8 --lib stubs.jar --output dex classes/Probe*.class
+su -c "CLASSPATH=$HOME/badazzfit-ota/bleprobe/dex/classes.dex app_process /system/bin Probe check t=30"
+```
+Log stdout + `/data/local/tmp/smoke/out_probe.txt`.
+
+**Korrekturen gegenüber §10.12.1:**
+- Service heißt **`bluetooth_manager`** (nicht `bluetooth`), und das AIDL-Interface
+  heißt **`android.bluetooth.IBluetoothManager`** (nicht `android.os.`).
+  `android.os.IBluetoothManager` → `ClassNotFoundException`.
+- Adapter: 3-Arg-Ctor `(android.bluetooth.IBluetoothManager, Context, AttributionSource)`
+  gefunden und benutzt; zusätzlich `mAttributionSource` per Feld-Patch gesetzt.
+- Framing/CRC unverändert – CRC-16(`01 00 12 00 00`, init 255, poly 184) = **`0005`**,
+  stimmt mit dem in §10.12.2 gemessenen Request überein.
+
+**Offen:** `isEnabled()`/`getState()`/`getBluetoothLeScanner()` werfen NPE
+`BluetoothServiceManager.getBluetoothManagerServiceRegisterer()` auf null –
+Ursache ist `BluetoothAdapter$2.apply` (Zeile 1463), das statische
+`sBluetoothGetSystemStateQuery`. `ctx.getSystemService(BluetoothServiceManager.class)`
+liefert `null`, `SystemServiceRegistry.getSystemService` ist nicht per Reflection
+erreichbar. **`connectGatt` funktioniert trotzdem** (GATT-Objekt + Callbacks).
+
+**10.14.5 Zustand der Uhr (12:03 – 12:40)**
+
+Die Uhr ist **nicht tot**, aber die Verbindungen schließen nicht ab:
+
+```
+12:03:50 ACL Allow connection from 06:00[public] Le
+12:04:05 ACL Ignore  connection from 06:00[public] Le
+12:34:13 / 12:38:12 / 12:39:40  ACL Allow connection from 06:00
+12:38:42 / 12:40:11  Connection failed ... reason:CONNECTION_ACCEPT_TIMEOUT(0x10)
+12:40:11  acl_ble_connection_fail ... hci_status:HCI_ERR_HOST_TIMEOUT
+12:40:11  BluetoothGatt: onClientConnectionState() status=147 connected=false
+```
+
+- `status=147` = **`GATT_CONN_TIMEOUT`**, kein Defekt unserer Brücke
+  (der System-Stack meldet dasselbe für `com.badazz.fit`).
+- Muster: Verbindung wird alle ~1,5–2 min zugelassen, hält 15–30 s, läuft dann
+  in Accept-Timeout. **Passend zu sehr niedrigem Akku (155 mAh) oder
+  Firmware-/Boot-Problem** – nicht zu einem von uns ausgelösten Flash.
+- `DeviceInfoModel` zeigt weiter `version='0.0.8'`, `braceletType='10'`,
+  `battery=64` (Letzteres **vermutlich gecacht**, `syncDate=11:46:57`).
+
+**10.14.6 Nächste Schritte**
+
+1. Uhr aufs Ladegerät (Anleitung: voll laden → **Mittelpunkt des Displays drücken**),
+   parallel Power-Taste 10–15 s.
+2. `Probe check` wiederholen, sobald sie Verbindungen abschließt → Version/Battery lesen.
+3. `isEnabled()`-NPE beheben, um `getBluetoothLeScanner()` freizuschalten
+   (Scannen, ob die Uhr noch advertistet).
+
+---
+
+## §10.15 Watch-Recovery: Beweis, dass die Uhr nicht mehr sendet (19:44–19:51)
+
+### 10.15.1 Korrektur zu §10.14.5
+
+`ACL Allow connection from 06:00` sind **unsere ausgehenden** Verbindungsversuche
+(nachweislich: 19:32:31 = `Probe check`), **nicht** Verbindungen von der Uhr.
+Damit gibt es **keinen einzigen Beleg, dass die Uhr noch sendet** – §10.14.5
+(„Die Uhr ist nicht tot") war damit **nicht belegt** und wird hier korrigiert.
+
+### 10.15.2 Methode: HCI-Snoop-Log statt Scanner
+
+`isEnabled()`/`getBluetoothLeScanner()` werfen weiterhin den
+`BluetoothServiceManager`-NPE (§10.14.4). Um zu testen, ob die Uhr noch
+advertistet, **braucht man den Scanner nicht**:
+
+```
+persist.bluetooth.btsnooplogmode = full          ← steht auf "full"
+/data/misc/bluetooth/logs/btsnoop_hci.log        (weltlesbar, rotiert)
+/data/misc/bluetooth/logs/btsnoop_hci.log.last
+```
+
+Parser: `~/badazzfit-ota/btsnoop_parse.py` und `btsnoop_find.py` (btsnoop-Format
+`btsnoop\0` + ver/link, Records `>IIIIq`, Datalink 1002 = H4; H4-Packet-Type
+`01`=CMD `04`=EVT; EVT `0x3E` LE Meta, Subevents `0x02` legacy / `0x0D` extended /
+`0x0A` Connection Complete; `0x2011`/`0x2012` = LE Add/Remove Device From White
+List). Watch-Bytes little-endian: `00 06 48 e4 6e c1`.
+
+### 10.15.3 Befund (Fenster 16:08 – 19:43)
+
+| Prüfung | Ergebnis |
+|---|---|
+| Uhr `C1:6E:E4:48:06:00` als **Advertising-Report** | **0 Sichtungen** |
+| Uhr in HCI-Paketen überhaupt | **nur** in CMDs `0x2011`/`0x2012` (White List add/remove), 34 Stück |
+| Fremde Advertiser im selben Fenster | **1093 Adressen / 110799 Adv-Reports** |
+| Verbindungsbefehle | alle ~15 min, jedes Mal `CONNECTION_ACCEPT_TIMEOUT(0x10)` → `HCI_ERR_HOST_TIMEOUT` → `DISCONNECTED reason=8` |
+
+Scan läuft und ist unfiltert (Tausende fremder Advertiser werden gemeldet) –
+der Nullbefund ist also **belastbar**, kein Artefakt einer Controller-Filterung.
+
+**Bedeutung:** `0x10` = *Connection Accept Timeout Exceeded* = das Peripheral
+antwortet nie auf die CONNECT_IND. Die Uhr ist nicht „halbtot", **ihr
+Bluetooth-Radio ist aus** → sie läuft nicht.
+
+### 10.15.3a Korrektur (2026-12-30): die Offsets waren falsch
+
+Der damalige Wächter las die Adresse an `r+5..r+11` und die Länge an `r+21` –
+beides falsch. Folgen für §10.15.3:
+
+| Zeile in §10.15.3 | Status |
+|---|---|
+| `110799 Adv-Reports` | **gültig** – der Zähler hängt nicht an den Offsets |
+| `1093 Adressen` | **falsch** – korrekt ~725–868 je Log (damals Müll-Bytes) |
+| `0 Sichtungen` | **belastbar erst ab hier** – der alte Parser *konnte* die Uhr nicht melden |
+
+Korrekte Offsets gegen Bodenwahrheit (LE Extended Advertising Report, Subevent
+`0x0D`, Report beginnt bei `r = 2`):
+
+```
+Event_Type      r+0..r+1
+Address_Type    r+2
+Address         r+3..r+8      ← 6 Bytes LE; Ausgabe erst danach: a[::-1].hex(":")
+Primary_PHY r+9   Secondary_PHY r+10   SID r+11   TX_Power r+12
+RSSI            r+13
+Periodic_Int    r+14..r+15
+Direct_AddrType r+16
+Direct_Address  r+17..r+22    ← mit dem Typ zusammen 7 Bytes
+Data_Length     r+23
+Data            r+24…
+```
+
+Drei unabhängige Belege für diese Reihenfolge: (1) Adv-Record der echten Uhr in
+`btsnoop_t2a.log`, (2) `LE Connection Complete` (`0x0A`) mit denselben
+Adress-Bytes, (3) logcat `connectPairedDevice: … 设备 SB1326HZ address
+DF:65:4D:F8:A2:00`. Die Legacy-Variante (`0x02`) folgt unverändert der
+Spec-Reihenfolge `EventType(r) AddressType(r+1) Address(r+2..r+8) Length(r+9)
+Data(r+10…)`.
+
+**Zwei weitere Parser sind ebenfalls fehlerhaft – ab sofort gilt nur
+`watch_monitor.py`:**
+
+| Script | Fehler |
+|---|---|
+| `btsnoop_parse.py` | `i += 6` statt `i += 7` für Direct_Address_Type + Direct_Address → Länge/Payload um 1 verkürzt (die *Adresse* selbst stimmt dort) |
+| `btsnoop_find.py` | zählt ausschließlich Legacy-Subevent `0x02` → in aktuellen Logs immer **0** |
+
+**Wiederholung mit dem korrigierten Parser über beide aktuellen Logs:**
+110 643 Adv-Reports, 868 MACs, **0 Sichtungen**, **0× `SB1366HF`**, nur
+Subevents `0x0D` + `0x0A`. Der Befund „die Uhr sendet nicht" gilt damit **jetzt
+auf validierter Basis** – nicht mehr auf dem alten Lauf.
+
+### 10.15.4 Baseline: so sieht gesund aus (28.12., `btsnoop_t2a.log`)
+
+```
+22:31:42  EVT  LE Extended Advertising Report  C1:6E:E4:48:06:00
+22:31:42  EVT  LE Extended Advertising Report  (Flags + UUID FEE7/BAA0)
+22:31:45  CMD  LE Add Device To White List
+22:31:47  EVT  LE Connection Complete 00 00 01 00 06 48 e4 6e c1   ← OK
+22:31:47  CMD  LE Remove Device From White List
+```
+
+**Gestern: Advertising → Verbindung in 5 s. Heute über 3,5 h: null.**
+Damit ist der Detektor validiert und der Ausfall eindeutig.
+
+### 10.15.5 Passiver Wächter (läuft)
+
+```bash
+su -c 'setsid python3 /data/data/com.termux/files/home/badazzfit-ota/watch_monitor.py </dev/null >/dev/null 2>&1 &'
+ps -ef | grep watch_monito[r]        # root, PPID 1
+cat ~/badazzfit-ota/watch_monitor.log
+```
+
+- Liest beide Snoop-Logs inkrementell (Inode+Offset, rotationsicher),
+  Intervall 60 s, schreibt **nur bei Zustandswechsel** + alle 10 min Report.
+- Meldet `*** UHR WIEDER DA ***` beim ersten Advertising-Sichtung.
+- Achtung: `pkill -f watch_monitor` tötet den eigenen Shell-Prozess –
+  Muster als `'watch_monito[r]'` schreiben.
+
+### 10.15.6 Offen
+
+- Uhr liegt am Ladegerät; kein Strom-/Ladeanzeichen beobachtet.
+  Fragen an Nutzer: wie lange geladen, erscheint beim Antippen des
+  Displaymittelpunkts das Ladesymbol, hat sie vorher normal geladen?
+- Nach Recovery: `Probe check` → Version/Battery lesen.
+- §10.14.6(3) (NPE für `getBluetoothLeScanner()`) ist für die
+  Advertising-Frage **entfallen** (Snoop-Log beantwortet sie).
+- Nach Recovery/Ende: §10.15 committen (nur auf ausdrücklichen Wunsch).
+
+---
+
+## §10.16 Wiederbelebung, Testobjekt SB1326HZ, Doku (2026-12-30)
+
+### 10.16.1 `dfuMac` ist `…:01` und wurde nie überwacht
+
+`DeviceInfoModel` trägt `dfuMac = C1:6E:E4:48:06:01`
+(`logs/fix27_log.txt`, Z. 766) – eine **zweite** feste Adresse neben
+`bleAddress = C1:6E:E4:48:06:00`. Die White-List-CMDs `0x2011`/`0x2012`
+enthalten ausschließlich `:00`; `:01` ist damit im Snoop nie adressiert worden.
+`watch_monitor.py` akzeptiert deshalb **beide** MACs (`WATCH_MACS`), zusätzlich
+den Klartext-Namensanker `SB1366` (überlebt MAC-Rotation).
+
+### 10.16.2 GATT-DB-Vergleich: beide Uhren sind dasselbe Gerätetemplate
+
+```
+gatt_hash_25197C8078C9DDC32F727CCB48DE2561   ← unsere Uhr (C1:6E:E4:48:06:00)
+gatt_hash_54EECC8CD819312679CE31676A7CC0AE   ← SB1326HZ (DF:65:4D:F8:A2:00)
+```
+
+**Byte-identisch bis auf ein 16-Byte-Feld** – und das ist die
+128-Bit-Vendor-UUID des jeweils fünften Service:
+
+| | Vendor-Service |
+|---|---|
+| unsere Uhr | `4cdabaa0-2cea-c0c1-b38d-a0481ae60a97` |
+| SB1326HZ | `c3e6fea0-e966-1000-8000-be99c223df6a` |
+
+Struktur sonst exakt gleich (5 Services, gleiche Handles, gleiche Props):
+
+| Service | Characteristics |
+|---|---|
+| `0x1800` | `2A00` 0xa, `2A01` 0x2, `2A04` 0x2 |
+| `0x1801` | `2A05` 0x2 + CCCD |
+| **`0xFF00`** | **`FF01` 0x1e + CCCD**, `FF02` 0xa, `FF03` 0xe + CCCD |
+| Vendor-128-Bit | `…a1` 0x4, `…a2` 0x12 + CCCD |
+| `0xFEE7` | `FEA1` 0x12 + CCCD, `FEC9` 0x2 + CCCD |
+
+Damit ist **`FF00`/`FF01` bei beiden Modellen physisch dasselbe** – die
+Unterscheidung ist eine Software-/Protokollfrage, keine GATT-Frage.
+
+### 10.16.3 Testobjekt SB1326HZ – Ergebnis: **andere Protokollfamilie**
+
+Durchlauf (`Probe`, ausschließlich read/Query – **kein Flash, kein `0x27`-Handshake,
+kein Sector Erase, kein Cmd `22 00`, kein 10-Tap, keine `TEST_KEY_VALUE`-Änderung**):
+
+| Prüfung | Ergebnis |
+|---|---|
+| `discover` | ✓ status=0, 5 Services wie oben |
+| Read `2A00` | ✓ `SB1326HZ` → **Reads funktionieren allgemein** |
+| CCCD `0x2902` auf `FF01` | ✓ `onDescriptorWrite status=0` |
+| PXI-Query `ba200005000500010100120000` | ✓ `onCharacteristicWrite status=0` |
+| Read `FF01` | ✗ **20 × `00`** (`parse: bad magic`) |
+| Notification auf `FF01` | ✗ in 30 s **keine** |
+
+Kanalebene ist belegt: die App nutzt exakt diesen Kanal
+(`p5.java` `j0()`/`k0()`: `eVar.c = "FF00"; eVar.d = "FF01"`), und bei
+unserer Uhr antwortete dieselbe Query sofort (§10.12/§10.13).
+
+**Bedeutung:** SB1326HZ *nimmt* den Frame an und *verarbeitet* ihn nicht →
+eine **andere Protokollfamilie** (anderer Vendor-Chip/Firmwarezweig). Damit
+bringt uns deren `platformCode` kein kompatibles Image, und ein Flash wäre
+genau das Risiko, das uns die Uhr gekostet hat.
+**→ SB1326HZ ist als Testobjekt für T3 verworfen.** Es bleibt nur als
+GATT-/Stack-Kontrollobjekt nützlich („so sieht ein lebendes Gerät aus").
+
+**Nachtrag (2026-12-30, Nutzer):** SB1326HZ **geht weg** (nicht dauerhaft
+verfügbar) → der Kontrollvergleich entfällt endgültig. Aus §10.16.2 bleibt
+allein die Aussage, dass beide Modelle dasselbe GATT-Template teilen; die
+Protokollfamilie ist trotzdem verschieden (§10.16.3). **Keine weiteren
+Versuche an SB1326HZ.**
+
+### 10.16.4 Stand der GATT-Brücke `Probe.java`
+
+Neu seit §10.14.4 (Build-Kette unverändert, `cd ~/badazzfit-ota/bleprobe`):
+
+- `static String MAC` statt `final`; Arg **`mac=AA:BB:CC:DD:EE:FF`** (Regex
+  `[0-9A-F]{2}(:[0-9A-F]{2}){5}`, sonst Verwerfen + Warnung). Default weiterhin
+  `C1:6E:E4:48:06:00`. Mode-Zeile enthält die benutzte MAC.
+- **CCCD + Notification**: nach `onMtuChanged` wird `setCharacteristicNotification`
+  + `writeDescriptor(0x2902, 0100)` gesetzt (3-Arg-Reflection, Fallback legacy);
+  **2-s-Fallback** sendet die Query trotzdem, falls `onDescriptorWrite` ausbleibt.
+  `onCharacteristicRead` wertet nur noch mit Magic `0xba` aus und beendet sonst
+  **nicht** (wartet auf Notification); `onCharacteristicChanged` wertet aus.
+  → der bei unserer Uhr bewährte Read-Weg bleibt erhalten.
+- **`discover` liest zusätzlich `2A00`** und gibt den Device-Namen aus, bevor er
+  endet – der schnelle „lesen überhaupt möglich?"-Test.
+- `adinfo` endet weiterhin vor jedem `connectGatt` (nur Dump, kein Funkverkehr).
+
+### 10.16.5 Wiederbelebung – Ablauf
+
+- **01:57** Handy am AC (18 %, 33,6 °C), Uhr am Ladegerät. Kontakte gereinigt,
+  Wandladegerät/Powerbank statt OTG (OTG = `num_connects=0`, keine Datenleitungen,
+  Handy hat dabei ~0,9 A abgegeben).
+- Mechanik: **kein Resetknopf**, Ein/Aus = **Mittelpunkt des Displays**; laut FAQ
+  schaltet „CHARGING FOR AUTOMATIC POWER-ON" beim Anschließen selbst ein.
+- Plan: 60–120 min am Strom, danach 10× Power-Cycling (30 s / 30 s).
+- Wächter `watch_monitor.py` (PID 3695, root, PPID 1) meldet bei erster Sichtung
+  `*** UHR WIEDER DA ***`, schläft 10 s und startet automatisch
+  `Probe check t=30 mac=<erkannte MAC>` – Ergebnis landet in derselben Logdatei.
+- Stand 01:56:43 (Report #5): **Uhr weiterhin stumm**, 127 088 Adv-Reports seit
+  Neustart, 0 Sichtungen.
+
+**Ergebnis des Ladeprotokolls (2026-12-30, 01:57 – 03:00+):**
+
+| Zeit | Handy (AC) | Wächter | Uhr |
+|---|---|---|---|
+| 01:57 | 18 % | lebt | aufgelegt, Kontakte gereinigt |
+| 02:51 | 77 % | Report #10, 0 Sichtungen | **kein Display, keine Anzeige** |
+| 02:59 | 80 % | Report #11, 0 Sichtungen | **immer noch Blackscreen** |
+
+Der Nutzer bestätigt: **auch nach >1 h am Strom bleibt das Display schwarz**,
+auch nach Druck auf die Bildschirmmitte. Damit ist der Software-Weg
+(Wiederbelebung per Anzeigen/Advertising) praktisch ausgeschlossen; der
+Wächter läuft weiter, falls sich das ändert.
+
+**Interpretation:** entweder die Zelle ist so tief entladen, dass der PMIC
+den MCU noch nicht hochfährt (→ länger laden ist billig und vor dem Öffnen
+immer noch dringend zu empfehlen), oder Ladeschaltung/PMIC/MCU sind tot
+(→ Öffnung + UART, §10.16.9). Ein Zwischenbefund wäre Stromfluss: misst man
+mit einem USB-Strommessgerät oder einer Powerbank mit Anzeige, ob überhaupt
+Ladestrom fließt, trennt sich „Zelle leer" von „Ladeschaltung tot" – das ist
+die einzige verfügbare Hardware-Diagnose **ohne** Öffnen.
+
+### 10.16.6 Vendor-Anfrage ist raus (2026-12-30, vom Nutzer verschickt)
+
+Empfänger: `info@krippl-electronics.com` (Krippl Electronics, Wels –
+Inverkehrbringer) und `playstore.sigl@oplayer.com.cn` (Oplayer, White-Label-
+Hersteller; BadazzFit ist White-Label desselben Codes wie `com.oplayer.*`).
+Gegenstand: **unverändertes Roh-Firmwareimage** für MU-SW-12A / SB1366HF
+(0.0.8, braceletType 10, platformCode 38010) + Hinweise zum Wiederherstellen
+(UART/Flash-Verfahren). Antwort abwarten – das ist der einzige noch offene
+realistische Weg zu T3.
+
+### 10.16.7 Regeln „nie wieder" (aus §10.8 abgeleitet, hier belegt)
+
+1. **Erstes Flash nur mit unverändertem Vendor-Image.** Nie ein selbst
+   „getestetes" Roh-Image, nie das Image eines anderen Modells (siehe §10.16.3).
+2. **Handshake nie blind.** `0x27`/`t=1` ist nicht über eine Antwort stoppbar;
+   vor jedem Schreib-OTA den Nutzer fragen.
+3. **Kein 10-Tap/`TEST_KEY_VALUE` ohne Rückfrage** – das löst die
+   Auto-Fortsetzungs-Falle aus (§10.14.2).
+4. **Parser nie ungeprüft übernehmen.** Zwei von drei Skripten waren falsch
+   (§10.15.3a); immer gegen den Adv-Record der echten Uhr + den
+   `Connection Complete` + eine logcat-Zeile triangulieren, und einen
+   `--selftest`-Fall mitbekanntem Sollzustand mitführen.
+5. **Keine Arbeit in `$PREFIX/tmp/opencode`** (Reboot 11:57:56 hat es geleert);
+   alles unter `~/badazzfit-ota/`.
+
+### 10.16.8 Offen
+
+- Uhr: Ladeprotokoll abwarten → bei Sichtung automatisch `Probe check`.
+  Danach `version` / `braceletType` / `platformCode` gegen 0.0.8 / Type 10 prüfen.
+  Kein Flash ohne ausdrückliche Freigabe des Nutzers (§10.16.7.1).
+- Antwort von Krippl/Oplayer abwarten (§10.16.6).
+- **Öffnen der Uhr ist vom Nutzer terminiert** („geöffnet wird die uhr dann",
+  sobald er Zeit hat). Vorbereitung = §10.16.9. **Vor dem Öffnen** weiter
+  Ladeprotokoll laufen lassen, falls sie doch noch von selbst hochfährt.
+- SB1326HZ ist **raus** (§10.16.3 Nachtrag) – keine weiteren Messungen dort.
+- Realm-Spur (`dfuFilePath` aus `/data/user/0/com.badazz.fit/files/oplayerKotlin.realm`
+  sichern): nur noch **Beweiswert**, kein T3-Mehrwert mehr –
+  `rdec.py` müsste per Heredoc neu gebaut werden.
+- **Nicht committen** ohne ausdrücklichen Wunsch des Nutzers; AGENTS.md ist
+  weiterhin uncommitted.
+
+### 10.16.9 Vorbereitung: Öffnen + UART (Checkliste, Stand 2026-12-30)
+
+**Werkzeug**
+
+| | |
+|---|---|
+| Öffnen | Schraubendreher-Set (meist Kreuz/Torx ~M1.4/M1.6), Plastiköffner, Spachtel – **kein Metallhebel am Display** |
+| Reinigen | Isopropanol, Wattestäbchen, Lupe/Headset |
+| Messen | Multimeter |
+| UART | USB–Seriell-Adapter **mit 3.3-V-Logik** (CP2102/FT232 auf 3.3 V; **nicht** einen unveränderten 5-V-CH340), Jumper female/female |
+
+**Beim Öffnen**
+
+1. Uhr vom Strom, Stecker raus.
+2. Fotos von allen Seiten; Schrauben einzeln nach Länge sortieren.
+3. Gehäuse mit Plastiköffner lösen.
+4. **Akku zuerst trennen** (Steckverbinder / isolierte Zange) – Kurzschlussgefahr.
+5. PCB freilegen, **Abdruck des Chips fotografieren** (Typ/Batch) –
+   den Chip-Typ **nicht raten**, `SF32LB52x` ist nur die typische Band-Familie.
+6. Pads suchen und markieren: `DBG_TX0`, `DBG_RX0`, `GND` (ggf. `3V3`).
+7. **Pinbelegung per Multimeter gegen GND/3V3 bestätigen, bevor gelötet wird.**
+
+**Verkabelung (3.3 V, gemeinsames GND ist zwingend)**
+
+```
+Watch DBG_TX0 → UART RX   (Adapter)
+Watch DBG_RX0 → UART TX   (Adapter)
+Watch GND     → UART GND
+Adapter VCC   → nur speisen, wenn die Uhr keinen eigenen Strom hat
+```
+
+**Am Linux-PC (`~/badazzfit-work`, Termux kann den Weg nicht)**
+
+```bash
+cargo install --git https://github.com/OpenSiFli/sftool
+# IMMER zuerst dumpen – niemals sofort schreiben:
+sftool -c SF32LB52 -m nor -p /dev/ttyUSB0 read_flash dump.bin@0x10000000:0x00800000
+```
+
+- Adresse/Größe erst aus dem Dump/`ftab` **bestätigen**, nicht blind annehmen.
+- Dump verifizieren (Größe, Magic, `ftab`-Einträge) und **sicher kopieren** –
+  das ist der einzige belegbare Weg zu einem unveränderten Vendor-Image (§10.8).
+- **Schreiben erst, wenn ein Vendor-Image vorliegt.** Ohne Image: Dump sichern
+  und abbrechen – nie ein selbst „getestetes" Roh-Image flashen.
+
+**Abbruchkriterien**
+
+- Kein sichtbares `DBG_*`-Pad oder Pads unter dem Display → nicht zwingen,
+  Hersteller/Reparatur ansprechen.
+- `sftool` bekommt keinen Sync → Pins/Baud/GND prüfen; nicht mehrfach hart
+  resetten und nicht mit 5 V experimentieren.
+
+**Danach (Termux):** Dump-Image gegen die OTA-Pipeline prüfen (§10.5 T3),
+ggf. `Probe`/Brücke nur lesen. Weiterhin gilt: erstes Flash nur mit
+unverändertem Vendor-Image (§10.16.7.1).
+
+### 10.16.10 Öffnen ohne Anleitung – Vorgehen (Recherche 2026-12-30)
+
+**Kein Teardown für MU-SW-12A / SB1366HF gefunden.** Das Bau schema ist aber
+bei allen geklebten Bändern gleich (Mi Band 3/4/6, Fitbit Charge 3/5, Garmin
+Vivosmart als Referenzen):
+
+- Das Gerät ist **verschweißt/geklebt, keine Schrauben außen**. Einstiegspunkt
+  ist die **Naht zwischen Displayglas und Gehäuserand**, nicht die Rückseite.
+- **Fön/Heißluft + dünnes Plastik** ist exakt der richtige Weg – aber:
+  - Heißluft auf **niedrig** (~60–80 °C an der Naht), **ständig bewegen**,
+    nie auf die Akkuseite richten (LiPo + Hitze = Brand-/Quellgefahr).
+  - **Anfänglich nur ~1 mm tief** einschieben; die Bezels sind hauchdünn.
+  - **Auf der Flexkabel-Seite nicht hebeln.** Das Display- und Touch-Flexkabel
+    sitzt meist an einer kurzen Seite und reißt sofort.
+  - Ein dicker Spachtel ist zu dick → **Gitarren-Plektrum oder very thin
+    Spudger**; ein Skalpell nur zum Setzen des ersten Spalts, danach Plastik.
+- Typischer innerer Aufbau: Displayglas + Touch-Flex → **2× PH00-Schrauben
+  halten die Platine** → darunter Akku (oft gelötet oder Steckverbinder),
+  Vibrationmotor, PPG-Sensor unten, **2 Ladekontakte**.
+- **Reihenfolge nach dem Öffnen:** (1) Fotos, (2) **Akku trennen**,
+  (3) Chip-Abdruck fotografieren (SiFli `SF32LB52x` vermutet, **nicht raten**),
+  (4) `DBG_TX0`/`DBG_RX0`/`GND` per Multimeter suchen und markieren,
+  (5) erst danach löten/verbinden (§10.16.9).
+- **Risiko:** Glasbruch und/oder gerissenes Flexkabel. Für den UART-Weg nicht
+  fatal (Display wird für den Dump nicht gebraucht) – aber nur einmal versuchen
+ Ersatzteile gibt es für dieses Modell nicht.
+
+**Warum Öffnen überhaupt noch Sinn ergibt, obwohl die Uhr „stumm" ist:**
+Die Uhr advertised seit dem Flash nicht mehr, das Display bleibt schwarz –
+das kann *entweder* „MCU tot" *oder* „MCU läuft, aber Bootloader/App kommen
+nicht hoch" sein. Im zweiten Fall lebt die UART und genau die ist der Weg,
+um einen Dump zu lesen und das Gerät ggf. zu retten. Ein Dump ist außerdem
+der einzige belegbare Weg zu einem unveränderten Vendor-Image (§10.8).
+
+
+
+
+## §10.17 Hardware-Öffnung, Pad-Map, Brick-Diagnose (2026-12-31)
+
+Alle Bilder: `hardware/photos/` (siehe `hardware/README.md`).
+
+### 10.17.1 Geöffnet, Pads identifiziert
+
+Platine `U02116-B V0.3`/`V2.0` freigelegt. Silkscreen unten: `TXD`/`RXD`/`CLK`/`TP`.
+Finale Koordinaten auf `hardware/photos/pad_map.jpg` (1200×1600):
+
+| Pad | x,y | Erkennung |
+|---|---|---|
+| TXD | 1154, 603 | Kleines Via an Platinkante, Goldring, vertikale `TXD`-Schrift |
+| RXD | 1100, 490 | Darüber, `RXD`-Text |
+| CLK | 920, 450 | Oben rechts, `CLK`-Text |
+| TP | 70, 387 | Großer Goldring oben links |
+| GND | 387, 720 | Schwarzer Akku-Draht-Lötpunkt |
+
+**Fallstricke (belegt):**
+- Größeres Loch unter TXD = Montage-Loch, kein Signal (`green.jpg`-Pfeil auf
+  großen Goldring unter TXD war **falsch** – gemessen few mV, kein VCC).
+- Nutzerbestätigung per Foto mit rotem Pfeil auf TXD-Loch: `markup_8842.jpg`.
+- Nutzer kann nur große Lötpads messen (Platine < Daumenspitze) – Feinmessung
+  an SMD entfällt.
+
+Chips: PUYA P25Q32SH (4 MB SPI-NOR, SOIC-8), CST816T (Touch), `501581`
+(Lade-IC/LDO), SoC QFN ohne Abdruck (SiFli SF32LB52?-Familie).
+
+### 10.17.2 Multimeter-Befund → Brick bestätigt
+
+| Messung | Ergebnis |
+|---|---|
+| Ladegerät | 5,01 V ✓ |
+| Akku (an Akku- UND Platinenkontakten) | 3,97 V ✓ |
+| TXD↔GND (Display ab / an / Fingerdruck) | 58 / 40 / ≈0 mV ≈ **0 V** |
+| Großer Goldring unter TXD | wenige mV (kein VCC) |
+
+Lade-Animation fehlt trotz Ladung → Ladeschaltung = HW-Pfad ohne SoC, aber
+Anzeige braucht SoC. **SoC bootet nicht** → Firmware tot.
+
+### 10.17.3 Brick-Ursache: Auto-Fortsetzungs-Falle (§10.14.2)
+
+- Manueller 10-Tap-Test 11:27:36 flashte **nicht** (§10.14.1, `j0()`-Abbruch).
+- Später flashte die **Auto-Fortsetzungs-Falle** ohne Nutzer-Zutun:
+  `dfuFilePath` = Dummy `_V0.0.9.bin` (8 KB `dd if=/dev/urandom`) →
+  `deviceDFUStateConnect` → OTA ohne Rückfrage. Nutzer beobachtete
+  „0%→100% in 1–2 s" (plausibel für 8 KB) im Logcat-Loch 11:28:10→11:28:41.
+- PXI-Handshake liefert immer Erfolg (`l=true`) → NEUER Objekt-Pfad
+  (0x25/0x20) statt Legacy-Full-Erase; `dVar3.g` init 0 → Full-Erase-Kandidat.
+- Dummy-Datei inzwischen gelöscht; Code-Pfad unverändert (nur Datei-Löschen
+  neutralisiert die Falle).
+
+### 10.17.4 SiFli-Boot-ROM & Recovery-Wege (Recherche)
+
+Offizielle Doku (docs.sifli.com):
+- Boot-ROM = Secure Bootloader, **UART4-Download @1 Mbaud**, Meldung `SFBL`.
+- **Bei ungültigem Flash-Image automatisch Download-Modus** (normaler Boot).
+- **SF32LB52 hat KEINEN BOOT_MODE-Pin** → Eintritt via Tool-Kommando
+  (SifliTrace „52X_BOOT") oder Auto bei Invalid-Image. Impeller-Warnung:
+  „Power Monitor used to force SF32LB52X into BOOT mode" (kein Pin).
+- `SIFLI-BLE-DEV` = SDK-Default-GAP-Name; BLE-Download-Modus-Eintritt für
+  LB52 **unbelegt**. `download_ble.py`/`ble_serial.py` existieren im SDK,
+  suchen `SIFLI-BLE-DEV\0` – aktiver Scan + btsnoop: 0× Fund.
+- btsnoop-Namensanalyse (42 688 Pkts): nur `S534dc26dcd0e9d41C` etc.,
+  **0× SIFLI, 0× SB1366** – Uhr wirbt unter gar keinem Namen.
+
+Wächter `watch_monitor.py` patched: `NAME_NEEDLES = (b"SB1366", b"SIFLI")`.
+Start: `su -c 'setsid python3 -u watch_monitor.py … &'` + `termux-wake-lock`
+(Hintergrund stirbt sonst via Prozessgruppen-Cleanup; root/PPID1 überlebt).
+
+Referenz: **b1pro-unbrick** (github.com/gcrts/b1pro-unbrick) – exakt unser
+Szenario (SF32LB52x, bricked by failed FW update); Layout 1 MB NOR:
+Flash-Table `FCES` @0x10000000, Bootloader @0x10003000, App @0x10009000,
+Update-Staging @0x10089000, Config @0x100FF000 (Update-Flag @+0x218).
+**Erst lesen, dann gezielt reparieren.**
+
+### 10.17.5 CH341A bestellt (2026-12-31)
+
+- **Kit:** CH341A + SOIC8-Clip + 1,8V-Adapter + SOIC8-Adapter
+  (APKLVSR, Amazon B0CMXP8V7Z, €13,99, Ankunft ~2026-01-05).
+- **Vor Erstbenutzung:** Clip-Spannung messen – manche CH341A-Boards liefern
+  5V statt 3,3V. P25Q32SH = 3,3V-Typ.
+- **Erstes Vorgehen (Regel):** `flashrom -p ch341a_spi -r dump.bin` – nur
+  LESEN. Dump gegen b1pro-Methode analysieren (Bootloader/ftab/App-Region).
+  Schreiben erst mit unverändertem Vendor-Image (§10.16.7.1).
+- Alternativ: CH341A als UART → TXD/RXD/GND @1 Mbaud, auf `SFBL` warten
+  (Boot-ROM-Download-Modus bei Invalid-Image).
+
+### 10.17.6 Offen
+
+- [ ] Power-Cycle-Test: Strom 10–30 s entziehen, Wächter auf SB1366/SIFLI.
+- [ ] Firmware-Image-Suche (T3) – ohne Image ist selbst mit CH341A nur Dump möglich.
+- [ ] CH341A Ankunft → erst nur LESEN (SPI am P25Q32SH oder UART4).
+- [ ] Antwort Krippl/Oplayer (Nutzer prüft manuell).
+- [ ] AGENTS.md committen (nur auf ausdrücklichen Wunsch).
