@@ -152,9 +152,9 @@ eigentliche Ursache dafür, dass vorher *gar nichts* ankam.
 
 | Kanal | Payload | Verhalten der Firmware |
 |---|---|---|
-| **`02/EE`** (`W()`, 8 Bytes) `[luminance][lightUpTime][dashboard][raise][startHi][startLo][endHi][endLo]` | ACK mit leerem Payload | **ignoriert.** Helligkeit 25↔100 → sichtbar keine Änderung (Nutzer: „bildschirm wirkt auf max helligkeit") |
-| **`A7/1B`** (`ScreenRingDisplayActivity.W()`, 7 Bytes) `[brightness][curIndex][allDay][open][close]` | ACK | **ignoriert.** `brightness=25` → keine Änderung, Dauer weiter ~5 s |
-| **`02/27`** (`p5.n0()`, 4 Bytes) `[language][12h][**screen**][pair]` | ACK **und dauerhaft gespeichert** | **gespeichert, aber nie angewandt** |
+| **`02/EE`** (`W()`, 8 Bytes) `[luminance][lightUpTime][dashboard][raise][startHi][startLo][endHi][endLo]` | ACK mit leerem Payload | **ignoriert.** Helligkeit 25↔100 → sichtbar keine Änderung (Nutzer: „bildschirm wirkt auf max helligkeit"). **2027-01-01 doppelt belegt:** `lightUpTime` als **Sekunden** `0x0A` (seq 0x18) *und* als **Index** `0x01` (seq 0x1C, exakt der Frame, den die App 2026-12-26 auf den Wire brachte) → beide ACK, Nutzer: „unverändert 5 sek". |
+| **`A7/1B`** (`ScreenRingDisplayActivity.W()`, 7 Bytes) `[brightness][curIndex][allDay][open][close]` | ACK | **ignoriert.** `brightness=25` → keine Änderung, Dauer weiter ~5 s. **2027-01-01:** erstmals `curIndex=1` (DurationAdapter-Index = 10 s), `brightness=100`, `allDay=1` getestet (seq 0x23) → ACK, Nutzer: „~5 s – unverändert". Der alte Test hatte `curIndex` nie verändert. |
+| **`02/27`** (`p5.n0()`, 5 Bytes) `[language][12h][**screen**][?][pair]` | ACK **und dauerhaft gespeichert** | **gespeichert, aber nie angewandt** (2027-01-01 Readback `payload[55]=0x3C`=60 vom App-Sync, Dauer weiter ~5 s) |
 
 ### 4.3 Der Beweis für `02/27` – vier Läufe
 
@@ -2527,18 +2527,145 @@ Snapshot: `fwUpgradeFailures2.json` (im Ota-Verzeichnis, nicht im Repo).
   `filePath` → `FIRMWARE_DOWNLOAD_FILE_*`. Datei muss also vom Server
   kommen; kein lokales Image in der App.
 
-### 10.18.8 Offen / nächste Schritte
+### 10.18.8 Zusatzproben Nachmittag (2027-01-01)
 
-- [ ] Aktive OTA-Zeile für 296/38010 finden (anderes Lookup-Feld,
-      `otaupdate`-Job, MITM ohne pin-set, key-/protoID-Varianten) **oder**
-      Firmware-Image anderweitig (CH341A-Dump gesunder Uhr, zweites Gerät).
-- [ ] `sample_33902_v005.bin` (Magic `5A5AA5A5`) gegen SiFli-Layout
-      analysieren — nur Referenz, kein Flash auf SB1366.
-- [ ] Power-Cycle-Test SB1366HF; CH341A ~2027-01-05 (Clip-Spannung messen,
-      erst lesen).
-- [ ] Prefs nach Tests: `TEST_KEY_VALUE` leeren (Check hat
-      `firm_check_new_version` bereits zurückgesetzt).
+Alle mit frischem `time`/`crcKey`, Browser-UA:
+
+| Probe | Ergebnis |
+|---|---|
+| `POST/GET /api/check-update` (OpenAPI-Doppel zu `.php`) | 200, identisch `needUpdate=false` / `FW up-to-date` |
+| `POST /api/checkUpdate` + Browser-Headern | 200, gleiches Echo |
+| `apppkg`-Sweep (`com.krippl.msmartfit`, `com.badazz.fit`, `com.sigl.msmartfit`, `com.oplayer.orunningplus`, …) × adapterID 296 | alle 200, `needUpdate=false` |
+| `curVersion=0.0.0` + `key=FORCECHECK` auf `check-update` | Echo `0.0.0`, weiterhin kein `filePath` |
+| `POST /api/otaupdate` (firmwareid 296/38010) | **204** leer |
+| `GET /api/checkKey` + `check-key` | `KEY is invalid` |
+| `firmware_files/`-Guesses `T…-296v009.bin`, `…-38010v008.bin` etc. | **404**; Listing **403** |
+| `otaserver.sigl.com.cn` | `/api/check-update` → 204; **kein** `firmware_files/`, kein openapi |
+| `tserver.sigl.com.cn` | eigenes `openapi.json` (79 519 B) → **exakt dieselben 120 Pfade**; `firmware_files/T…-33902v005.bin` **200** (gleicher Storage wie dserver) |
+| `download.keeprapid.com` | TLS-Handshake-Failure |
+| GET `checkUpdate.php`/`check-update` **ohne** POST-Body | 204 |
+
+**`sample_33902_v005.bin` analysiert (2 320 538 B):**
+- Magic `5a5a a5a5` @0; Tail `JLUF` @2320522; String `BR35` @1182802.
+- **Keine** Treffer für `SIFLI`/`SiFli`/`FCES`/`SB1366`/`SB1326`.
+- **Fazit: JieLi-BR35-Paket eines fremden Geräts** – gegen SiFli-Layout
+  (b1pro `FCES`-Tabelle) **sinnlos**; nur als `filePath`-Muster-Referenz.
+  Nichts davon auf SB1366 flashen.
+
+**Betrieb:**
+- Doppelte `watch_monitor.py`-Instanzen (PIDs 721/11801/13448) per `su`
+  gekillt; neu gestartet via `nohup` → **PID 23248** (wm.pid). `start_wm.sh`
+  mit `pkill -f` ist in Termux unsicher (self-kill) – nicht nutzen.
+- Prefs sauber: `TEST_KEY_VALUE` leer, `firm_check_new_version=false`,
+  `FIRM_CHECK_TIME=1798810850`.
+- Krippl/Oplayer-Anfrage war **bereits 2026-12-30 raus** (§10.16.6,
+  `info@krippl-electronics.com` + `playstore.sigl@oplayer.com.cn`).
+
+### 10.18.9 Offen / nächste Schritte
+
+- [ ] Antwort Krippl/Oplayer abwarten (§10.16.6); ggf. Follow-up wenn
+      keine Rückmeldung.
+- [ ] Aktive OTA-Zeile für 296/38010: Server-Flanke für checkUpdate /
+      otaupdate / firmware_files / apppkg / Hosts **erschöpft** (§10.18.6+8).
+      Offen bleiben nur MITM (kein pin-set) oder Hersteller-Mitteilung.
+- [ ] Firmware-Image anderweitig: **CH341A-Dump gesunder zweiter Uhr**
+      (Müller MU-SW-12A ~40 €, gleicher SB1366HF) oder Antwort Krippl.
+- [ ] Power-Cycle-Test SB1366HF (Akkutrennen = raus aus der Ladeschale
+      + schwarzer Draht); Wächter PID 23248 beobachten.
+- [ ] CH341A ~2027-01-05: Clip-Spannung messen, **erst lesen**.
 - [ ] Commits/Push nur auf ausdrücklichen Wunsch (Logs+§10.18 vorbereitet).
 
 **⚠️ Termux:** `$PREFIX/tmp` nicht dauerhaft; Logcat-Captures nach
-`~/badazzfit-ota/`; `/data/local/tmp` nicht beschreibbar.
+`~/badazzfit-ota/`; `/data/local/tmp` nicht beschreibbar. Kein `pkill -f`
+mit eigenem Befeil im String (ChildProcess.kill).
+
+---
+
+## §10.19 Bildschirmzeit:4 Kanäle tot, Readbacks tot, Uhrenmenü-Sniff leer (2027-01-01 Abend)
+
+Testobjekt: **SB1326HZ** `DF:65:4D:F8:A2:00`, FW 0.0.3. App
+`com.oplayer.msmartfit` wurde vor jedem Lauf `force-stop` (dadurch
+„BT-Verbindung getrennt" auf der Uhr – normal, App neu öffnen verbindet).
+
+### 10.19.1 Frame-Builder `~/badazzfit-ota/build_frame.py` (NEU)
+
+`python3 build_frame.py <seq_hex> <cmd_hex> <sub_hex> [payload_hex]` →
+Hex-Frame. CRC `crc_t` **über den Body allein** (Init 255, Poly 184,
+`oi/f.java:285`). Gegen **drei** Referenz-Frames verifiziert:
+`02/2E` seq 15, `02/EE` seq 14 und – als Kreuzcheck – der App-Frame von
+2026-12-26 (`…00 32 00 50 …`) reproduziert byte-identisch.
+
+### 10.19.2 Probe-Fixes (`bleprobe/src/Probe.java`, dex 19:19, 28448 B)
+
+1. **write-Modus beendet nicht mehr beim ersten Frame.** Vorher rief
+   `handleNotify` sofort `done()` → bei ACK-first-Protokollen (alle
+   `02/xx`) wäre ein späterer Datenframe (`02/F1`) nie gesehen worden.
+   Jetzt: `dlen==0 && sub==sentSub` → ACK, weiter warten; sonst `done()`.
+2. **`querySent` wurde nie gesetzt:** API-33
+   `writeCharacteristic(...)` liefert `int`-Status `0`, der Code prüfte
+   `Boolean.TRUE.equals(ok)` → der 2-s-CCCD-Timer hat **jeden Write ein
+   zweites Mal gesendet**. Jetzt `writeOk()` akzeptiert Boolean *und*
+   Integer==0. (Bestätigt in `probe_f0_read.log`: zwei TX, zwei RX.)
+3. **Neuer Modus `listen`:** verbindet, schaltet Notifications frei,
+   **sendet nichts**, sammelt `t` Sekunden lang. (App-Reads/Reads
+   unverändert.)
+4. **`onCharacteristicRead`** routet 0xBA-Werte jetzt durch
+   `handleNotify` statt selbst `done()` zu rufen.
+
+### 10.19.3 Die vier getesteten Kanäle – alle tot
+
+| # | Frame (seq) | Ergebnis |
+|---|---|---|
+| 1 | `02/EE` `…000808640a000100000000` (0x18, **Sekunden** `0x0A`) | ACK, Nutzer „~5 s" |
+| 2 | `02/EE` `ba20000d001b001c0200ee00086401000100000000` (0x1C, **Index** `0x01`) | ACK, Nutzer „unverändert 5 sek" |
+| 3 | `A7/1B` `ba20000c002b0023a7001b000764010100000000` (0x23, `curIndex=1`/10 s, `brightness=100`, `allDay=1`) | ACK, Nutzer „~5 s – unverändert" |
+| 4 | `02/27` (vom App-Sync 11:38:33, `…000504003c0001`) | gespeichert (`payload[55]=0x3C`=60), dekorativ |
+
+Semantik-Funde: `DeviceDisplayActivity.W()` (Zeile 102–115) mappt im
+**gepatchten** APK den Index auf Sekunden `[5,10,15,25,30,45,60]` – der
+**Stock-App**-Frame vom 2026-12-26 trug `0x01` (Index). Beide Varianten
+jetzt gemessen: **keine Wirkung** → `02/EE` wird von der Firmware
+generell ignoriert (wie schon die Helligkeit).
+`A7/1B`-Byte1 ist nach `ScreenRingDisplayActivity` Z483 derselbe
+`DurationAdapter`-Index – vorher nie mit Index≠0 getestet worden.
+
+### 10.19.4 Readbacks: drei von drei tot
+
+| Request | Erwartet | Ist |
+|---|---|---|
+| `02/F0` (Anzeige-Config, `initData()` `y(2,-16)`, **kein Payload**) | `02/F1` + 5 Keys | **nur** Echo `ba300005006f00160200f00000`, dlen=0; 15 s gelauscht (`probe_f0_read2.log`) → nicht nur der alte Exit-Bug |
+| `A7/19` (ScreenRing-Config) | `A7/1A` → EventBus `device_display_cof` | nur ACK → `ScreenConfigRingModel d` bleibt `null` → **die App selbst sendet `A7/1B` nie** (nur unser Patch 0009 tat das) |
+| `04/4F` (`getClockDialIndexList`) | Dial-Indexliste | nur ACK → Zifferblatt-Support im Firmware-Code nicht vorhanden (bestätigt `oplayer_device_dial_version=0`) |
+
+`02/2F` (System-Config, 74 B) funktioniert weiter: `payload[55]=0x3C`,
+Herkunft über `sb1326_sync_1246.log` 11:38:33 **App-eigener** `02/27`-Sync
+(`ba20000a008a0006020027000504003c0001`) – **nicht** von unseren
+`02/EE`-Frames.
+
+### 10.19.5 Uhrenmenü-Sniff: 0 Pushes
+
+`Probe listen t=180` (`sniff_watchmenu.log`) während der Nutzer das
+Uhrenmenü bediente: **keine einzige Notification.** Die Uhr sendet
+keine Config-Pushes (`系统用户设置下发`/`抬手亮屏设置` bleiben tot).
+Nutzerbestätigung: **„die uhr hat gar keine display settings oder ich
+finde sie nicht"** – Uhrenmenü kennt nur Helligkeit + Reboot.
+
+### 10.19.6 Fazit
+
+**Bildschirmzeit ist auf dieser Firmware bei ~5 s fixiert.** Vier
+unabhängige BLE-Kanäle (`02/27` gespeichert-but-ignored, `02/EE` in zwei
+Semantiken, `A7/1B` mit `curIndex`), beide Anzeige-Readbacks und der
+Config-Push-Kanal sind tot; das Uhrenmenü kennt den Punkt nicht. Es gibt
+im App-Protokoll keinen weiteren bekannten Kandidaten
+(`BLEBluetoothManager` enthält keinen `*screen*`/`*display*`/
+`*bright*`-Pack außer den genannten). Damit ist **§4 als abgeschlossen**
+zu betrachten – ein erneuter Lauf bringt nichts.
+
+### 10.19.7 Offen
+
+- [ ] `0x16`-Zifferblatt-Push: endgültig tot (§4c.1, 13 Evidence-Sektionen;
+      `04/4F` liefert hier den letzten unabhängigen Beleg).
+- [ ] Ergebnisse committen **nur auf ausdrücklichen Wunsch**
+      (Dateien: `AGENTS.md`, `screen_test.log`, `bleprobe/`,
+      `build_frame.py`, `probe_*.log`, `sniff_watchmenu.log`).
+- [ ] Nächster Zielstrang: CH341A-Dump (§10.18.9) / Hersteller-Antwort.
