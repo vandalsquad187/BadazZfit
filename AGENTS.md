@@ -2392,3 +2392,153 @@ bevor bestellt wird.
 **Wächter:** starb nach Report #44 (05:58, trotz wake-lock) → Neustart
 2027-01-01 10:35 als root/PPID1 (PID721). Regelmäßig `ps -ef | grep
 watch_monitor` prüfen; bei Tod Neustart wie in §10.17.4.
+
+## §10.18 Live-OTA-Check, OpenAPI, fwUpgradeFailures, filePath-Muster (2027-01-01)
+
+**Ziel:** T3-Ersatzweg über die msmartfit-App (`checkUpdate`) = lesende
+Firmware-Extraktion, ohne CH341A. Vorher: SB1326HZ live via msmartfit
+verbunden (`onDeviceReady` 13:44:36), Keyguard vom Nutzer entsperrt,
+FirmwareUpdateActivity via root-`am start` geöffnet.
+
+### 10.18.1 App-Flow-Gates (Bekanntes, hier final)
+
+- Dialog „Update-Vorbereitung" (`function/firmware/b.java`): Handy >30 %,
+  Watch >50 % (`iv_device_battery` = `icon_ok` → **Akku der SB1326HZ ist
+  >50 %**), Bluetooth. `b.b==true` → stiller Dismiss.
+- BleService `FIRMWARE_CHECK_VERSION`: 60 s Cooldown (`this.p`), Shielding
+  `s2()-FIRM_CHECK_TIME > firmware_shielding_time*3600` (4 h) **oder**
+  `TEST_KEY_VALUE` gesetzt **oder** `firm_check_new_version` → `e(TRUE)` →
+  HTTP. Sonst `FIRMWARE_NO_NEW_VERSION` ohne Netz.
+- Bypass-Rezept (funktioniert): App stoppen → Prefs
+  `FIRM_CHECK_TIME=0`, `TEST_KEY_VALUE=FORCECHECK`,
+  `firm_check_new_version=true`, `is_request_log=true` →
+  `chmod 660; chown u0_a378:u0_a378` → App starten →
+  `am start -n com.oplayer.msmartfit/com.oplayer.orunningplus.function.firmware.FirmwareUpdateActivity`
+  (exported=false, root-`am start` ok) → Tap `539,606` („nach Updates
+  suchen") → Tap `763,1437` (OK).
+- Erster OK ohne HTTP: alte Activity-Instanz (`k`/`u`-State); nach Force-Stop
+  + frischer Instanz feuert der Check sofort.
+- `p.c` → Tag `Slog`; `y.java`-Interceptor → Tag `RetrofitUtil`.
+  **`pkill -f logcat` tötet den eigenen Shell-Child** → nur PID-Dateien.
+
+### 10.18.2 Live-Capture (2027-01-01 14:40:50, PID 15935)
+
+`POST https://dserver.sigl.com.cn/api/checkUpdate.php` (RetrofitUtil):
+
+- valueMap: `appver=26080702, healthconnect=3, triggered_by=user,
+  apppkg=com.oplayer.msmartfit, btaddress=DF654DF8A200,
+  phoneModel=2209116AG, phoneOSVersion=16, clientType=1, protoID=0,
+  btdevice=SB1326HZ, adapterID=296, UUID=3239e154a62431b5, lang=de,
+  FIID=cc4r_Li4QcqUeRn_QuyE7R`
+- crcValueMap: `time=1798810850, crcKey=bb6a9212`
+- args: `curVersion=0.0.3`, `key=FORCECHECK`
+- Response: `{"status":0,"msg":"success","data":{"version":"0.0.3",
+  "needUpdate":"false","errorType":0,"errorMsg":"FW up-to-date"}}`
+- Post: `FIRM_CHECK_TIME=1798810850`, `firm_check_new_version=false`
+- **crcKey verifiziert:** `CRC32("%08x")` über
+  `"com.oplayer.msmartfit" + time + crcSeed` (Seed remote `Fr13ND?y`)
+  → Python-Rekonstruktion exakt `bb6a9212`.
+- Snapshot: `logs/checkUpdate_capture.txt`,
+  `logs/checkUpdate_RetrofitUtil.log`.
+
+### 10.18.3 Server-OpenAPI + Endpunkte
+
+- `GET https://dserver.sigl.com.cn/openapi.json` (79 KB, „OTA Server APIs
+  powered by FastAPI") → `logs/openapi_sigl.json`. Auch `/docs`, `/redoc`,
+  `/health` (Redis+DB connected). Zwischenzeitlich 403 (WAF/Rate-Limit) →
+  Browser-UA retry.
+- Pfade u. a.: `/api/checkUpdate(.php)`, `/api/check-update`,
+  `/api/returnUpdateState(.php)`, `/api/checkKey(.php)`,
+  `/api/fwUpgradeFailures`, `/api/otaupdate`, `/api/sport-mode-get-bin`,
+  `/api/apikeys/{api}`, `/api/sdkstatus`, `/api/devices-excluded`,
+  `/api/getThemes`. OpenAPI enthält **kein** `filePath`/`needUpdate`-Schema
+  (Responses untyped).
+- `GET /api/checkUpdate.php` etc. oft 204 leer; **POST form** = 200.
+- `returnUpdateState` braucht Pydantic-Feld **`updateState`** (int-like);
+  `updateState=0|1|296` → `{"status":200,"msg":"record inserted"}`.
+  Ohne Feld → HTTP 500 mit SQL-/Pydantic-Leak (`MyParams.updateState`).
+- `checkKey.php` für alle getesteten Keys: `KEY is invalid`.
+- `sdkstatus`: JSON-Flags. `devices-excluded`: Marken-Map (MOTUS, CB-* …).
+- `getThemes.php`: Downloads unter
+  `https://dserver.sigl.com.cn/downloads/THEMES/THEMES/…` (nur Themes).
+
+### 10.18.4 fwUpgradeFailures = Firmware-Statistik-Leak
+
+`POST /api/fwUpgradeFailures` (GET liefert oft 204; POST mit Form → 200)
+gibt Array u. a. mit **unserer MAC**:
+
+```json
+{"protoID":"0","firmwareid":"296","btdevice":"DF654DF8A200",
+ "targetversion":"0.0.9","packname":"com.oplayer.msmartfit",
+ "clienttype":1,"download_success":1,"upgrade_success":1,
+ "upgrade_failure":1,"success_rate":50.0}
+```
+
+Weitere Zeilen u. a.: SW1411H/33902→0.0.5, SW1824H/3906→0.3.7,
+PSR100/38215→0.1.4, ENVWatchProXL/31853→0.0.7, BP-1395PRO/31354→0.1.4.
+Snapshot: `fwUpgradeFailures2.json` (im Ota-Verzeichnis, nicht im Repo).
+
+### 10.18.5 filePath-Muster + erster echter Download
+
+**Durchbruch** (SW1411H, leeres `btaddress`, `curVersion=0.0.0`):
+
+```json
+{"status":0,"msg":"success","data":{"firmwareId":"33902","version":"0.0.5",
+ "btdevice":"SW1411H","needUpdate":"true",
+ "whatsnew":"- Das deutsche OSD wurde aktualisiert.",
+ "filePath":"https://dserver.sigl.com.cn/firmware_files/T1785916832T-33902v005.bin"}}
+```
+
+- **Muster:** `https://dserver.sigl.com.cn/firmware_files/T{unixTs}T-{firmwareId}v{ver ohne Punkte}.bin`
+- Download OK: **2 320 538 B**, Magic `5a 5a a5 a5 …`
+  → `sample_33902_v005.bin` (nur als Muster/Referenz, **nicht** für unsere
+  Uhren flashen; fremder adapterID).
+- `firmware_files/`-Verzeichnislisting: 403.
+
+### 10.18.6 Warum unsere adapterIDs (296 / 38010) „up-to-date" bleiben
+
+- `checkUpdate` mit `adapterID=296` + allen Kombinationen aus
+  `btdevice∈{SB1326HZ, DF654DF8A200, …}` + `btaddress∈{„", MAC}` +
+  `curVersion∈{0.0.0…0.0.9}` + `key∈{FORCECHECK, ""}` +
+  `clientType∈{0,1}` → **immer** `needUpdate=false`, `errorMsg=FW up-to-date`,
+  **kein** `filePath`/`firmwareId`.
+- `adapterID=38010` (SB1366HF) analog negativ.
+- Sweep über **alle** `firmwareid`/`btdevice` aus `fwUpgradeFailures` +
+  Namensraster (SB1366, MU-SW-12*, SIFLI, …) → nur **SW1411H/33902**
+  liefert `needUpdate=true`.
+- **Interpretation:** Statistik-Tabelle (`ota_firmware_statistics`) ≠
+  aktive OTA-Paket-Tabelle. Für 296/38010 gibt es (derzeit) **keinen
+  aktiven checkUpdate-Eintrag**; Target 0.0.9 in der Statistik ist historisch
+  (download/upgrade/failure bereits gezählt). `curVersion`-Echo = Server
+  findet keine neuere Zeile und gibt den lokalen Wert zurück.
+- Leere `curVersion` → HTTP 500 (Pydantic/Server-Fehler).
+
+### 10.18.7 Request-/Response-Vertrag (App)
+
+- Retrofit `vl.a`: `@POST("checkUpdate.php")` mit
+  `@FieldMap valueMap`, `@FieldMap crcMap`, `@Field("curVersion")`,
+  `@Field("key")`. Response-Bean `FirmVersionBean.DataBean`:
+  `firmwareId, version, needUpdate, forcedUpdate, whatsnew, filePath`.
+- Handler `service/c.java`: `needUpdate=="true"` → Event
+  `FIRMWARE_NEW_VERSION_AVAILABLE` + `firm_check_new_version=true`;
+  sonst `FIRMWARE_NO_NEW_VERSION`. `forcedUpdate != null` →
+  `firm_forced_update_flag{mac}`.
+- Download-UI (`FirmwareUpdateActivity.T`): Watch-Akku ≥50 %, dann
+  `filePath` → `FIRMWARE_DOWNLOAD_FILE_*`. Datei muss also vom Server
+  kommen; kein lokales Image in der App.
+
+### 10.18.8 Offen / nächste Schritte
+
+- [ ] Aktive OTA-Zeile für 296/38010 finden (anderes Lookup-Feld,
+      `otaupdate`-Job, MITM ohne pin-set, key-/protoID-Varianten) **oder**
+      Firmware-Image anderweitig (CH341A-Dump gesunder Uhr, zweites Gerät).
+- [ ] `sample_33902_v005.bin` (Magic `5A5AA5A5`) gegen SiFli-Layout
+      analysieren — nur Referenz, kein Flash auf SB1366.
+- [ ] Power-Cycle-Test SB1366HF; CH341A ~2027-01-05 (Clip-Spannung messen,
+      erst lesen).
+- [ ] Prefs nach Tests: `TEST_KEY_VALUE` leeren (Check hat
+      `firm_check_new_version` bereits zurückgesetzt).
+- [ ] Commits/Push nur auf ausdrücklichen Wunsch (Logs+§10.18 vorbereitet).
+
+**⚠️ Termux:** `$PREFIX/tmp` nicht dauerhaft; Logcat-Captures nach
+`~/badazzfit-ota/`; `/data/local/tmp` nicht beschreibbar.

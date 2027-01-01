@@ -1,0 +1,10 @@
+# Captured 2027-01-01 14:40:50 via RetrofitUtil (is_request_log=true, TEST_KEY_VALUE=FORCECHECK)
+POST https://dserver.sigl.com.cn/api/checkUpdate.php
+valueMap: appver=26080702, healthconnect=3, triggered_by=user, apppkg=com.oplayer.msmartfit,
+  btaddress=DF654DF8A200, phoneModel=2209116AG, phoneOSVersion=16, clientType=1,
+  protoID=0, btdevice=SB1326HZ, adapterID=296, UUID=3239e154a62431b5, lang=de,
+  FIID=cc4r_Li4QcqUeRn_QuyE7R
+crcValueMap: time=1798810850, crcKey=bb6a9212
+version=0.0.3 (3rd arg to checkUpdate), testKey=FORCECHECK (4th arg)
+Response: {"status":0,"msg":"success","data":{"version":"0.0.3","needUpdate":"false","errorType":0,"errorMsg":"FW up-to-date"}}
+Post-state: FIRM_CHECK_TIME=1798810850, firm_check_new_version=false

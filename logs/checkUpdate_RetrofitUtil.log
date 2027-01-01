@@ -1,0 +1,45 @@
+--------- beginning of main
+01-01 14:40:50.498 D/RetrofitUtil(15935): ----------Request Start----------------
+01-01 14:40:50.499 D/RetrofitUtil(15935): | Request{method=POST, url=https://dserver.sigl.com.cn/api/checkUpdate.php, tags={class retrofit2.Invocation=vl.a.a() [{appver=26080702, healthconnect=3, triggered_by=user, apppkg=com.oplayer.msmartfit, btaddress=DF654DF8A200, phoneModel=2209116AG, phoneOSVersion=16, clientType=1, protoID=0, btdevice=SB1326HZ, adapterID=296, UUID=3239e154a62431b5, lang=de, FIID=cc4r_Li4QcqUeRn_QuyE7R}, {time=1798810850, crcKey=bb6a9212}, 0.0.3, FORCECHECK]}}
+01-01 14:40:50.499 D/RetrofitUtil(15935): | Response:{"status":0,"msg":"success","data":{"version":"0.0.3","needUpdate":"false","errorType":0,"errorMsg":"FW up-to-date"}}
+01-01 14:40:50.499 D/RetrofitUtil(15935): ----------End: 258ms----------
+01-01 14:43:26.864 D/Slog    (21085): 	
+01-01 14:43:26.864 D/Slog    (21085): 	Thread: androidx.work-1, Method: d (File:t Line:2)
+01-01 14:43:26.864 D/Slog    (21085): 	重新连接条件不足
+01-01 14:43:26.864 D/Slog    (21085): 	
+01-01 14:43:26.865 D/Slog    (21085): 	
+01-01 14:43:26.865 D/Slog    (21085): 	Thread: main, Method: invoke (File:Method Line:-2)
+01-01 14:43:26.865 D/Slog    (21085): 	关闭 NotificationReceiverService !!!!
+01-01 14:43:26.865 D/Slog    (21085): 	
+01-01 14:43:26.868 D/Slog    (21085): 	
+01-01 14:43:26.868 D/Slog    (21085): 	Thread: main, Method: onGetEvent (File:BleService Line:1148)
+01-01 14:43:26.868 D/Slog    (21085): 	输出updateNotifyState false CONNECTION_FAILED
+01-01 14:43:26.868 D/Slog    (21085): 	
+01-01 14:43:26.873 D/Slog    (21085): 	
+01-01 14:43:26.873 D/Slog    (21085): 	Thread: main, Method: invoke (File:Method Line:-2)
+01-01 14:43:26.873 D/Slog    (21085): 	connectStatus: BluetoothState.CONNECTION_FAILED
+01-01 14:43:26.873 D/Slog    (21085): 	
+01-01 14:43:26.874 D/Slog    (21085): 	
+01-01 14:43:26.874 D/Slog    (21085): 	Thread: main, Method: invoke (File:Method Line:-2)
+01-01 14:43:26.874 D/Slog    (21085): 	断开连接 不需要重连
+01-01 14:43:26.874 D/Slog    (21085): 	
+01-01 14:58:26.888 D/Slog    (21085): 	
+01-01 14:58:26.888 D/Slog    (21085): 	Thread: androidx.work-2, Method: d (File:t Line:2)
+01-01 14:58:26.888 D/Slog    (21085): 	重新连接条件不足
+01-01 14:58:26.888 D/Slog    (21085): 	
+01-01 14:58:26.889 D/Slog    (21085): 	
+01-01 14:58:26.889 D/Slog    (21085): 	Thread: main, Method: invoke (File:Method Line:-2)
+01-01 14:58:26.889 D/Slog    (21085): 	关闭 NotificationReceiverService !!!!
+01-01 14:58:26.889 D/Slog    (21085): 	
+01-01 14:58:26.894 D/Slog    (21085): 	
+01-01 14:58:26.894 D/Slog    (21085): 	Thread: main, Method: onGetEvent (File:BleService Line:1148)
+01-01 14:58:26.894 D/Slog    (21085): 	输出updateNotifyState false CONNECTION_FAILED
+01-01 14:58:26.894 D/Slog    (21085): 	
+01-01 14:58:26.899 D/Slog    (21085): 	
+01-01 14:58:26.899 D/Slog    (21085): 	Thread: main, Method: invoke (File:Method Line:-2)
+01-01 14:58:26.899 D/Slog    (21085): 	connectStatus: BluetoothState.CONNECTION_FAILED
+01-01 14:58:26.899 D/Slog    (21085): 	
+01-01 14:58:26.900 D/Slog    (21085): 	
+01-01 14:58:26.900 D/Slog    (21085): 	Thread: main, Method: invoke (File:Method Line:-2)
+01-01 14:58:26.900 D/Slog    (21085): 	断开连接 不需要重连
+01-01 14:58:26.900 D/Slog    (21085): 	
