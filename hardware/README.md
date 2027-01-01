@@ -9,6 +9,7 @@ Platine, Pads, Chips – visuelle Bodenwahrheit für UART/SPI-Recovery.
 | `IMG-20261231-WA0000..0005.jpg` | Gehäuse innen, Display-Flex, Akku, Platine verschiedener Winkel |
 | `IMG-20261231-WA0006.jpg` | **Unterseite** mit PUYA-Flash + Silkscreen `TXD`/`RXD`/`CLK`/`TP` |
 | `IMG-20261231-WA0007.jpg` | Oberseite (landscape) |
+| `IMG-20261231-WA0008.jpg` | **Makro mit Silkscreen-Beschriftung**: `TXD`/`RXD`/`GND` lesbar auf der Platine, PUYA/CST816T/501531 im Bild |
 | `markup_8842.jpg` | Nutzerfoto: **roter Pfeil = TXD-Loch** (Bestätigung) |
 | `green.jpg` | Nutzerfoto: grüner Pfeil auf großen Goldring unter TXD = **kein VCC** (Fehlerquelle) |
 | `pad_map.jpg` | **Finale Pad-Markierung** (1200×1600, alle Koordinaten) |

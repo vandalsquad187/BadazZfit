@@ -2350,4 +2350,45 @@ Update-Staging @0x10089000, Config @0x100FF000 (Update-Flag @+0x218).
 - [ ] Firmware-Image-Suche (T3) – ohne Image ist selbst mit CH341A nur Dump möglich.
 - [ ] CH341A Ankunft → erst nur LESEN (SPI am P25Q32SH oder UART4).
 - [ ] Antwort Krippl/Oplayer (Nutzer prüft manuell).
-- [ ] AGENTS.md committen (nur auf ausdrücklichen Wunsch).
+
+### 10.17.7 Silkscreen-Makro + Recherche/Status (2027-01-01)
+
+**Foto:** `hardware/photos/IMG-20261231-WA0008.jpg` – Makro mit lesbarem
+Silkscreen (`TXD`/`RXD`/`GND` direkt auf der Platine) für künftige Betroffene.
+
+**SiFli-Wiki (wiki.sifli.com, SF32LB52x Self-Check) – macht UART-Weg planbar:**
+- `SFBL` wird bei **jedem** Power-On auf DBG_UART (PA19/TX) @1 Mbaud
+  ausgegeben – **auch ohne gültiges Programm** (reines ROM-Verhalten).
+  Damit ist „kein SFBL" = RX-Kette/GND/Baud falsch, nicht „Firmware weg".
+- Ungültiges Flash-Image → **automatischer Download-Modus**: nach `SFBL`
+  kommen `receive boot info, stop it!!!` und `enter boot mode flow success!!!`
+  → direkter Einstieg ohne SifliTrace-52X_BOOT nötig.
+- `CSFBL` nach `SFBL` = Flash-Lesefehler oder keine Firmware.
+- FAQ: nur `SFBL`, danach nichts → PC-TX→MCU-RX offen **oder** 52X_BOOT
+  gesetzt; `enter boot mode flow error 1` = RX-Bruch/Level-Mismatch.
+- **PA34 = Reset, aktiv-HIGH** (default Pull-down; ~10 s Long-Press) – nicht
+  wie üblich low-aktiv verdrachten.
+- Open-Source **sftool** (github.com/OpenSiFli/sftool): `read_flash`/
+  `write_flash`/`erase_*` @1 Mbaud, `-c SF32LB52`; `sftool-lib` als Crate.
+  Referenz-Brücke: `pblprog-sifli` (CH343P, UART wird aus der Uhr gespeist
+  – VIO-Niveau passt immer).
+
+**T3 abschließend negativ (2027-01-01):**
+- **MSmartfit** (`com.oplayer.msmartfit`,109 MB XAPK analysiert) = dieselbe
+  Codebasis (`app_mSmartfitRelease`); `assets/sifli/` enthält nur Zifferblätter,
+  **keine Firmware**. Gleiche OTA-URLs wie BadazzFit → kein neuer Serverpfad.
+- `fwupdater`-URL `download.keeprapid.com/…/fwupdater/{zh|en}/{vendorCode+
+  productCode}/update.json` (Ota.java:87) existiert, braucht aber die8 Hex-
+  Zeichen aus dem Device-Info-Response – **für braceletType=10 (OPLAYER)
+  unerreichbar** (Realm-Schema ohne productCode; Prefs/Logcat/btsnoop ohne
+  Wert; btsnoop_hci.log enthält nur HCI-Events, **kein ACL/ATT**).
+- `adapterID` an `checkUpdate.php` = `platformCode` (DeviceInfoModel.i()) →
+  unser653-ID-Sweep (0–499,38000–38149 …) war korrekt, **0 Treffer endgültig**.
+
+**Ersatzweg T3:** zweite gesunde MU-SW-12A (Müller,39,99 €) kaufen → per
+CH341A dumpen = sauberes Original-Image. Prüfen, ob Krippl/Oplayer antwortet,
+bevor bestellt wird.
+
+**Wächter:** starb nach Report #44 (05:58, trotz wake-lock) → Neustart
+2027-01-01 10:35 als root/PPID1 (PID721). Regelmäßig `ps -ef | grep
+watch_monitor` prüfen; bei Tod Neustart wie in §10.17.4.
